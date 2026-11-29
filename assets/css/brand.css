@@ -13,6 +13,12 @@
   /* Secondary accent — gold, for stars and the secondary highlights. */
   --accent-2: #B8860B;
   --accent-2-soft: #F7EFDD;
+
+  /* Ink for the shared header's button, here and not in tokens.css: the ink
+     has to travel with the accent. The 404 page loads brand.css, and without
+     this token the "← Menú" button fell back to the inherited ink (black) on
+     the teal of the app: 2.38:1, unreadable. */
+  --color-on-accent: #FFFFFF;
 }
 
 [data-theme="dark"] {
@@ -20,4 +26,11 @@
   --accent-soft: #16352F;
   --accent-2: #E0B85C;
   --accent-2-soft: #3A2C1E;
+  /* In the dark theme the accent is lighter, so the ink goes dark. */
+  --color-on-accent: #14161E;
+}
+
+/* High contrast: the accent turns cyan, so the ink goes black. */
+[data-theme="contrast"] {
+  --color-on-accent: #000000;
 }
