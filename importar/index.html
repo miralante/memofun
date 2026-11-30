@@ -19,7 +19,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
+<a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
 <div class="container">
   <div data-suite-header data-suite-logo="../assets/img/icono.svg" data-suite-name="Memofun" data-suite-byline></div>
@@ -27,7 +27,7 @@
   <a href="../" class="back-link" data-i18n="core.back">Menú de Teclatlon</a>
   <h1 data-i18n="import.title">Repasar una baraja propia</h1>
 </div>
-<main id="contenido" class="suite-body">
+<main id="content" class="suite-body">
   <section class="panel">
     <p class="tagline" data-i18n="import.hint">Abre cualquier archivo .json de baraja para repasarlo aquí, sin guardarlo.</p>
 
@@ -35,7 +35,7 @@
       <span data-i18n="import.dropHint">Toca o arrastra un archivo .json de baraja</span>
       <input id="file-input" type="file" accept=".json" hidden>
     </div>
-    <div id="import-status" class="feedback-zone hidden" role="status"></div>
+    <div class="response-block"><div id="import-status" class="feedback-zone hidden" role="status"></div></div>
 
     <div id="import-viewer" class="hidden" style="margin-top: var(--space-2);">
       <div id="progress" class="flashcard-progress" aria-live="polite"></div>

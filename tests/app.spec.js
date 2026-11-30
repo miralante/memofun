@@ -507,7 +507,7 @@ test('13 — completing a deck earns one star', async ({ browser }) => {
   }
 
   await expect(page.locator('#end-screen')).toBeVisible({ timeout: 5000 });
-  // Stars should show ⭐ 1
+  // Stars should show 1 ⭐
   const starsText = await page.locator('#stars-total').textContent();
   expect(starsText).toMatch(/1/);
 });

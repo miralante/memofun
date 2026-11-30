@@ -15,7 +15,7 @@
   var params = new URLSearchParams(location.search);
   var deckFile = params.get('deck');
   var deckId = params.get('id') || deckFile || 'deck';
-  var deckTitle = params.get('titulo') || 'Memofun';
+  var deckTitle = params.get('title') || 'Memofun';
   var deckCourse = params.get('course');
   var deckSubject = params.get('subject');
   var deckTopicGroup = params.get('topicGroup');
@@ -86,9 +86,7 @@
   btnFinish.href = btnBack.href;
 
   function renderStars() {
-    starsEl.innerHTML =
-      '<span class="stars-icon" aria-hidden="true">⭐<span class="spark">✦</span></span>' +
-      '<span class="stars-count">' + App.storage.totalStars() + '</span>';
+    App.chrome.paintStars(App.storage.totalStars(), starsEl);
   }
 
 
@@ -293,7 +291,7 @@
     areaEl.classList.add('hidden');
     /* The closing reward is the shared one: the stars and the transfer sentence. */
     App.feedback.paintReward(document.getElementById('end-reward'), App.storage.totalStars(),
-      App.i18n.t('study.transferPhrase').replace('{tema}', deckTitle));
+      App.i18n.t('study.transferPhrase').replace('{theme}', deckTitle));
     endScreenEl.classList.remove('hidden');
     /* The achievement screen is the shared one (feedback.js, suite:celebrate): its
        congratulation is the generic finish message, which the new star replaces

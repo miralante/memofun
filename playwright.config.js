@@ -1,6 +1,9 @@
 'use strict';
 
-const { defineConfig } = require('playwright/test');
+/* The config uses the kit helper (tests/playwright.js), not `playwright/test` directly: the
+   specs must load the SAME copy of Playwright as the runner, and the machine-wide install is
+   the only one there is (CLAUDE.md, "Shared Playwright installation"). */
+const { defineConfig } = require('./tests/playwright.js');
 
 const PORT = Number(process.env.PORT || 4173);
 const BASE_URL = `http://127.0.0.1:${PORT}/`;

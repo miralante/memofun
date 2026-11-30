@@ -115,15 +115,15 @@
           "name": "¿Qué es Memofun?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Memofun es una aplicación web gratuita y sin registro de tarjetas de memoria (flashcards) para estudiar y repasar a tu ritmo: barajas por curso y asignatura, sin distracciones."
+            "text": "Memofun es una aplicación web gratuita y sin registro de tarjetas de memoria (flashcards) para estudiar y repasar a tu ritmo: decks por curso y asignatura, sin distracciones."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Quién prepara las barajas?",
+          "name": "¿Quién prepara las decks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Una persona de apoyo (familia, docente o terapeuta) elige o crea las barajas desde el propio sitio web. Las tarjetas no se generan automáticamente con IA en tiempo de ejecución: están escritas y revisadas antes de publicarse."
+            "text": "Una persona de apoyo (familia, docente o terapeuta) elige o crea las decks desde el propio sitio web. Las tarjetas no se generan automáticamente con IA en tiempo de ejecución: están escritas y revisadas antes de publicarse."
           }
         },
         {
@@ -166,15 +166,15 @@
 </head>
 <body>
 
-<a class="skip-link" href="#contenido" data-i18n="core.skipToContent">Ir al contenido</a>
+<a class="skip-link" href="#content" data-i18n="core.skipToContent">Ir al contenido</a>
 
 <div class="container container-wide">
 <header>
   <div data-suite-header data-suite-logo="assets/img/icono.svg" data-suite-byline data-suite-name="Memofun"></div>
-  <div data-suite-details><p class="tagline" data-i18n="home.tagline">Elige una baraja y practica con tarjetas.</p><span class="stars" data-suite-stars id="stars-total">⭐ 0</span></div>
+  <div data-suite-details><p class="tagline" data-i18n="home.tagline">Elige una baraja y practica con tarjetas.</p><span class="stars" data-suite-stars id="stars-total">0 ⭐</span></div>
 </header>
 
-<main id="contenido" class="suite-body">
+<main id="content" class="suite-body">
   <div id="deck-grid" aria-live="polite"></div>
 </main>
 
@@ -192,6 +192,7 @@
 <script src="assets/js/achievements.js"></script>
 <script src="strings.es.js"></script>
 <script src="strings.en.js"></script>
+  <script src="./assets/js/suite-chrome.js"></script>
 <script src="app.js"></script>
 <script src="assets/js/locale-picker.js" defer></script>
 <!-- Service-worker registration. Externalised into assets/js/sw-register.js
@@ -201,6 +202,5 @@
      and the bump-on-every-cached-file-change rule. -->
 <script src="assets/js/sw-register.js" defer></script>
 
-  <script src="./assets/js/suite-chrome.js"></script>
 </body>
 </html>

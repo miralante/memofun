@@ -23,7 +23,7 @@ Run the checks required by `.github/workflows/validate.yml` from this repository
 
 `wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Workers Builds reads it directly.
 
-`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. No environment variables or Cloudflare service-account keys are required. `.assetsignore` defines the upload scope, excluding repository metadata and development files. It replaced `[build] command = "rm -rf .git"`: the Git pack was about 78 MiB, above the 25 MiB asset limit, but `rm` is POSIX-only and deleted the local repository when run on Windows. No `_redirects`, `functions/`, or `package.json`. Each section (`tools/<slug>/`, `about/`, `config/`, `legal/`, `decks/`) has its own `index.html`.
+`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. No environment variables or Cloudflare service-account keys are required. `.assetsignore` defines the upload scope, excluding repository metadata and development files. It replaced `[build] command = "rm -rf .git"`: the Git pack was about 78 MiB, above the 25 MiB asset limit, but `rm` is POSIX-only and deleted the local repository when run on Windows. No `_redirects`, `functions/`, or `package.json`. Each section (`tools/<slug>/`, `about/`, `legal/`, `decks/`) has its own `index.html`.
 
 ## Routing and Workers.dev
 

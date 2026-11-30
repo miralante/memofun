@@ -132,7 +132,7 @@ function buildHeader() {
 
      Cada asignatura abre la portada pública en ../index.html con
      ?course=X&subject=Y, donde app.js renderiza el nivel de asignatura
-     (renderTopicLevel) y muestra los grupos de temas. La baraja suelta
+     (renderTopicLevel) y muestra los grupos de temas. La deck suelta
      que una asignatura pueda tener sin topicGroup aparece también a
      ese nivel, igual que en la portada.
 
@@ -167,7 +167,7 @@ function buildHeader() {
 </head>
 <body>
 
-<a class="skip-link" href="#contenido">Ir al contenido</a>
+<a class="skip-link" href="#content">Ir al contenido</a>
 
 <header class="app-header suite-header container container-wide">
   <div class="suite-brand app-hero">
@@ -181,10 +181,10 @@ function buildHeader() {
     </div>
   </div>
   <div class="suite-controls"><div id="locale-picker"></div></div>
-  <div class="suite-details"><p class="tagline">Elige una baraja y practica con tarjetas.</p><span class="stars">⭐ 0</span></div>
+  <div class="suite-details"><p class="tagline">Elige una baraja y practica con tarjetas.</p><span class="stars">0 ⭐</span></div>
 </header>
 
-<main id="contenido" class="container container-wide">
+<main id="content" class="container container-wide">
 `;
 }
 
@@ -216,4 +216,4 @@ function main() {
   console.log(`  bytes: ${Buffer.byteLength(html, 'utf8')}`);
 }
 
-main();
+main()

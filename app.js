@@ -915,9 +915,7 @@
 
   var starsTotalEl = document.getElementById('stars-total');
   var starsTotal = App.storage.totalStars();
-  starsTotalEl.innerHTML =
-    '<span class="stars-icon" aria-hidden="true">⭐<span class="spark">✦</span></span>' +
-    '<span class="stars-count">' + starsTotal + '</span>';
+  App.chrome.paintStars(starsTotal, starsTotalEl);
 
   loadDecks();
 
