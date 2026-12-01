@@ -67,7 +67,7 @@
       },
       feedback: {
         success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!'],
-        encourage: ['Casi. ¡Inténtalo otra vez!', 'No pasa nada. ¡Sigue practicando!']
+        encourage: 'Casi. ¡Inténtalo otra vez!'
       }
     },
     en: {
@@ -97,7 +97,7 @@
       },
       feedback: {
         success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!'],
-        encourage: ['Almost. Try again!', "That's okay. Keep practicing!"]
+        encourage: 'Almost. Try again!'
       }
     }
   };

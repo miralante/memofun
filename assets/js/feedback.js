@@ -87,12 +87,14 @@
     return msg;
   }
 
-  function encourage(zone) {
-    var msg = random('feedback.encourage');
+  function encourage(zone, hint) {
+    /* One phrase for the whole suite: the same gentle nudge every time. */
+    var msg = window.App.i18n ? App.i18n.t('feedback.encourage') : '';
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');
       span.textContent = msg + ' 👀';
+      if (hint) span.appendChild(document.createTextNode(' ' + hint));
       zone.appendChild(span);
       zone.classList.remove('success');
       zone.classList.add('encourage');
