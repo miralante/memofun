@@ -14,7 +14,7 @@ if (window.App.i18n) {
       finishDeck: '🏁 Finish',
       backToHome: '🏠 Back to home',
       backToTopic: '📚 Back to the topic',
-      finishPhrases: ["You've reviewed the whole deck!", "All done! Pick it up whenever you like.", "Nice work! Again whenever you feel like it."],
+      finishPhrases: ["You've reviewed the whole deck!", "All done! Pick it up whenever you like.", "Well done! Again whenever you feel like it."],
       milestoneHalf: "You're halfway there!",
       milestoneThreeQuarters: 'Almost there!',
       starsReached: 'You already have {n} stars',

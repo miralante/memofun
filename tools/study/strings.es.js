@@ -14,7 +14,7 @@ if (window.App.i18n) {
       studyAgain: '🔁 Repasar otra vez',
       backToHome: '🏠 Volver al inicio',
       backToTopic: '📚 Volver al tema',
-      finishPhrases: ['¡Has repasado toda la baraja!', '¡Listo! Sigue cuando quieras.', '¡Bien hecho! Otra vez cuando te apetezca.'],
+      finishPhrases: ['¡Has repasado toda la baraja!', '¡Listo! Sigue cuando quieras.', '¡Muy bien! Otra vez cuando te apetezca.'],
       milestoneHalf: '¡Vas por la mitad!',
       milestoneThreeQuarters: '¡Ya casi está!',
       starsReached: 'Ya tienes {n} estrellas',
