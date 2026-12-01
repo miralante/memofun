@@ -10,7 +10,7 @@
    deck a student already opened keeps working offline.
    ============================================================ */
 
-var VERSION = 'memofun-v286';
+var VERSION = 'memofun-v287';
 
 var FILES = [
   './',
