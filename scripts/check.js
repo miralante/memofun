@@ -72,18 +72,12 @@ var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
 var execFileSync = require('child_process').execFileSync;
+var common = require('./check-common.js');
 
-/* Page scripts run inside a vm sandbox (see extractRegisterCalls below)
-   often call an async top-level function (e.g. app.js's IIFE calling an
-   `async function loadDecks()`) that touches `document`/`fetch`, which
-   aren't stubbed. The throw happens after the sandboxed function has
-   already returned a Promise, so it surfaces as an unhandled rejection
-   *outside* the synchronous try/catch around vm.runInContext — and
-   Node terminates the process on unhandled rejections by default. This
-   check only cares about register() calls made before any such throw,
-   so unhandled rejections from sandboxed evaluation are intentionally
-   swallowed here rather than crashing the whole script. */
-process.on('unhandledRejection', function () {});
+/* Page scripts run in a vm sandbox (see extractRegisterCalls below). Their
+   browser globals are stubs from check-common.js (STUB), so async code that
+   touches document or fetch never rejects. There is no global
+   unhandledRejection handler: a real error in this script must fail loudly. */
 
 var ROOT = path.join(__dirname, '..');
 var failures = [];
@@ -318,11 +312,10 @@ headersContent.split('\n').filter(function (line) {
 (function checkUsageVsRegistration() {
   function extractCoreDict() {
     var file = path.join(ROOT, 'assets', 'js', 'i18n.js');
-    var src = fs.readFileSync(file, 'utf8');
-    var m = src.match(/var DICT = (\{[\s\S]*?\n {2}\});\s*\n\s*function detect\(\)/);
-    if (!m) return { es: {}, en: {} };
+    var block = common.extractObjectLiteral(fs.readFileSync(file, 'utf8'), 'var DICT = ');
+    if (!block) return { es: {}, en: {} };
     try {
-      return vm.runInNewContext('(' + m[1] + ')');
+      return vm.runInNewContext('(' + block + ')');
     } catch (e) {
       return { es: {}, en: {} };
     }
@@ -336,6 +329,8 @@ headersContent.split('\n').filter(function (line) {
         if (loc !== 'es' && loc !== 'en') return;
         Object.keys(dict).forEach(function (k) { result[loc][k] = dict[k]; });
       } } },
+      document: common.STUB, fetch: common.STUB, localStorage: common.STUB,
+      navigator: common.STUB, location: common.STUB,
       window: {}
     };
     sandbox.window = sandbox;
@@ -1028,6 +1023,12 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
   });
 })();
 
+/* --- Cloudflare Pages limits for _redirects and _headers (checks 10 and 11 in the header) --- */
+var limitsReport = { checks: 0, failures: failures, warnings: warnings };
+common.checkRedirects(limitsReport, ROOT);
+common.checkHeaders(limitsReport, ROOT);
+checks += limitsReport.checks;
+
 /* --- Result --- */
 (function checkPublishedFileSizes() {
   /* Cloudflare's asset limit is per published file, not a total-site quota.
@@ -1062,15 +1063,4 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
   });
 })();
 
-if (warnings.length) {
-  console.log('WARNINGS (' + warnings.length + ') — non-blocking, see technical.md §3.1:');
-  warnings.forEach(function (w) { console.log('  - ' + w); });
-  console.log('');
-}
-if (failures.length) {
-  console.log('FAILURES (' + failures.length + '):');
-  failures.forEach(function (f) { console.log('  - ' + f); });
-  process.exitCode = 1;
-} else {
-  console.log('OK (' + checks + ' checks)');
-}
+common.finish({ checks: checks, failures: failures, warnings: warnings });
