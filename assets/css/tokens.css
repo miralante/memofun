@@ -78,9 +78,10 @@
   --shadow-lg: 0 8px 24px rgba(26, 26, 46, 0.16);
 
   /* ---------- Focus (must stay highly visible, never removed) ----------
-     Matches Apptonomia's --mod-coordinacion blue, reused there as the
-     focus/active color too. */
-  --color-focus: #1B6CA8;
+     The ring is interface, so it takes the branding colour of the app: the
+     teal of brand.css (--accent), the same one as the buttons and the
+     header's "← Menú" button. */
+  --color-focus: #00695C;
 
   /* ---------- Motion — disabled wholesale via prefers-reduced-motion in base.css ---------- */
   --motion-fast: 150ms;

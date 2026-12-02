@@ -39,7 +39,9 @@
   /* Feedback: praise and calm only, never a punitive red. */
   --color-success: #2E7D32;
   --color-success-soft: #E6F2E6;
-  --color-focus: #1B6CA8;
+  /* The focus ring is interface: it follows the branding colour of the app
+     (--accent), the same one as the buttons and the header's "← Menú". */
+  --color-focus: var(--accent, #1B6CA8);
 
   /* Shape and motion. */
   --radius: 12px;
@@ -62,7 +64,7 @@
   --color-text-tenue: #9693AC;
   --color-success: #7BD389;
   --color-success-soft: #1E3D24;
-  --color-focus: #6FD0C4;
+  --color-focus: var(--accent, #6FD0C4);
   --color-on-accent: #14161E;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
@@ -177,7 +179,7 @@ button.blocked {
   cursor: pointer;
 }
 .btn-option:hover { border-color: var(--accent, #005A9C); }
-.btn-option:focus-visible { outline: 3px solid var(--color-focus, #1B6CA8); outline-offset: 3px; }
+.btn-option:focus-visible { outline: 3px solid var(--color-focus, var(--color-foco, var(--accent, #1B6CA8))); outline-offset: 3px; }
 .btn-option.correct {
   border-color: var(--color-acierto, var(--color-success, #2E7D32));
   background: var(--color-acierto-suave, var(--color-success-soft, #E6F2E6));
