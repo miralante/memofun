@@ -245,7 +245,7 @@ async function languageIsActive(page, button, language) {
   if (await button.getAttribute('aria-pressed') === 'true') return true;
   /* El desplegable marca la opcion activa con aria-selected, no aria-pressed. */
   if (await button.getAttribute('aria-selected') === 'true') return true;
-  return /\b(active|activo|selected|seleccionado)\b/.test(
+  return /\b(active|selected)\b/.test(
     (await button.getAttribute('class')) || '');
 }
 
@@ -904,7 +904,7 @@ async function exerciseOkeymoney(page) {
   const startSelectors = [
     '#nextStepAction', '#activityCatalog button', '#didacticLessons button',
     '#simulationCatalog button', '#financialCycle button',
-    '.tarjeta button', '.btn-option', '#btnStartActivity',
+    '.card button', '.btn-option', '#btnStartActivity',
   ].join(', ');
   if (await clickFirstVisible(page, startSelectors)) actions += 1;
   actions += await answerVisibleQuestions(page, 32);
@@ -2003,7 +2003,7 @@ const ECOS_RECORDER = `(() => {
     if (now && !playing) current = [];
     if (!now && playing) { window.__ecosLastSeq = current.slice(); window.__ecosPlaybacks += 1; }
     playing = now;
-    const lit = pads.findIndex(p => p.classList.contains('activo'));
+    const lit = pads.findIndex(p => p.classList.contains('active'));
     if (now && lit >= 0 && lit !== lastLit) current.push(lit);
     lastLit = now ? lit : -1;
   };
