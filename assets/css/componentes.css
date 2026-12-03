@@ -85,22 +85,7 @@
 }
 
 /* The counter itself (pill, number, star) is the shared header component in
-   assets/css/componentes.css's suite-chrome block. Only the symbol on the star is
-   Memofun's own: a small sparkle riding it, a static texture, not a per-star counter
-   (the total only ever grows, see assets/js/storage.js, so one glyph per star would
-   grow without bound). */
-.suite-chrome-controls .stars .stars-star {
-  position: relative;
-}
-
-.suite-chrome-controls .stars .stars-star::after {
-  content: "✦";
-  position: absolute;
-  top: -2px;
-  right: -8px;
-  font-size: 10px;
-  color: var(--accent-2);
-}
+   assets/css/componentes.css's suite-chrome block. Memofun adds no symbol to it. */
 
 /* ---------- Buttons ---------- */
 
@@ -1542,27 +1527,6 @@ main.is-celebrating > :not(.celebration) {
 /* Page body (suite-body, see the shared block): memofun widths. The home screen keeps its wider grid. */
 .suite-body { --suite-body-max: var(--container-max); --suite-body-gutter: clamp(12px, 3vw, var(--space-2)); }
 header + main.suite-body { --suite-body-max: var(--container-max-wide); }
-
-/* ---------- Study screen: the deck title and its context line ----------
-
-   The shared suite block (suite:suite-chrome) keeps `flex-wrap: nowrap` on
-   the activity block, because the back link and the title must stay on one
-   row on every subpage. The study screen puts a third item there: the quiet
-   context line ("Tema 1 · Seguridad y salud en el trabajo"), a flex item
-   with flex-basis 100% that is meant to take its own row under the title.
-
-   With `nowrap` that line could not start a row of its own, so it took the
-   whole width of the block and squeezed the title down to almost nothing:
-   the title text overflowed its box and was drawn on top of the context
-   line ("Salud, trabajo y riesgo laboral" over "Tema 1 · …").
-
-   This app's own override, after the synced block so it wins. It changes
-   nothing on the pages without a context line: there the block holds the
-   back link and the title only, and the title (flex-basis 0) still grows
-   into the space that is left over beside the back link. */
-.suite-chrome-activity {
-  flex-wrap: wrap;
-}
 
 /* suite:screen-body:begin
    The body of a screen, styles. ONE definition for every suite app.
