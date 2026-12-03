@@ -81,7 +81,7 @@ paso a paso completa vive en
    y cumplir las reglas de lectura fácil de [`I18N.md`](I18N.md)
    §3.
 4. **Publica** ejecutando el check estándar del proyecto
-   (`node scripts/check.js`) y abriendo un PR.
+   (`node scripts/checks/check.js`) y abriendo un PR.
 
 La decisión entre "esta baraja pertenece a un curso existente" y
 "esta baraja empieza un curso nuevo" la toma el rol de apoyo; la

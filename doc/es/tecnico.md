@@ -132,7 +132,7 @@ visual a la explicación:
   imagen. `licencia` debe ser una licencia que permita uso comercial y
   modificación sin restricciones extra — CC0, Dominio público, CC BY o
   CC BY-SA. Nunca una licencia `-NC` (no comercial) o `-ND` (sin
-  obra derivada): `scripts/check.js` rechaza ambas.
+  obra derivada): `scripts/checks/check.js` rechaza ambas.
 - Los cinco campos son obligatorios cuando `imagen` está presente; una
   tarjeta sin `imagen` se ve exactamente igual que antes (la imagen es
   opcional, por tarjeta, no por baraja).
@@ -148,7 +148,7 @@ visual a la explicación:
   `assets/img/decks/<slug-de-la-baraja>/<archivo>.<ext>` TIENE que
   ser, por tanto, una miniatura (≤1024 px en el lado largo) y TIENE
   que quedar por debajo de 200 KB en disco tras la descarga —
-  `scripts/check.js` falla en seco por encima de 200 KB, un límite
+  `scripts/checks/check.js` falla en seco por encima de 200 KB, un límite
   duro (no una preferencia estética blanda): un archivo tan grande ya
   es en sí mismo la prueba de que no es una miniatura de verdad, y
   varios así juntos aumentan el tamaño del despliegue.
@@ -173,9 +173,9 @@ un único paquete de datos.
   mismo autor, misma licencia, sólo más pequeña; (c) sólo si ni (a)
   ni (b) funcionan, aborta y reporta la imagen que falta — nunca
   recurras a la URL `image` a resolución completa como opción por
-  defecto. `scripts/check.js` enforce el presupuesto, así que esta
+  defecto. `scripts/checks/check.js` enforce el presupuesto, así que esta
   regla no puede colarse en silencio.
-- Cómo buscarla: `node scripts/buscar-imagen.js "<término>"` busca en
+- Cómo buscarla: `node scripts/content/buscar-imagen.js "<término>"` busca en
   Openverse (openverse.org, sin necesidad de clave) restringido a esas
   mismas licencias seguras y lista candidatas — título, fuente, y una
   URL `thumb` y otra `image` de tamaño completo — para que una persona
@@ -254,7 +254,7 @@ misma convención: `decks/<slug>/tema-<n>-<tema>/<seccion>.json`.
 
 **`draft` (opcional)** — marca un tema como **borrador**: el profesor
 todavía no lo ha dado por bueno, así que no está publicado. Se declara
-en **todas** las entradas de baraja del tema (`scripts/check.js` regla 14
+en **todas** las entradas de baraja del tema (`scripts/checks/check.js` regla 14
 falla si unas entradas lo declaran y otras no):
 
 ```json
@@ -449,7 +449,7 @@ Reglas:
   barajas del tema en la pantalla de temas (`app.js`, `selfTestCardHtml`),
   **solo si ese tema declara `"selfTest": true`** en `decks/manifest.json`.
   No guarda resultados: comprobar es solo para ver qué repasar.
-- `scripts/check.js` §13 valida la forma de cada test declarado y que
+- `scripts/checks/check.js` §13 valida la forma de cada test declarado y que
   ningún `autoevaluacion.json` quede sin un tema que lo reclame.
 
 La pantalla `tools/autoevaluacion/` tiene cuatro botones (`index.html`):
@@ -523,7 +523,7 @@ correcta se guarda en caché: una baraja ya abierta funciona offline, y una
 baraja cambiada llega en cuanto hay conexión, sin tocar `VERSION`. Los
 `_headers` las sirven `no-cache` para que el navegador también revalide.
 
-**Verificación local antes de pushear.** Correr `node scripts/check-version-bump.js`
+**Verificación local antes de pushear.** Correr `node scripts/checks/check-version-bump.js`
 después de editar `sw.js` o cualquier archivo listado en `FILES` — el mismo
 check que corre el job `cache-bump` en CI. La regla sigue siendo la misma:
 bumpear en cada commit que toque un archivo de `FILES` (o añada uno nuevo).
@@ -558,9 +558,9 @@ que ahora lo lee el agente directamente en vez de un script:
   claro y quiere que la baraja lo siga fielmente. Ver el ejemplo en
   `config.md`, o la biblioteca ya preparada en `doc/curriculum/`.
 
-`scripts/config-parser.js` conserva el **análisis** de este formato
+`scripts/content/config-parser.js` conserva el **análisis** de este formato
 (`parseMarkdown()`, `parseIndice()`, `slugify()`) como funciones puras
-sin red ni claves — las usa `scripts/check.js` para validar que todos
+sin red ni claves — las usa `scripts/checks/check.js` para validar que todos
 los archivos de `doc/curriculum/` tienen un frontmatter correcto y,
 si declaran un índice, que no está vacío. No genera contenido; solo
 entiende su forma.
@@ -588,20 +588,20 @@ entiende su forma.
 6. Se revisa el contenido (la propia persona que lo pidió, o el
    agente aplicando el checklist) antes de darlo por publicado.
 
-## 9. `scripts/check.js` y `scripts/check-version-bump.js`
+## 9. `scripts/checks/check.js` y `scripts/checks/check-version-bump.js`
 
 Mismo patrón que el resto de la familia de proyectos: comprobaciones
 estructurales sin dependencias, pensadas para ejecutarse antes de cada
 cambio.
 
-- **`node scripts/check.js`**: sintaxis JS de todo el sitio, paridad de
+- **`node scripts/checks/check.js`**: sintaxis JS de todo el sitio, paridad de
   claves ES/EN, que `sw.js` no liste archivos inexistentes, que los
   iconos de `manifest.json` existan, que ninguna página de cara al
   usuario mencione discapacidad o lenguaje clínico, que el CSP de
   `_headers` esté bien formado, que cada `data-i18n*`/`App.i18n.t()`
   resuelva a una clave registrada, y que `decks/manifest.json` apunte a
   archivos `.json` reales con `tarjetas` no vacío.
-- **`node scripts/check-version-bump.js`**: falla si un archivo listado
+- **`node scripts/checks/check-version-bump.js`**: falla si un archivo listado
   en `sw.js` cambió en el diff sin subir `VERSION` (regla de
   `CLAUDE.md`). Se salta la comprobación si no hay repositorio git o no
   hay un commit anterior con el que comparar.
@@ -803,7 +803,7 @@ la **plantilla**; las desviaciones se indican donde apliquen.
 
 Cada carpeta standalone trae su propio par `strings.es.js` /
 `strings.en.js`. Siguen el patrón **clave plana,
-IIFE-register**; `scripts/check.js` extrae el diccionario vía
+IIFE-register**; `scripts/checks/check.js` extrae el diccionario vía
 `vm.createContext` con un stub `App.i18n.register` y verifica
 la paridad de claves entre locales.
 
@@ -934,7 +934,7 @@ Dos reglas gobiernan cambios en `FILES`:
    vieja para siempre, porque el handler `activate` solo
    purga caches con un nombre distinto.
 
-`scripts/check-version-bump.js` aplica (2): hace
+`scripts/checks/check-version-bump.js` aplica (2): hace
 `git show HEAD:sw.js` para ver qué `VERSION` había en el
 último commit, lo compara contra el `VERSION` actual, y
 verifica que `FILES` y el diff contra HEAD coincidan. Si no
@@ -966,7 +966,7 @@ esta lista estén actualizados:
    `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
 6. `sw.js`: añadir los nuevos `strings.<locale>.js` a
    `FILES` y bumpear `VERSION`.
-7. `scripts/check.js`: la verificación de paridad funciona
+7. `scripts/checks/check.js`: la verificación de paridad funciona
    en N locales sin cambios de código (los coge todos vía
    `fs.readdirSync`); confirmar que el script sigue pasando
    tras añadir el locale.
@@ -1026,8 +1026,8 @@ ficheros de superficie (`*.html`, `*.js`, `*.css`, `sw.js`,
 `manifest.json`, `data.js`):
 
 ```bash
-node scripts/check.js           # debe reportar OK (N checks, sin fallos)
-node scripts/check-version-bump.js   # debe pasar
+node scripts/checks/check.js           # debe reportar OK (N checks, sin fallos)
+node scripts/checks/check-version-bump.js   # debe pasar
 ```
 
 Después abrir las páginas afectadas en un navegador en

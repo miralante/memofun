@@ -39,7 +39,7 @@ acceso al repositorio y pídele que:
    tu curso/asignatura.
 3. Escriba `decks/<slug>.json` y añada la entrada en
    `decks/manifest.json`.
-4. Ejecute `node scripts/check.js` (y `check-version-bump.js` si tocó
+4. Ejecute `node scripts/checks/check.js` (y `check-version-bump.js` si tocó
    algún archivo cacheado por `sw.js`).
 5. Si la herramienta puede además abrir un Pull Request, mejor —
    revisa igualmente el checklist de

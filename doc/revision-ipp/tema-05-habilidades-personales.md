@@ -309,8 +309,8 @@ El mazo sigue teniendo 3 tarjetas, así que el manifiesto no cambia.
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-5-habilidades-personales`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-5-habilidades-personales`
 daba **32 de 36 tarjetas «sin ancla» (R4)** y 12 con R3 antes de este
 trabajo. Resultado actual: **36/36 con ancla, 0 R1, 0 R2, 0 R3**, y
-`node scripts/audit-deck-readability.js` **sin avisos en este tema**.
+`node scripts/checks/audit-deck-readability.js` **sin avisos en este tema**.
 

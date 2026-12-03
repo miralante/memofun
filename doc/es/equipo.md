@@ -87,7 +87,7 @@ Esta es la tarea del **rol de apoyo**. El flujo completo vive en
    compañero que haga de persona) antes de publicar. Una tarjeta
    que confunde a quien revisa confundirá a quien estudia.
 5. **Abre un PR** con el fichero JSON de la baraja y ejecuta
-   `node scripts/check.js`.
+   `node scripts/checks/check.js`.
 
 ---
 

@@ -119,7 +119,7 @@ Run before any modification:
 ```bash
 git status --short
 git log --oneline -3
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 Keep uncommitted changes that are not yours (A.3 covers destructive
@@ -137,26 +137,26 @@ belongs to the in-flight work before adding new changes.
 
 #### A.2.3 Before finishing
 
-1. Always run `node scripts/check.js` — it enforces i18n parity, the
+1. Always run `node scripts/checks/check.js` — it enforces i18n parity, the
    no-clinical-language rule, `sw.js`/`manifest.json`/`decks/`
    integrity, and CSP quoting in one pass (92 checks).
 2. If this project ships a service worker (see §B.1): bump `VERSION`
    in `sw.js` whenever a cached file changes, and add any new file to
-   `FILES`. Run `node scripts/check-version-bump.js` to verify the
+   `FILES`. Run `node scripts/checks/check-version-bump.js` to verify the
    bump is consistent (this is the same check that runs as the
    `cache-bump` job in `.github/workflows/ci.yml` — run it locally
    before pushing so the CI gate doesn't fail later).
-3. Run `node scripts/i18n-keys-smoke.js` if you touched any UI text
+3. Run `node scripts/checks/i18n-keys-smoke.js` if you touched any UI text
    or any page that uses `data-i18n*` / `App.i18n.t()`. Same check
    that runs as the `i18n-smoke` job in `.github/workflows/ci.yml`
    (which uses `continue-on-error: true`; pass `--strict` if you want
    it to gate the build).
-4. Run `node scripts/scan-secrets.js` if your change touched anything
+4. Run `node scripts/checks/scan-secrets.js` if your change touched anything
    that might look like an API key, a token, or a private key — same
    check as the `secrets-scan` job in CI, runnable locally before
    pushing to catch the issue without burning a CI run.
-5. Before pushing, run `npm run test:ui`, `node scripts/smoke-sw.js`,
-   and `node scripts/check-version-bump.js`; do not push if any required
+5. Before pushing, run `npm run test:ui`, `node scripts/checks/smoke-sw.js`,
+   and `node scripts/checks/check-version-bump.js`; do not push if any required
    check fails.
 6. Report only verifications you actually ran.
 
@@ -203,7 +203,7 @@ should be cached):
 - Edit `sw.js` and increment the `VERSION` literal (e.g.
   `memofun-vN` → `memofun-vN+1`).
 - Add any new file to `FILES` / `ARCHIVOS` at the same time.
-- Run `node scripts/check-version-bump.js` to verify the bump is
+- Run `node scripts/checks/check-version-bump.js` to verify the bump is
   consistent with the changes (this is the same check that runs
   as the `cache-bump` job in CI — run it locally before pushing
   so the CI gate doesn't fail later).
@@ -344,7 +344,7 @@ Gemini REST API from a script; it was removed on purpose). If a task
 seems to require re-adding an API call, stop and raise it with the
 user rather than implementing it.
 
-This rule is about **AI** services specifically. `scripts/buscar-imagen.js`
+This rule is about **AI** services specifically. `scripts/content/buscar-imagen.js`
 (see §B.8 step 9) calls the Openverse *image-bank* API, but only at
 content-authoring time, from a Node script no end-user ever runs —
 same category as `App.decks` never touching a non-AI network
@@ -382,7 +382,7 @@ not AI-bulk-built.
    or a one-off `config.md`-shaped file (frontmatter: `topic`,
    `level`, `amount`, `salida`, optional `idioma`; body: optional
    `# Índice` bullet list — see `doc/es/tecnico.md` §3 and §8 for
-   the exact shape, `scripts/config-parser.js` for the parsing
+   the exact shape, `scripts/content/config-parser.js` for the parsing
    rules if you need them read programmatically).
 2. If the topic has an underlying mechanic or rule the learner
    needs before they can answer anything about it (a procedure, a
@@ -445,7 +445,7 @@ not AI-bulk-built.
      ("el peso de todo eso", "ese contacto") — there the card is
      asking you to name the anchor — but then the word must not
      already appear in the clue itself.
-     `node scripts/audit-deck-anchors.js <dir> --ancla-marcada` checks
+     `node scripts/checks/audit-deck-anchors.js <dir> --ancla-marcada` checks
      it: R5 (no `<u>` in the front), R6 (the underlined word does
      not point to the term), R7 (the anchor is inside the analogy) and
      R8 (the anchor is in the closing question and the word was
@@ -504,7 +504,7 @@ not AI-bulk-built.
    - Full reasoning: `doc/en/SPEC.md` §2.5.
 4. Write the deck directly: `decks/<salida>` (or
    `decks/<slug>.json` derived from `topic` if `salida` wasn't
-   given — see `scripts/config-parser.js`'s `slugify()`), matching
+   given — see `scripts/content/config-parser.js`'s `slugify()`), matching
    the schema in `doc/en/technical.md` §3: `{topic, level, idioma,
    tarjetas}`.
 5. Add the entry to `decks/manifest.json` yourself: `{id, topic,
@@ -523,7 +523,7 @@ not AI-bulk-built.
    topic's name and keep `topic` as the section's own name —
    **never** "Tema 1 · <sección>" in `topic`: the topic is its own
    navigation level, and prefixing every section title just
-   repeats the same words on two levels. `scripts/check.js` §8
+   repeats the same words on two levels. `scripts/checks/check.js` §8
    fails on that prefix and on a `topicGroup` reused under two
    subjects. Deck path and manifest `file` follow the same
    convention: `decks/<slug>/topic-<n>-<topic>/<seccion>.json`.
@@ -532,7 +532,7 @@ not AI-bulk-built.
    "Borrador" badge — the same badge shape as "Próximamente" — and the
    topic has no self-assessment. The card still opens (a draft is there
    to be reviewed); only the badge and the dimmed icon say "not finished
-   yet". `scripts/check.js` §14 fails when a topic's entries disagree
+   yet". `scripts/checks/check.js` §14 fails when a topic's entries disagree
    about the flag.
 6. Tell the user what you generated and where, and that you've
    applied the review checklist yourself
@@ -581,11 +581,11 @@ not AI-bulk-built.
    `"selfTest": true` en sus entradas de `decks/manifest.json` y lleva su
    `autoevaluacion.json` en la misma carpeta, con 8-12 preguntas del temario
    de ese tema. Formato y reglas: `doc/es/tecnico.md` §4.3; diseño:
-   `doc/es/spec.md` §1.4. `scripts/check.js` §13 valida los tests declarados
+   `doc/es/spec.md` §1.4. `scripts/checks/check.js` §13 valida los tests declarados
    y avisa de los ficheros sueltos. No inventes autoevaluaciones de temas
    cuyo material no esté subido. **Un tema en borrador (`"draft": true`) no
    tiene autoevaluación**: ni `"selfTest": true` ni `autoevaluacion.json`
-   (`scripts/check.js` §14).
+   (`scripts/checks/check.js` §14).
 9. **Per-card image — always a thumbnail, on every card by
    default.** Every card in a deck should carry one `imagen` field
    with a photo/illustration as visual support (schema:
@@ -599,7 +599,7 @@ not AI-bulk-built.
    the repo ships as Cloudflare Workers static assets with a ~25
    MB total budget that a single full-res image (1-10 MB) breaks
    on its own. To source one:
-   `node scripts/buscar-imagen.js "<term>"` searches Openverse
+   `node scripts/content/buscar-imagen.js "<term>"` searches Openverse
    (free image bank, no signup) restricted to
    CC0/Public Domain/CC BY/CC BY-SA — never `-NC`/`-ND` — lists
    candidates with title/source/dimensions, and you pick the one
@@ -632,7 +632,7 @@ not AI-bulk-built.
    as a default. **Size budget: the saved file in
    `assets/img/decks/<deck-slug>/<file>.<ext>` must end up under
    200 KB on disk** (≤1024 px on the long edge) —
-   `scripts/check.js` **fails the build over 200 KB**, a hard
+   `scripts/checks/check.js` **fails the build over 200 KB**, a hard
    gate, not a soft aesthetic preference. Save it under
    `assets/img/decks/<deck-slug>/<file>.<ext>` and fill in all of
    `imagen`'s subfields, including the TASL attribution
@@ -664,15 +664,15 @@ These are not gates; they are quality-of-life helpers modelled on
 sinonimia's `scripts/limpiar-cache.js`. Run them occasionally, not
 as part of every change:
 
-- `node scripts/smoke-prod.js` — hits the live `*.workers.dev` URL
+- `node scripts/checks/smoke-prod.js` — hits the live `*.workers.dev` URL
   and asserts the i18n / header / `decks/manifest.json` contract
   holds. Same script the `.github/workflows/smoke-prod.yml`
   scheduled job runs every 6h. Needs `PROD_URL` (defaults to
   `https://memofun.miralante.workers.dev`).
-- `node scripts/limpiar-graphify-cache.js` — dry-run; shows what
+- `node scripts/dev/limpiar-graphify-cache.js` — dry-run; shows what
   would be removed from `graphify-out/`. Pass `--apply` to actually
   delete it (safe: the next graphify run rebuilds it from scratch).
-- `node scripts/scan-secrets.js` — pattern-based grep that the CI
+- `node scripts/checks/scan-secrets.js` — pattern-based grep that the CI
   `secrets-scan` job runs in push; useful to run locally before
   pushing if your diff added anything that looks like a token.
 

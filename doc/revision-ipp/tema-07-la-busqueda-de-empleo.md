@@ -258,7 +258,7 @@ los ejercicios 4-7 y de las actividades del cuaderno.
   dos reglas que la pag66 exige y que no estaban.
 - **Respuestas duplicadas dentro de una baraja.** Ninguna tarjeta repite ya la
   respuesta de otra de la misma baraja: se comprobó tarjeta a tarjeta (el
-  validador `scripts/check.js` no lo detecta).
+  validador `scripts/checks/check.js` no lo detecta).
 - **Enunciados reescritos.** Casi todas las tarjetas filtraban la respuesta en
   la propia pregunta («¿Qué es la carta de presentación? … la carta de
   presentación»). Ahora el enunciado es una **pista con analogía** y la
@@ -444,10 +444,10 @@ Reasignadas con su `title` y su `alt` (que describen lo que se ve).
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-7-la-busqueda-de-empleo`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-7-la-busqueda-de-empleo`
 daba **36 de 44 tarjetas «sin ancla» (R4)** y 16 con otros avisos antes de
 este trabajo. Resultado actual: **44/44 con ancla, 0 R1, 0 R2, 0 R3**, y
-`node scripts/audit-deck-readability.js` **sin avisos en este tema**.
+`node scripts/checks/audit-deck-readability.js` **sin avisos en este tema**.
 
 Además se escribió `audit-out/strict-anchors.js`, una comprobación más
 dura que el auditor oficial: exige un ancla **por parte** de la respuesta y

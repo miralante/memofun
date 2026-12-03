@@ -9,7 +9,7 @@
    `topicGroup` (or any rename of an existing one) shows here as a
    mismatch with no other code changes needed.
 
-   Usage:  node scripts/audit-topic-icons.js
+   Usage:  node scripts/checks/audit-topic-icons.js
    Exit 0 = green; exit 1 = at least one mismatch (with listing).
 */
 'use strict';
@@ -17,7 +17,7 @@
 var fs = require('fs');
 var path = require('path');
 
-var ROOT = path.join(__dirname, '..');
+var ROOT = path.join(__dirname, '..', '..');
 var manifestPath = path.join(ROOT, 'decks', 'manifest.json');
 var appJsPath = path.join(ROOT, 'app.js');
 

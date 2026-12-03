@@ -47,7 +47,7 @@ respuesta es una pareja) y «Clasificación por tamaño» (la tarjeta
 cabecera de una clasificación; el ancla es «tamaño»).
 
 Regla nueva en `doc/es/guia-crear-elementos.md` §2.3 (y en la versión
-en inglés), con `scripts/audit-deck-anchors.js` para detectarla. El
+en inglés), con `scripts/checks/audit-deck-anchors.js` para detectarla. El
 resto del curso (temas 3 a 6) seguia sin ancla; el detector da 144 de
 156 tarjetas sin ancla en esos cuatro temas, y hay que confirmarlos a
 mano porque su mapa de sinónimos se ha ido ampliando tema a tema.
@@ -228,7 +228,7 @@ Lo que se hizo:
   firma, control de existencias, inventario y pedido) también quedan
   ancladas, con el mismo criterio que los temas anteriores.
 
-El detector oficial (`scripts/audit-deck-anchors.js`) solo exige **una**
+El detector oficial (`scripts/checks/audit-deck-anchors.js`) solo exige **una**
 ancla por tarjeta, así que se añadió una comprobación más exigente:
 **cada palabra de contenido de la respuesta** tiene su ancla en el
 anverso, ninguna palabra de la respuesta se escribe en el anverso y cada

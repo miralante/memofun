@@ -268,7 +268,7 @@ completa en
 | **Sin duplicar el mismo concepto** en la misma baraja. | Dos tarjetas seguidas sobre la misma idea son relleno, no refuerzo. |
 | **Repetición entre barajas** bienvenida cuando aporta un matiz. | Misma idea, ángulo distinto, entre barajas = refuerzo. |
 | **Etiqueta de tema** que coincide con el curso / nivel. | Para que el filtro por tema la muestre en el grupo correcto. |
-| **Todas las cadenas UI** añadidas en AMBOS `strings.es.js` y `strings.en.js`. | Paridad i18n (la exige `scripts/check.js`). |
+| **Todas las cadenas UI** añadidas en AMBOS `strings.es.js` y `strings.en.js`. | Paridad i18n (la exige `scripts/checks/check.js`). |
 | **Revisada en voz alta** con la persona (o con alguien que haga de persona) antes de publicar. | Una tarjeta que confunde a quien revisa confundirá a quien estudia. |
 
 ---

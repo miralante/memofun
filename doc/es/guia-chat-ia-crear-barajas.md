@@ -148,7 +148,7 @@ Tres caminos, según lo que tengas a mano:
    "Add file → Create new file".
 2. Nombra el archivo como el `tema` en minúsculas y con guiones, p. ej.
    `docker-y-contenedores.json` (ver `slugify()` en
-   `scripts/config-parser.js` si quieres el criterio exacto).
+   `scripts/content/config-parser.js` si quieres el criterio exacto).
 3. Pega el JSON que te dio la IA.
 4. Añade a mano una entrada en `decks/manifest.json` (es una lista;
    añade tu entrada al final, respetando la coma anterior):
@@ -161,7 +161,7 @@ Tres caminos, según lo que tengas a mano:
    archivo. Elige un emoji que represente el tema para `icono`.
 5. Sigue el flujo normal de [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md):
    rama, commit, Pull Request. Alguien de construcción ejecutará
-   `node scripts/check.js` al revisarlo — si puedes ejecutarlo tú antes
+   `node scripts/checks/check.js` al revisarlo — si puedes ejecutarlo tú antes
    (necesita Node.js), mejor: detecta errores de formato antes de abrir
    el PR.
 
@@ -173,7 +173,7 @@ Pégale el JSON que generó el chat y pídele explícitamente:
 > reglas de CLAUDE.md. Revísalo contra el checklist de
 > `guia-interna-crear-barajas.md` §4, corrige lo que haga falta, guárdalo como
 > `decks/<slug>.json`, añade la entrada en `decks/manifest.json` y
-> ejecuta `node scripts/check.js`."
+> ejecuta `node scripts/checks/check.js`."
 
 El agente hará la revisión, la integración y las comprobaciones por
 ti — el mismo checklist que aplicaría si hubiera escrito la baraja él

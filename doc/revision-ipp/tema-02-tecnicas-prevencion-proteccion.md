@@ -791,7 +791,7 @@ principios: si el módulo trae una enumeración, una carta por elemento.
 - **Anclas y el mapa de sinónimos**: el auditor (`--ancla-marcada`) exige que
   el ancla conecte con una palabra de la respuesta. Para la carta de los EPI
   hizo falta añadir la clave `epi` al bloque del tema 2 en
-  `scripts/audit-deck-anchors.js` (`casco`, `gafas`, `guantes`, `botas`,
+  `scripts/checks/audit-deck-anchors.js` (`casco`, `gafas`, `guantes`, `botas`,
   `mascarilla`), porque el índice del mapa es la **palabra exacta de la
   respuesta**: «casco» no estaba indexado como sinónimo de «epi».
 - Un ajuste de texto por el límite de frases de pista (R1): la pista «Si no te
@@ -854,7 +854,7 @@ ruido con tapones en el operario* (protección individual) frente a **cambiar
 la fuente** del ruido. El texto plano da el ancla: «combate» apunta a
 «combatir» y «donde nace» apunta a «desde el origen».
 
-- **Mapa de sinónimos del auditor**: `scripts/audit-deck-anchors.js` gana
+- **Mapa de sinónimos del auditor**: `scripts/checks/audit-deck-anchors.js` gana
   `combate` en la clave `combatir` (mismo criterio que cuando se añadió `epi`
   para la carta de los EPI): «combate» es el verbo de la respuesta, pero el
   anverso no puede escribir «combatir» (R3, sería la respuesta regalada).
@@ -996,15 +996,15 @@ antes que el extintor, que es lo que se usa en el peor momento.
 **Ronda de noviembre de 2026 (las nueve señales vuelven a ser los vectores
 oficiales, con la de caída a distinto nivel de la norma española):**
 
-- `node scripts/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
+- `node scripts/checks/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
   un documento» son preexistentes y de otros temas).
-- `node scripts/check-version-bump.js` → OK (VERSION `memofun-v233` →
+- `node scripts/checks/check-version-bump.js` → OK (VERSION `memofun-v233` →
   `memofun-v234`) y `asset-token check passed (memofun)`.
-- `node scripts/smoke-sw.js` → SW smoke PASS (`memofun-v234`).
-- `node scripts/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
-- `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
+- `node scripts/checks/smoke-sw.js` → SW smoke PASS (`memofun-v234`).
+- `node scripts/checks/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
+- `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
   → 9 barajas, **64 tarjetas, 64 con ancla, 0 avisos**.
-- `node scripts/ui-smoke.js` → UI Playwright PASS (8 rutas, 80 interacciones).
+- `node scripts/browser/ui-smoke.js` → UI Playwright PASS (8 rutas, 80 interacciones).
 - Recorrido de la baraja en la app con `scripts/one-off/revisar-senales-app.js`
   (Chromium): las **14 imágenes cargan con `200 image/jpeg`**, `naturalWidth > 0`
   y `alt` redactado, una por carta y en orden.
@@ -1021,15 +1021,15 @@ oficiales, con la de caída a distinto nivel de la norma española):**
 **Ronda de noviembre de 2026 (las nueve señales vuelven a ser los dibujos del
 recuadro de la página 20 del libro):**
 
-- `node scripts/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
+- `node scripts/checks/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
   un documento» son preexistentes y de otros temas).
-- `node scripts/check-version-bump.js` → OK (VERSION `memofun-v232` →
+- `node scripts/checks/check-version-bump.js` → OK (VERSION `memofun-v232` →
   `memofun-v233`) y `asset-token check passed (memofun)`.
-- `node scripts/smoke-sw.js` → SW smoke PASS (`memofun-v233`).
-- `node scripts/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
-- `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
+- `node scripts/checks/smoke-sw.js` → SW smoke PASS (`memofun-v233`).
+- `node scripts/checks/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
+- `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
   → 9 barajas, **64 tarjetas, 64 con ancla, 0 avisos**.
-- `node scripts/ui-smoke.js` → UI Playwright PASS (8 rutas, 77 interacciones).
+- `node scripts/browser/ui-smoke.js` → UI Playwright PASS (8 rutas, 77 interacciones).
 - Las nueve imágenes: **JPEG real** (`FF D8 FF`), 512 px de lado largo, 20-31 KB
   cada una, y las nueve sirven `200 image/jpeg` en la app.
 - Recorrido en el navegador de la baraja de señalización: el pictograma se ve
@@ -1039,15 +1039,15 @@ recuadro de la página 20 del libro):**
 
 **Ronda de noviembre de 2026 (baraja de buenas prácticas rehecha a 6 cartas):**
 
-- `node scripts/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
+- `node scripts/checks/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
   un documento» son preexistentes y de otros temas).
-- `node scripts/check-version-bump.js` → OK (VERSION `memofun-v230` →
+- `node scripts/checks/check-version-bump.js` → OK (VERSION `memofun-v230` →
   `memofun-v231`) y `asset-token check passed (memofun)`.
-- `node scripts/smoke-sw.js` → SW smoke PASS (`memofun-v231`).
-- `node scripts/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
-- `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
+- `node scripts/checks/smoke-sw.js` → SW smoke PASS (`memofun-v231`).
+- `node scripts/checks/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
+- `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
   → 9 barajas, **64 tarjetas, 64 con ancla, 0 avisos**.
-- `node scripts/ui-smoke.js` → UI Playwright PASS (8 rutas, 82 interacciones).
+- `node scripts/browser/ui-smoke.js` → UI Playwright PASS (8 rutas, 82 interacciones).
 - Recorrido en el navegador de las 6 cartas nuevas: las 6 imágenes cargan
   (`200 OK`, `image/jpeg`), con su `alt` redactado y sin errores de consola
   (solo el aviso preexistente `[i18n] missing key: core.chrome.byline`, del
@@ -1061,15 +1061,15 @@ recuadro de la página 20 del libro):**
 **Ronda de noviembre de 2026 (recortes del libro, carta suprimida y foto del
 riesgo psicosocial):**
 
-- `node scripts/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
+- `node scripts/checks/check.js` → OK (202 checks; los 17 avisos de «imagen sacada de
   un documento» son preexistentes y de otros temas).
 - `node scripts/checks/suite-markup.js` → 8 páginas montan cabecera y pie.
-- `node scripts/check-version-bump.js` → OK (VERSION `memofun-v216` → `memofun-v224`).
-- `node scripts/smoke-sw.js` → SW smoke PASS (`memofun-v224`).
-- `node scripts/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
-- `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
+- `node scripts/checks/check-version-bump.js` → OK (VERSION `memofun-v216` → `memofun-v224`).
+- `node scripts/checks/smoke-sw.js` → SW smoke PASS (`memofun-v224`).
+- `node scripts/checks/i18n-keys-smoke.js` → todas las claves registradas en todos los idiomas.
+- `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
   → 9 barajas, 59 tarjetas, 59 con ancla, 0 avisos.
-- `node scripts/ui-smoke.js` → UI Playwright PASS (8 rutas, 81 interacciones).
+- `node scripts/browser/ui-smoke.js` → UI Playwright PASS (8 rutas, 81 interacciones).
 - Recorrido Playwright de la baraja de señalización (14 cartas): las 14
   imágenes cargan (`naturalWidth > 0`), con `alt` redactado y sin errores de consola.
 - Firma y peso de las 13 imágenes de la baraja: **JPEG real** (`FF D8`) en las 13,
@@ -1077,11 +1077,11 @@ riesgo psicosocial):**
 
 **Escaneo anterior (octubre de 2026, del tema completo):**
 
-- `node scripts/check.js` → OK (209 checks).
-- `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
+- `node scripts/checks/check.js` → OK (209 checks).
+- `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion --ancla-marcada`
   → 9 barajas, 60 tarjetas, 60 con ancla, 0 avisos.
-- `node scripts/audit-topic-icons.js` → OK (14 topicGroups con icono).
-- `node scripts/audit-deck-readability.js` → 0 avisos en el tema 2.
+- `node scripts/checks/audit-topic-icons.js` → OK (14 topicGroups con icono).
+- `node scripts/checks/audit-deck-readability.js` → 0 avisos en el tema 2.
 - Recorrido Playwright de las 51 tarjetas: pregunta y respuesta no vacías,
   `img` con `naturalWidth > 0` en las 51, sin errores de página.
 - Recorrido Playwright de la baraja de señalización (14 tarjetas): las 14
@@ -1089,7 +1089,7 @@ riesgo psicosocial):**
   errores de consola.
 - Comprobación de las 60 imágenes del tema: **JPEG real** (firma = extensión),
   ≤ 90 KB, 60 MD5 distintos y ninguna imagen repetida ni huérfana.
-- `node scripts/navigation-check.js` → Navegación OK.
+- `node scripts/checks/navigation-check.js` → Navegación OK.
 
 > **Nota de alcance:** este escaneo (`ipp/tema2`) es el módulo de
 > *Itinerario Personal para la Empleabilidad*, no de *Técnicas Administrativas
@@ -1199,11 +1199,11 @@ volver a descubrirlas.
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion`
 daba **39 de 50 tarjetas «sin ancla» (R4)** y 12 con R3 antes de este
 trabajo. El mapa de sinónimos del script no conocía el vocabulario de este
 tema, así que se le añadió (EPI, señales, responsables, principios de la
 prevención, tipos de riesgo). Resultado actual: **51/51 con ancla, 0 R1,
-0 R2, 0 R3**, y `node scripts/audit-deck-readability.js` sin avisos en los
+0 R2, 0 R3**, y `node scripts/checks/audit-deck-readability.js` sin avisos en los
 temas 1 y 2.
 

@@ -26,8 +26,8 @@
  *     tarjeta como estaba.
  *
  * Uso:
- *   node scripts/apply-anchors.js audit-out/anclas/mi-mapa.json
- *   node scripts/apply-anchors.js audit-out/anclas/mi-mapa.json --check
+ *   node scripts/content/apply-anchors.js audit-out/anclas/mi-mapa.json
+ *   node scripts/content/apply-anchors.js audit-out/anclas/mi-mapa.json --check
  */
 
 'use strict';
@@ -35,13 +35,13 @@
 var fs = require('fs');
 var path = require('path');
 
-var ROOT = path.resolve(__dirname, '..');
+var ROOT = path.resolve(__dirname, '..', '..');
 var args = process.argv.slice(2);
 var check = args.indexOf('--check') !== -1;
 var mapa = args.filter(function (a) { return a !== '--check'; })[0];
 if (!mapa) {
   console.error('Falta el fichero de mapa. Ejemplo:\n' +
-    '  node scripts/apply-anchors.js audit-out/anclas/tema-1.json');
+    '  node scripts/content/apply-anchors.js audit-out/anclas/tema-1.json');
   process.exit(1);
 }
 

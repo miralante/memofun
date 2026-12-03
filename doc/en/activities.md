@@ -76,7 +76,7 @@ guide lives in [`internal-creating-decks-guide.md`](internal-creating-decks-guid
    clear clue (front), a one-sentence answer (back), and pass the
    "easy-read" rules in [`I18N.md`](I18N.md) §3.
 4. **Publish** by running the project's standard check
-   (`node scripts/check.js`) and opening a PR.
+   (`node scripts/checks/check.js`) and opening a PR.
 
 The decision between "this deck belongs in an existing course" vs.
 "this deck starts a new course" is made by the support role; the

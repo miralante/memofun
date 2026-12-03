@@ -1,4 +1,4 @@
-/* Memofun — scripts/config-parser.js
+/* Memofun — scripts/content/config-parser.js
  *
  * Parses a content config (frontmatter + optional "# Índice" section) —
  * the project's content ingestion format (see doc/es/tecnico.md §8 and
@@ -7,7 +7,7 @@
  * an external AI API from a script — it's written directly by the AI
  * coding agent working in this repository (see CLAUDE.md "Generating
  * deck content"). This module only understands the *shape* of a config
- * file; scripts/check.js uses it to validate every file under
+ * file; scripts/checks/check.js uses it to validate every file under
  * doc/curriculum/.
  */
 

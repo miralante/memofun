@@ -27,7 +27,7 @@ step 9. The two upstream sources in use are:
   CC BY-SA, **never** `-NC` / `-ND` variants, which are rejected
   at selection time).
 
-The script `scripts/buscar-imagen.js` lists candidates with their
+The script `scripts/content/buscar-imagen.js` lists candidates with their
 title, author, source URL and license so the agent can pick from
 the curated metadata rather than opening the image itself.
 
@@ -69,7 +69,7 @@ choice.
 - **No closed databases** (Getty, Shutterstock, Adobe Stock,
   similar). The bank is restricted to free / open-license sources.
 - **No scraped images without author + license.** Every image in
-  `decks/` must carry both; otherwise `scripts/check.js` fails
+  `decks/` must carry both; otherwise `scripts/checks/check.js` fails
   the build.
 
 ---

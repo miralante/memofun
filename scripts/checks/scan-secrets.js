@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Memofun — scripts/scan-secrets.js
+ * Memofun — scripts/checks/scan-secrets.js
  *
  * Best-effort scan for accidentally committed secrets (API keys,
  * tokens, private keys, etc.). Pattern-based grep over the working
@@ -10,12 +10,12 @@
  * (Gemini key, GitHub PAT, AWS access key, PEM private key, generic
  * api/secret/private_key=bearer token literals).
  *
- * Run manually: node scripts/scan-secrets.js
+ * Run manually: node scripts/checks/scan-secrets.js
  *
  * Also wired into the `secrets-scan` job in
  * .github/workflows/ci.yml so every push and PR is checked with the
  * exact same logic. Same shape as the sibling project
- * apptonomia's scripts/scan-secrets.js.
+ * apptonomia's scripts/checks/scan-secrets.js.
  *
  * Exit 0 if nothing was found, 1 if anything matched. Output:
  *   - matched files printed as `[smoke] possibly-leaked secret match in <path>`
@@ -25,7 +25,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const PATTERNS = [
   'api[_-]?key',
   'secret[_-]?key',
@@ -51,9 +51,9 @@ const PATTERN_RE = new RegExp(PATTERNS.join('|'), 'i');
 const PRUNED_DIRS = ['.git', 'node_modules', '.claude', 'graphify-out', 'decks/concepts'];
 const EXEMPT_FILES = [
   '.github/workflows/ci.yml',         // defines PATTERNS as a bash string
-  'scripts/scan-secrets.js',          // defines PATTERNS as a Node array
+  'scripts/checks/scan-secrets.js',          // defines PATTERNS as a Node array
   '.github/workflows/ci.yml',
-  'scripts/scan-secrets.js'
+  'scripts/checks/scan-secrets.js'
 ].map((p) => p.toLowerCase());
 
 // Skip binary files whose content we'd otherwise dump noise from. The

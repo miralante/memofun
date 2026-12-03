@@ -210,7 +210,7 @@ lo siga punto por punto — ver la guía completa en
 ## ✅ Validar los cambios
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No hace falta 
@@ -225,7 +225,7 @@ Si tocas cualquier archivo cacheado por `sw.js`, sube el `VERSION`
 en `sw.js` y ejecuta también:
 
 ```bash
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 ```
 
 ---

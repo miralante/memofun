@@ -27,8 +27,8 @@
  *       aviso pedagógico).
  *
  * Uso:
- *   node scripts/audit-deck-readability.js
- *   node scripts/audit-deck-readability.js --json   # solo JSON, sin
+ *   node scripts/checks/audit-deck-readability.js
+ *   node scripts/checks/audit-deck-readability.js --json   # solo JSON, sin
  *                                                    cabecera
  */
 
@@ -37,8 +37,8 @@
 var fs = require('fs');
 var path = require('path');
 
-var DECKS_DIR = path.resolve(__dirname, '..', 'decks');
-var OUT_DIR = path.resolve(__dirname, '..', 'audit-out');
+var DECKS_DIR = path.resolve(__dirname, '..', '..', 'decks');
+var OUT_DIR = path.resolve(__dirname, '..', '..', 'audit-out');
 
 var ABSTRACT_NOUNS = [
   'magnitud', 'magnitudes', 'función', 'funciones',

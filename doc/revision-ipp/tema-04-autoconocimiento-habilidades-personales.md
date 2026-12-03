@@ -283,9 +283,9 @@ marca queda con la analogía («Es como…»), que es lo que ilustra la imagen.
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-4-autoconocimiento-habilidades-personales`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-4-autoconocimiento-habilidades-personales`
 daba **42 de 44 tarjetas «sin ancla» (R4)** y 10 con R3 antes de este
 trabajo. Resultado actual: **44/44 con ancla, 0 R1, 0 R2, 0 R3**, y
-`node scripts/audit-deck-readability.js` **sin avisos en este tema** (los
+`node scripts/checks/audit-deck-readability.js` **sin avisos en este tema** (los
 que quedan en el repositorio son de otros cursos).
 

@@ -2,8 +2,8 @@
 #
 # Checks the LIVE deployed site, not the repo — catches drift between
 # what the Git connector published and what visitors actually see, the
-# class of bug scripts/check.js structurally cannot see (check.js only
-# inspects the source tree). See scripts/smoke-prod.js for the exact
+# class of bug scripts/checks/check.js structurally cannot see (check.js only
+# inspects the source tree). See scripts/checks/smoke-prod.js for the exact
 # checks (i18n key usage vs. live registration, decks/manifest.json
 # reachability, security headers from _headers).
 #
@@ -42,4 +42,4 @@ jobs:
           # Override per-fork if you have your own workers.dev URL.
           # No trailing slash — smoke-prod.js normalises.
           PROD_URL: ${{ vars.PRODUCTION_URL || 'https://memofun.miralante.workers.dev' }}
-        run: node scripts/smoke-prod.js
+        run: node scripts/checks/smoke-prod.js

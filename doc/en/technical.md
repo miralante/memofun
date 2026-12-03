@@ -124,7 +124,7 @@ the explanation:
   shown as a small caption under the image. `licencia` must be a
   license that allows commercial reuse and modification with no extra
   restriction — CC0, Public Domain, CC BY, or CC BY-SA. Never a
-  `-NC` (non-commercial) or `-ND` (no derivatives) license: `scripts/check.js`
+  `-NC` (non-commercial) or `-ND` (no derivatives) license: `scripts/checks/check.js`
   rejects both.
 - All five fields are required when `imagen` is present; a card with
   no `imagen` renders exactly as before (image is optional, per card,
@@ -139,7 +139,7 @@ the explanation:
   bytes spent for no visible quality. The shipped file in
   `assets/img/decks/<deck-slug>/<file>.<ext>` MUST therefore be a
   thumbnail (≤1024 px on the long edge) and MUST stay under 200 KB
-  on disk after the download — `scripts/check.js` fails the build over
+  on disk after the download — `scripts/checks/check.js` fails the build over
   200 KB, a hard gate (not a soft aesthetic preference): a size that
   large is itself proof the file isn't an actual thumbnail, and enough
   of them would blow the Cloudflare deploy budget on their own.
@@ -155,7 +155,7 @@ the explanation:
   size and the right tool for this exact case — same author, same
   license, just smaller; (c) only if neither (a) nor (b) works,
   abort and report the missing image — never fall back to the
-  full-res `image` URL as a default. `scripts/check.js` enforces the
+  full-res `image` URL as a default. `scripts/checks/check.js` enforces the
   budget so this rule can't silently slip.
 
 **Deck files are Memofun's data shards.** The application fetches the
@@ -164,7 +164,7 @@ layout is already the correct shard boundary. If a deck approaches 20 MiB,
 split its cards into another deck JSON with a new `decks/manifest.json` entry
 using the existing numbered filename convention, before reaching 25 MiB. Do
 not concatenate all decks into one data bundle.
-- Sourcing: `node scripts/buscar-imagen.js "<term>"` searches Openverse
+- Sourcing: `node scripts/content/buscar-imagen.js "<term>"` searches Openverse
   (openverse.org, no key needed) restricted to those same safe
   licenses and lists candidates — title, source, and both a `thumb`
   and a full-res `image` URL — for a human/agent to review and pick;
@@ -419,7 +419,7 @@ Rules:
   from the topic's folder). It appears as one more card after the topic's
   decks on the topic screen (`app.js`, `selfTestCardHtml`). It stores no
   results: "Check" only shows what to review.
-- `scripts/check.js` §13 validates the shape and that every topic with
+- `scripts/checks/check.js` §13 validates the shape and that every topic with
   decks has its file.
 
 ## 5. Accessibility rules
@@ -477,7 +477,7 @@ from the network (standard HTTP cache). This is deliberate: decks can change
 without bumping `VERSION`, and the Cloudflare cache for those paths is already
 configured in `_headers`.
 
-**Local verification before pushing.** Run `node scripts/check-version-bump.js`
+**Local verification before pushing.** Run `node scripts/checks/check-version-bump.js`
 after editing `sw.js` or any file listed in `FILES` — the same check that runs
 as the `cache-bump` job in CI. The rule is the same: bump on every commit that
 touches a file in `FILES` (or adds one).
@@ -511,9 +511,9 @@ agent directly instead of by a script:
   follow it closely. See the example in `config.md`, or the
   ready-made library in `doc/curriculum/`.
 
-`scripts/config-parser.js` keeps the **parsing** of this format
+`scripts/content/config-parser.js` keeps the **parsing** of this format
 (`parseMarkdown()`, `parseIndice()`, `slugify()`) as pure functions,
-no network, no keys — used by `scripts/check.js` to validate that
+no network, no keys — used by `scripts/checks/check.js` to validate that
 every file under `doc/curriculum/` has correct frontmatter and, if it
 declares an outline, that it isn't empty. It doesn't generate content;
 it only understands its shape.
@@ -539,19 +539,19 @@ it only understands its shape.
 6. The content gets reviewed (by whoever asked for it, or by the agent
    applying the checklist) before it's considered published.
 
-## 9. `scripts/check.js` and `scripts/check-version-bump.js`
+## 9. `scripts/checks/check.js` and `scripts/checks/check-version-bump.js`
 
 Same pattern as the rest of the apps of the suite: dependency-free
 structural checks meant to run before every change.
 
-- **`node scripts/check.js`**: JS syntax across the whole site, ES/EN
+- **`node scripts/checks/check.js`**: JS syntax across the whole site, ES/EN
   key parity, that `sw.js` doesn't list a non-existent file, that
   `manifest.json` icons exist, that no user-facing page mentions
   disability or clinical language, that `_headers`' CSP is well-formed,
   that every `data-i18n*`/`App.i18n.t()` resolves to a registered key,
   and that `decks/manifest.json` points to real `.json` files with a
   non-empty `tarjetas` array.
-- **`node scripts/check-version-bump.js`**: fails if a file listed in
+- **`node scripts/checks/check-version-bump.js`**: fails if a file listed in
   `sw.js` changed in the diff without `VERSION` being bumped
   (`CLAUDE.md` rule). Skips the check if there's no git repository or
   no previous commit to diff against.
@@ -746,7 +746,7 @@ the **template**; deviations are called out where they apply.
 
 Each standalone folder ships its own `strings.es.js` /
 `strings.en.js`. They follow the **flat-key, IIFE-register**
-pattern; `scripts/check.js` extracts the dictionary via
+pattern; `scripts/checks/check.js` extracts the dictionary via
 `vm.createContext` with a stub `App.i18n.register` and enforces
 key parity between locales.
 
@@ -873,7 +873,7 @@ Two rules govern changes to `FILES`:
    because the `activate` handler only purges caches with a
    different name.
 
-`scripts/check-version-bump.js` enforces (2): it
+`scripts/checks/check-version-bump.js` enforces (2): it
 `git show HEAD:sw.js` to see what `VERSION` was at the last
 commit, compares against the current `VERSION`, and checks
 that `FILES` and the diff against HEAD agree. If they don't,
@@ -902,7 +902,7 @@ incomplete until **every** file in this list is updated:
    `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
 6. `sw.js`: add the new `strings.<locale>.js` files to
    `FILES` and bump `VERSION`.
-7. `scripts/check.js`: the parity check works in N locales
+7. `scripts/checks/check.js`: the parity check works in N locales
    with no code change (it picks up every
    `strings.<locale>.js` pair via `fs.readdirSync`); confirm
    the script still passes after the locale is added.
@@ -957,8 +957,8 @@ Run this on every PR that touches any of the surface files
 (`*.html`, `*.js`, `*.css`, `sw.js`, `manifest.json`, `data.js`):
 
 ```bash
-node scripts/check.js           # must report OK (N checks, no failures)
-node scripts/check-version-bump.js   # must pass
+node scripts/checks/check.js           # must report OK (N checks, no failures)
+node scripts/checks/check-version-bump.js   # must pass
 ```
 
 Then open the affected pages in a browser at

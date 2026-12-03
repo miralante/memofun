@@ -1,5 +1,5 @@
 # Resize / re-encode JPGs to come in under the 200 KB hard cap that
-# scripts/check.js enforces (technical.md section 3.1). Uses
+# scripts/checks/check.js enforces (technical.md section 3.1). Uses
 # System.Drawing only -- no ImageMagick / mozjpeg / sharp, because
 # nothing else is installed and the project does not pull a runtime
 # image library.

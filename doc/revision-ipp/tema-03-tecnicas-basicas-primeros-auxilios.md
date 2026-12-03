@@ -284,12 +284,12 @@ volver a descubrirlas.
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-3-tecnicas-basicas-primeros-auxilios`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-3-tecnicas-basicas-primeros-auxilios`
 daba **38 de 42 tarjetas «sin ancla» (R4)** y 15 con R3 antes de este
 trabajo. El vocabulario de primeros auxilios (botiquín, PAS, signos
 vitales, emergencias) se añadió al mapa de sinónimos de
-`scripts/audit-deck-anchors.js`. Resultado actual: **42/42 con ancla, 0 R1,
-0 R2, 0 R3**, y `node scripts/audit-deck-readability.js` sin avisos en este
+`scripts/checks/audit-deck-anchors.js`. Resultado actual: **42/42 con ancla, 0 R1,
+0 R2, 0 R3**, y `node scripts/checks/audit-deck-readability.js` sin avisos en este
 tema.
 
 ### Pendiente de otra pasada (no es de anclas)

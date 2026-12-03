@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * scripts/limpiar-graphify-cache.js — housekeeping for Memofun's
+ * scripts/dev/limpiar-graphify-cache.js — housekeeping for Memofun's
  * local graphify build output.
  *
  * The `graphify` AI agent tool (see CLAUDE.md and `.graphifyignore`)
@@ -18,9 +18,9 @@
  * project has no npm dependencies).
  *
  * Usage:
- *   node scripts/limpiar-graphify-cache.js            # dry-run (default): shows what would be removed
- *   node scripts/limpiar-graphify-cache.js --apply    # actually removes the directory
- *   node scripts/limpiar-graphify-cache.js --help
+ *   node scripts/dev/limpiar-graphify-cache.js            # dry-run (default): shows what would be removed
+ *   node scripts/dev/limpiar-graphify-cache.js --apply    # actually removes the directory
+ *   node scripts/dev/limpiar-graphify-cache.js --help
  *
  * Why a dry-run by default: deleting is irreversible, and a maintainer
  * who runs this from muscle memory shouldn't have to think twice.
@@ -31,7 +31,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const TARGET = path.join(ROOT, 'graphify-out');
 
 function bytesHuman(n) {
@@ -72,9 +72,9 @@ const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
   console.log(
     'Usage:\n' +
-    '  node scripts/limpiar-graphify-cache.js            # dry-run (default): shows what would be removed\n' +
-    '  node scripts/limpiar-graphify-cache.js --apply    # actually removes graphify-out/\n' +
-    '  node scripts/limpiar-graphify-cache.js --help\n'
+    '  node scripts/dev/limpiar-graphify-cache.js            # dry-run (default): shows what would be removed\n' +
+    '  node scripts/dev/limpiar-graphify-cache.js --apply    # actually removes graphify-out/\n' +
+    '  node scripts/dev/limpiar-graphify-cache.js --help\n'
   );
   process.exit(0);
 }

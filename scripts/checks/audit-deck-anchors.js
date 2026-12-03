@@ -36,9 +36,9 @@
  * cumplen todavía.
  *
  * Uso:
- *   node scripts/audit-deck-anchors.js <carpeta-de-barajas>
- *   node scripts/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas
- *   node scripts/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas --ancla-marcada
+ *   node scripts/checks/audit-deck-anchors.js <carpeta-de-barajas>
+ *   node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas
+ *   node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas --ancla-marcada
  */
 
 'use strict';
@@ -52,10 +52,10 @@ var dir = process.argv[2];
 var EXIGIR_ANCLA = process.argv.indexOf('--ancla-marcada') !== -1;
 if (!dir && require.main === module) {
   console.error('Falta la carpeta de barajas. Ejemplo:\n' +
-    '  node scripts/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas');
+    '  node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas');
   process.exit(1);
 }
-var OUT_DIR = path.resolve(__dirname, '..', 'audit-out');
+var OUT_DIR = path.resolve(__dirname, '..', '..', 'audit-out');
 
 /* Raíces: el anverso puede apuntar al término con otra forma de la misma
  * palabra (organiza → Organización, plan → Planificación). */

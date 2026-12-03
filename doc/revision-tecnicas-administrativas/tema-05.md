@@ -255,7 +255,7 @@ cada elemento. La regla está en `doc/es/guia-crear-elementos.md` §2.3.
 
 ### Cómo se comprobó
 
-El detector oficial (`scripts/audit-deck-anchors.js`) solo exige **una** ancla
+El detector oficial (`scripts/checks/audit-deck-anchors.js`) solo exige **una** ancla
 por tarjeta, así que se escribió una comprobación más exigente: **cada palabra
 de contenido de la respuesta** tiene su ancla en el anverso, ninguna palabra de
 la respuesta aparece escrita en el anverso (no se regala la respuesta) y cada
@@ -282,7 +282,7 @@ de la oficina?». Así llegaron a publicarse unos caracteres chinos dentro de
 la tarjeta.
 
 Se corrigió (el anverso definitivo es «¿Para qué sirve el tablón de
-anuncios de la oficina?») y, para que no pueda volver a pasar, `scripts/check.js`
+anuncios de la oficina?») y, para que no pueda volver a pasar, `scripts/checks/check.js`
 **falla** ahora si el texto de una tarjeta o de una autoevaluación trae
 ideogramas CJK o mojibake (un UTF-8 guardado como Latin-1). Los metadatos de
 la imagen (título y autor) quedan fuera del control: hay fotografías de

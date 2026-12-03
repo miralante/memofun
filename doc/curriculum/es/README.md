@@ -119,7 +119,7 @@ inventados.
    Los índices de este directorio marcan **qué** cubrir; la calidad
    final de cada tarjeta (lectura fácil, tono, datos curiosos) sigue
    mereciendo una revisión, igual que con cualquier otra baraja.
-4. Comprueba que todo encaja con `node scripts/check.js` y abre
+4. Comprueba que todo encaja con `node scripts/checks/check.js` y abre
    `index.html` — la baraja ya está en la app.
 
 Estos archivos son plantillas de partida, no un currículo oficial

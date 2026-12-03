@@ -76,9 +76,9 @@ palabra que devuelva el término de la respuesta, sin regalar el término.
   recortaron a tres las frases de pista de «Las cuatro categorías». El
   tema 1 queda con **0 avisos** del auditor oficial, del auditor de
   legibilidad y del comprobador estricto.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-1-seguridad-y-salud`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-1-seguridad-y-salud`
   → 45/45 con ancla, 0 R1/R2/R3. Para que el detector entendiera este
-  tema se le añadió su vocabulario a `scripts/audit-deck-anchors.js` y se
+  tema se le añadió su vocabulario a `scripts/checks/audit-deck-anchors.js` y se
   corrigió el conteo de frases de pista (el punto que deja el `<mark>`
   inicial se contaba como frase).
 
@@ -226,7 +226,7 @@ solo dentro de la analogía del `<mark>`.
   entregando su currículum en «Redes de contacto». Reasignadas por lo que
   muestran.
 - **Tabla de anclas** en `doc/revision-ipp/tema-07-la-busqueda-de-empleo.md`.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-7-la-busqueda-de-empleo`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-7-la-busqueda-de-empleo`
   → 44/44 con ancla, 0 R1/R2/R3, y sin avisos de legibilidad. La
   comprobación estricta por parte (`audit-out/strict-anchors.js`, que exige
   un ancla por parte de la respuesta en texto plano) también da 0 avisos.
@@ -435,10 +435,10 @@ Las 23 tarjetas del tema 6 se repasaron contra la regla del ancla
   de 25 años» a los ciclos y al Bachillerato; en la fuente (pag60) la edad
   solo se aplica al acceso a la universidad.
 - **Tabla de anclas** en `doc/revision-ipp/tema-06-itinerarios-academicos-profesionales.md`.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-6-itinerarios-academicos-profesionales`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-6-itinerarios-academicos-profesionales`
   → 23/23 con ancla, 0 R1/R2/R3, y sin avisos de legibilidad.
 - **Pendiente:** las 23 imágenes del tema 6 son miniaturas de PDF (portadas
-  que además nombran la respuesta). `scripts/check.js` avisa de las cuatro
+  que además nombran la respuesta). `scripts/checks/check.js` avisa de las cuatro
   barajas; hay que sustituirlas por fotos que ilustren la pista.
 
 ### Conceptos y dónde se han gastado ya
@@ -512,7 +512,7 @@ Las 36 tarjetas del tema 5 se repasaron contra la regla del ancla
   definiciones de pag47. El mazo sigue con 3 tarjetas y el manifiesto no
   cambia.
 - **Tabla de anclas** en `doc/revision-ipp/tema-05-habilidades-personales.md`.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-5-habilidades-personales`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-5-habilidades-personales`
   → 36/36 con ancla, 0 R1/R2/R3, y sin avisos de legibilidad.
 
 ### Conceptos y dónde se han gastado ya
@@ -592,7 +592,7 @@ de los otros temas: casi todas las barajas son de definiciones, así que el
   «la pantalla y el ratón», «prestar oído a lo que te dice el otro»,
   «clavar con un martillo» o «cuatro cuadrantes».
 - **Tabla de anclas** en `doc/revision-ipp/tema-04-autoconocimiento-habilidades-personales.md`.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-4-autoconocimiento-habilidades-personales`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-4-autoconocimiento-habilidades-personales`
   → 44/44 con ancla, 0 R1/R2/R3, y sin avisos de legibilidad.
 
 ### Conceptos y dónde se han gastado ya
@@ -663,7 +663,7 @@ Las 42 tarjetas del tema 3 se repasaron contra la regla del ancla
 - **Nueve tarjetas** del botiquín tenían dos `<mark>`; la regla del
   proyecto es una por tarjeta.
 - **Tabla de anclas** en `doc/revision-ipp/tema-03-tecnicas-basicas-primeros-auxilios.md`.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-3-tecnicas-basicas-primeros-auxilios`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-3-tecnicas-basicas-primeros-auxilios`
   → 42/42 con ancla, 0 R1/R2/R3.
 - **Pendiente:** las imágenes del tema siguen siendo miniaturas de PDF
   (`check.js` lo avisa); hay que sustituirlas por fotos que ilustren la
@@ -775,9 +775,9 @@ palabra que devuelva el término de la respuesta, sin regalar el término.
   «la máquina que lo hace» (origen) o «la familia de peligros» (los cinco
   tipos de riesgo).
 - **Tabla de anclas** en `doc/revision-ipp/tema-02-tecnicas-prevencion-proteccion.md`.
-- **Auditor:** `node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion`
+- **Auditor:** `node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-2-tecnicas-prevencion-proteccion`
   → 60/60 con ancla, 0 R1/R2/R3. El vocabulario de este tema se añadió al
-  mapa de sinónimos de `scripts/audit-deck-anchors.js`.
+  mapa de sinónimos de `scripts/checks/audit-deck-anchors.js`.
 
 ### Conceptos y dónde se han gastado ya
 

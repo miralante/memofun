@@ -264,7 +264,7 @@ A "good" Memofun deck obeys these rules (full rationale in
 | **No duplicate concept** in the same deck. | Two cards on the same idea in a row is filler, not reinforcement. |
 | **Repetition across decks** is welcome when it adds a nuance. | Same idea, different angle, across decks = reinforcement. |
 | **Topic label matches the course / level**. | Lets the topic filter show it in the right group. |
-| **All UI strings** added to BOTH `strings.es.js` and `strings.en.js`. | i18n parity (enforced by `scripts/check.js`). |
+| **All UI strings** added to BOTH `strings.es.js` and `strings.en.js`. | i18n parity (enforced by `scripts/checks/check.js`). |
 | **Reviewed aloud** with a learner (or someone playing the learner) before publishing. | A card that confuses the reviewer confuses the learner. |
 
 ---

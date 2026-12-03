@@ -81,7 +81,7 @@ retenido lo esencial del tema antes de pasar al siguiente.
 - **Opt-in por tema**: la autoevaluación se crea solo para los temas cuyo
   material está subido y verificado. El tema se marca con `"selfTest": true`
   en sus entradas de `decks/manifest.json`; sin esa marca no hay test ni
-  tarjeta en la pantalla de temas. `scripts/check.js` §13 valida la forma de
+  tarjeta en la pantalla de temas. `scripts/checks/check.js` §13 valida la forma de
   cada test declarado y avisa de los ficheros sueltos que ningún tema
   reclama.
 - **Del mismo temario**: las preguntas salen solo del contenido de ese

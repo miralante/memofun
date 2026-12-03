@@ -530,7 +530,7 @@ cada elemento. La regla está en `doc/es/guia-crear-elementos.md` §2.3.
 
 ### Cómo se comprobó
 
-El detector oficial (`scripts/audit-deck-anchors.js`) solo exige **una** ancla
+El detector oficial (`scripts/checks/audit-deck-anchors.js`) solo exige **una** ancla
 por tarjeta, así que se usó la misma comprobación estricta que en el tema 5:
 **cada palabra de contenido de la respuesta** tiene su ancla en el anverso,
 ninguna palabra de la respuesta aparece escrita en el anverso (no se regala la

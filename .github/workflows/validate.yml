@@ -11,7 +11,7 @@
 # Chromium separately.
 #
 # Job list, in order:
-#   1. check         — main gate. Runs scripts/check.js (92 checks).
+#   1. check         — main gate. Runs scripts/checks/check.js (92 checks).
 #   2. cache-bump    — pre-deploy safety net. Fails if a file listed in
 #                      sw.js FILES changed in this diff without VERSION
 #                      also being bumped (silently invisible to any
@@ -23,11 +23,11 @@
 #                      default; missing keys are content gaps to fix
 #                      in strings.<locale>.js, not a CI gate. Same
 #                      pattern as the sibling apptonomia project's
-#                      scripts/i18n-keys-smoke.js.
+#                      scripts/checks/i18n-keys-smoke.js.
 #   4. secrets-scan — best-effort scan for accidentally committed
 #                      secrets (API keys, tokens, private keys);
 #                      pattern-based, not a substitute for GitHub's
-#                      native push protection. Runs scripts/scan-secrets.js.
+#                      native push protection. Runs scripts/checks/scan-secrets.js.
 #
 # Production smoke testing against the live URL lives in
 # .github/workflows/smoke-prod.yml (scheduled every 6h + on-demand).
@@ -82,7 +82,7 @@ jobs:
 
       - name: Verify VERSION was bumped when a cached file changed
         # DIFF_BASE matches the script's documented contract — see the
-        # header comment in scripts/check-version-bump.js.
+        # header comment in scripts/checks/check-version-bump.js.
         #
         # Special cases handled in two layers:
         #  1. On a PR, use the PR's base SHA (always a real commit,
@@ -97,11 +97,11 @@ jobs:
         # `git diff` against the zero SHA lists *every* file in the
         # repo as added, which falsely flags every sw.js-cached file
         # as "changed without a bump" — the fix exists to avoid that
-        # false positive. See scripts/check-version-bump.js for the
+        # false positive. See scripts/checks/check-version-bump.js for the
         # matching fallback chain (DIFF_BASE → HEAD~1 → skip).
         env:
           DIFF_BASE: ${{ github.event.pull_request.base.sha || (github.event.before == '0000000000000000000000000000000000000000' && 'HEAD~1') || github.event.before }}
-        run: node scripts/check-version-bump.js
+        run: node scripts/checks/check-version-bump.js
 
   i18n-smoke:
     name: i18n smoke (informational, --strict flag)
@@ -121,7 +121,7 @@ jobs:
           node-version: '20'
 
       - name: i18n keys smoke test
-        run: node scripts/i18n-keys-smoke.js
+        run: node scripts/checks/i18n-keys-smoke.js
 
   secrets-scan:
     name: scan for accidentally committed secrets
@@ -134,7 +134,7 @@ jobs:
         # Same script that maintainers run locally; grep version of
         # the pattern list lived here inline before, but extracting it
         # lets the same logic be exercised pre-push.
-        run: node scripts/scan-secrets.js
+        run: node scripts/checks/scan-secrets.js
 
   ui-smoke:
     name: Playwright UI and service-worker smoke
@@ -158,7 +158,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run the UI crawler
-        # The crawler (scripts/ui-smoke.js) walks every public route and
+        # The crawler (scripts/browser/ui-smoke.js) walks every public route and
         # presses every control it finds. It is the wide net.
         run: npm run test:crawl
 

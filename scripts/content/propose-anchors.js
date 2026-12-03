@@ -17,16 +17,16 @@
  *     el ancla tiene que estar en el anverso, no solo en la analogía).
  *
  * Uso:
- *   node scripts/propose-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas
- *   node scripts/propose-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas --json
- *   node scripts/propose-anchors.js decks/... --salida=audit-out/anclas/mi-tema.json
+ *   node scripts/content/propose-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas
+ *   node scripts/content/propose-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas --json
+ *   node scripts/content/propose-anchors.js decks/... --salida=audit-out/anclas/mi-tema.json
  */
 
 'use strict';
 
 var fs = require('fs');
 var path = require('path');
-var auditor = require('./audit-deck-anchors.js');
+var auditor = require('../checks/audit-deck-anchors.js');
 
 var RAICES = auditor.RAICES;
 var SINONIMOS = auditor.SINONIMOS;
@@ -45,10 +45,10 @@ process.argv.slice(2).forEach(function (a) {
 });
 if (!base) {
   console.error('Falta la carpeta de barajas. Ejemplo:\n' +
-    '  node scripts/propose-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas');
+    '  node scripts/content/propose-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas');
   process.exit(1);
 }
-var OUT_DIR = path.resolve(__dirname, '..', 'audit-out');
+var OUT_DIR = path.resolve(__dirname, '..', '..', 'audit-out');
 
 /* Quita las etiquetas y devuelve el texto plano con la MISMA separación de
  * palabras que usa el auditor (para que raíz y sinónimos casen igual). */
@@ -221,7 +221,7 @@ function main() {
       var cands = candidatos(q, a);
       var elegida = cands[0] || null;
       out.push({
-        file: path.relative(path.resolve(__dirname, '..'), f),
+        file: path.relative(path.resolve(__dirname, '..', '..'), f),
         idx: i,
         answer: auditor.norm(a),
         propuesta: elegida ? elegida.palabra : null,
@@ -259,7 +259,7 @@ function main() {
   }
 
   if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
-  var destino = path.resolve(__dirname, '..', salida);
+  var destino = path.resolve(__dirname, '..', '..', salida);
   var dirDestino = path.dirname(destino);
   if (!fs.existsSync(dirDestino)) fs.mkdirSync(dirDestino, { recursive: true });
   fs.writeFileSync(destino,

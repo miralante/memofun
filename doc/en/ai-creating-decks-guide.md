@@ -38,7 +38,7 @@ access to the repository and ask it to:
    exists for your course/subject.
 3. Write `decks/<slug>.json` and add the entry to
    `decks/manifest.json`.
-4. Run `node scripts/check.js` (and `check-version-bump.js` if it
+4. Run `node scripts/checks/check.js` (and `check-version-bump.js` if it
    touched any file cached by `sw.js`).
 5. If the tool can also open a Pull Request, even better — still walk
    through the checklist in

@@ -100,7 +100,7 @@ Reglas del ancla:
   criterio**: «el primero de los tres», «está en el medio», «su tamaño
   es enorme».
 
-Cómo se comprueba: `node scripts/audit-deck-anchors.js decks/<curso>`
+Cómo se comprueba: `node scripts/checks/audit-deck-anchors.js decks/<curso>`
 marca las tarjetas sin ancla (regla R4) y las que regalan la respuesta
 (regla R3). Con `--ancla-marcada` comprueba además que el ancla esté
 subrayada (R5) y que lo subrayado apunte de verdad al término (R6).
@@ -187,7 +187,7 @@ con un chat de IA suelto, en
       `alt` describe lo que se ve de verdad.
 - [ ] Baraja revisada en voz alta con la persona (o con alguien
       haciendo de persona) antes de publicar.
-- [ ] `node scripts/check.js` pasa.
+- [ ] `node scripts/checks/check.js` pasa.
 - [ ] Caché del service worker: `VERSION` subida en `sw.js` si la
       nueva baraja debe estar disponible sin conexión (por
       defecto: sí).

@@ -194,15 +194,15 @@ volver a descubrirlas.
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-6-itinerarios-academicos-profesionales`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-6-itinerarios-academicos-profesionales`
 daba **21 de 23 tarjetas «sin ancla» (R4)** y 12 con R3 antes de este
 trabajo. Resultado actual: **23/23 con ancla, 0 R1, 0 R2, 0 R3**, y
-`node scripts/audit-deck-readability.js` **sin avisos en este tema**.
+`node scripts/checks/audit-deck-readability.js` **sin avisos en este tema**.
 
 ### Pendiente: las imágenes
 
 Las 23 imágenes del tema 6 son miniaturas de PDF (las portadas de las
 páginas del módulo), y esas portadas llevan el nombre del concepto en
-grande. `scripts/check.js` avisa de las cuatro barajas. Sustituirlas por
+grande. `scripts/checks/check.js` avisa de las cuatro barajas. Sustituirlas por
 fotos que ilustren la pista es un trabajo aparte, pendiente.
 

@@ -147,7 +147,7 @@ Three paths, depending on what you have access to:
    "Add file → Create new file".
 2. Name the file after the `tema`, lowercase and hyphenated, e.g.
    `docker-and-containers.json` (see `slugify()` in
-   `scripts/config-parser.js` for the exact rule if you want to match
+   `scripts/content/config-parser.js` for the exact rule if you want to match
    it precisely).
 3. Paste the JSON the AI gave you.
 4. Add an entry to `decks/manifest.json` by hand (it's a list — add
@@ -161,7 +161,7 @@ Three paths, depending on what you have access to:
    emoji that represents the topic for `icono`.
 5. Follow the normal [`CONTRIBUTING.md`](../../CONTRIBUTING.md) flow:
    branch, commit, Pull Request. Someone from the build role will run
-   `node scripts/check.js` when reviewing it — if you can run it
+   `node scripts/checks/check.js` when reviewing it — if you can run it
    yourself first (needs Node.js), even better: it catches formatting
    errors before you open the PR.
 
@@ -174,7 +174,7 @@ Paste it the JSON the chat generated and ask it explicitly:
 > CLAUDE.md. Review it against the checklist in
 > `internal-creating-decks-guide.md` §4, fix anything that's off, save it as
 > `decks/<slug>.json`, add the entry to `decks/manifest.json`, and run
-> `node scripts/check.js`."
+> `node scripts/checks/check.js`."
 
 The agent will do the review, the integration, and the checks for you
 — the same checklist it would apply if it had written the deck itself

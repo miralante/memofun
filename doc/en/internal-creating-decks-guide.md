@@ -122,7 +122,7 @@ generating a deck or afterwards, for one card or the whole deck:
 
 For each card, the agent:
 
-1. Searches `node scripts/buscar-imagen.js "<term>"` — this queries
+1. Searches `node scripts/content/buscar-imagen.js "<term>"` — this queries
    Openverse (openverse.org), a free image bank aggregating openly
    licensed photos with no signup needed, restricted to licenses that
    allow reuse and modification with no extra restriction (CC0, Public
@@ -162,7 +162,7 @@ For each card, the agent:
    missing image — never use the full-res `image` URL as a default.
    **Size budget: the saved file must end up under 200 KB on disk**
    (≤1024 px on the long edge — see `technical.md` §3.1). The check
-   in `scripts/check.js` fails the build over 200 KB.
+   in `scripts/checks/check.js` fails the build over 200 KB.
 4. Adds the `imagen` field to that card with all its subfields
    (`archivo`, `alt`, `titulo`, `autor`, `fuente`, `licencia`) — `alt`
    describes what the image actually shows, in the deck's language.
@@ -205,7 +205,7 @@ reviewing any content before a test. Check:
       §1.3).
 - [ ] If you asked for an outline: **every point is covered**.
 - [ ] If any card has an `imagen`: the license is CC0/Public Domain/CC
-      BY/CC BY-SA (never `-NC`/`-ND` — `scripts/check.js` catches this,
+      BY/CC BY-SA (never `-NC`/`-ND` — `scripts/checks/check.js` catches this,
       but worth a human glance too) and `alt` describes the image
       itself. Whether the picture actually matches the card is *not*
       re-verified here — the search title/source was already the
@@ -222,7 +222,7 @@ If something's off, ask the agent to rewrite that card, or edit the
 ## 5. Checking everything fits together
 
 ```
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 Validates, among other things, that `decks/manifest.json` points to

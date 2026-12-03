@@ -3,10 +3,10 @@
  * Memofun — production smoke test.
  *
  * Catches drift between what's deployed and what visitors are actually
- * served — the class of bug scripts/check.js structurally cannot see,
+ * served — the class of bug scripts/checks/check.js structurally cannot see,
  * because check.js only inspects the source tree, not what the live
  * Cloudflare Workers edge is serving. The model and trigger are the
- * same as sinonimia/scripts/smoke-prod.js: cron-scheduled (every 6h,
+ * same as sinonimia/scripts/checks/smoke-prod.js: cron-scheduled (every 6h,
  * see .github/workflows/smoke-prod.yml) so drift caused by stale
  * caches is caught within the window, not only at deploy time.
  *
@@ -35,8 +35,8 @@
  *      X-Content-Type-Options, Content-Security-Policy,
  *      Referrer-Policy) are still present.
  *
- * Run manually: node scripts/smoke-prod.js
- * Against another deploy: PROD_URL=https://... node scripts/smoke-prod.js
+ * Run manually: node scripts/checks/smoke-prod.js
+ * Against another deploy: PROD_URL=https://... node scripts/checks/smoke-prod.js
  */
 
 const PROD_URL = (process.env.PROD_URL || 'https://memofun.miralante.workers.dev').replace(/\/$/, '');

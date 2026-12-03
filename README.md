@@ -194,7 +194,7 @@ want the deck to follow it point by point — see the full guide at
 ## ✅ Validating changes
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No 
@@ -208,7 +208,7 @@ If you touched any file cached by `sw.js`, also bump `VERSION` in
 `sw.js` and run:
 
 ```bash
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 ```
 
 ---

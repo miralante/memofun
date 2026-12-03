@@ -117,7 +117,7 @@ toda la baraja:
 
 Para cada tarjeta, el agente:
 
-1. Busca con `node scripts/buscar-imagen.js "<término>"` — esto
+1. Busca con `node scripts/content/buscar-imagen.js "<término>"` — esto
    consulta Openverse (openverse.org), un banco de imágenes gratuito
    que agrega fotos con licencia abierta, sin necesidad de registro,
    restringido a licencias que permiten reutilizar y modificar sin
@@ -160,7 +160,7 @@ Para cada tarjeta, el agente:
    la URL `image` a resolución completa como opción por defecto.
    **Presupuesto de tamaño: el archivo guardado tiene que quedar por
    debajo de 200 KB en disco** (≤1024 px en el lado largo — ver
-   `tecnico.md` §3.1). El check en `scripts/check.js` falla el build
+   `tecnico.md` §3.1). El check en `scripts/checks/check.js` falla el build
    por encima de 200 KB.
 4. Añade el campo `imagen` a esa tarjeta con todos sus subcampos
    (`archivo`, `alt`, `titulo`, `autor`, `fuente`, `licencia`) — `alt`
@@ -205,7 +205,7 @@ idea que revisar cualquier contenido antes de un examen. Comprueba:
       no se estudian en ese curso (`SPEC.md` §1.3).
 - [ ] Si pediste un índice: **todos los puntos están cubiertos**.
 - [ ] Si alguna tarjeta tiene `imagen`: la licencia es CC0/Dominio
-      público/CC BY/CC BY-SA (nunca `-NC`/`-ND` — `scripts/check.js` lo
+      público/CC BY/CC BY-SA (nunca `-NC`/`-ND` — `scripts/checks/check.js` lo
       detecta, pero conviene un vistazo humano también) y el texto
       `alt` describe la propia imagen. Si de verdad muestra lo que
       trata la tarjeta *no* se reverifica aquí — el título/fuente de la
@@ -223,7 +223,7 @@ Si algo no cumple, pide al agente que reescriba esa tarjeta o edita el
 ## 5. Comprobar que todo encaja
 
 ```
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 Valida, entre otras cosas, que `decks/manifest.json` apunta a archivos

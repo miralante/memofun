@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * scripts/i18n-keys-smoke.js — i18n key usage vs. registration smoke
+ * scripts/checks/i18n-keys-smoke.js — i18n key usage vs. registration smoke
  * for Memofun.
  *
  * Walks every page (root index.html, settings/, tools/study/) and
@@ -10,17 +10,17 @@
  * reports per-locale missing keys. It does NOT fail by default —
  * missing keys are content gaps to be fixed in the strings.<locale>.js
  * file, not a CI gate (use --strict to fail on missing keys, like
- * the sibling apptonomia's scripts/i18n-keys-smoke.js does).
+ * the sibling apptonomia's scripts/checks/i18n-keys-smoke.js does).
  *
  * The structural "missing key" check that DOES fail is already in
- * scripts/check.js — this script is the wider, informational version
+ * scripts/checks/check.js — this script is the wider, informational version
  * that also covers the less-common locales a fork might add.
  *
  * Run over every locale dir:
- *   node scripts/i18n-keys-smoke.js
+ *   node scripts/checks/i18n-keys-smoke.js
  *
  * Or fail the job on missing keys:
- *   node scripts/i18n-keys-smoke.js --strict
+ *   node scripts/checks/i18n-keys-smoke.js --strict
  *
  * Default locale set matches the i18n module's `SUPPORTED` list; if
  * you add a new locale to assets/js/i18n.js's SUPPORTED array, add
@@ -32,7 +32,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 
 const SUPPORTED = ['es', 'en'];
 
@@ -105,7 +105,7 @@ function flattenKeys(obj, prefix, out) {
 //
 // We can't just sum the per-script register() calls: i18n.js wraps
 // register() inside an IIFE that re-assigns window.App.i18n after
-// our interceptor runs. Same approach as scripts/smoke-prod.js:
+// our interceptor runs. Same approach as scripts/checks/smoke-prod.js:
 // run assets/js/i18n.js first, then monkey-patch the resulting
 // App.i18n.register so subsequent strings.<locale>.js calls feed
 // our `registered` map. Additionally we read i18n.js's internal

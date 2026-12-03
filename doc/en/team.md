@@ -82,7 +82,7 @@ This is the **support role**'s task. The full workflow lives in
    the learner) before publishing. A card that confuses the reviewer
    will confuse the learner.
 5. **Open a PR** with the deck JSON file and run
-   `node scripts/check.js`.
+   `node scripts/checks/check.js`.
 
 ---
 

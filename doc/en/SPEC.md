@@ -78,7 +78,7 @@ learner check, without pressure and without a grade, whether they have
 kept the essentials of the topic before moving on.
 
 - **Required**: no topic with decks is complete without its
-  self-assessment. `scripts/check.js` fails if it is missing.
+  self-assessment. `scripts/checks/check.js` fails if it is missing.
 - **From the same syllabus**: questions come only from that topic's
   content (the photographed source or its `doc/revision-*/`), never
   from neighbouring topics (§1.3).

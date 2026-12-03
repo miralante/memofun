@@ -225,7 +225,7 @@ las actividades 1-3 de la pag79 y de los apartados §1-§8 del cuaderno.
   personal? … el itinerario personal»). Ahora el enunciado es una pista con
   una analogía y la respuesta es el nombre del concepto. Comprobado que
   **ninguna tarjeta repite la respuesta de otra de su baraja** y que ningún
-  enunciado contiene la respuesta (el validador `scripts/check.js` no lo
+  enunciado contiene la respuesta (el validador `scripts/checks/check.js` no lo
   detecta).
 - **El §4 se mantiene tal cual lo da el cuaderno**: siete etapas
   (identificar la decisión, conocerse a uno mismo, buscar información,
@@ -306,7 +306,7 @@ la pag78. No queda ningún concepto del cuaderno sin tarjeta.
 
 ### Verificación
 
-- `node scripts/check.js` → **OK (203 checks)**, sin ningún aviso del tema 8
+- `node scripts/checks/check.js` → **OK (203 checks)**, sin ningún aviso del tema 8
   (los 17 avisos que quedan son de otros temas: TA tema 2 e IPP temas 3-6).
 - Recorrido con Playwright de las **38 tarjetas** en la app real: **0
   problemas** (pregunta y respuesta no vacías, `img.naturalWidth > 0` y `alt`

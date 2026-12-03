@@ -362,7 +362,7 @@ pista que devuelve el término:
 
 ### El auditor de anclas
 
-`node scripts/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-1-seguridad-y-salud`
+`node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_itinerario-personal-empleabilidad/tema-1-seguridad-y-salud`
 daba **44 de 45 tarjetas «sin ancla» (R4)** antes de este trabajo. El mapa
 de sinónimos del script solo conocía el vocabulario de «técnicas
 administrativas», así que se le añadió el de este tema (prevención,

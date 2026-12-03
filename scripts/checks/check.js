@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* ============================================================
-   Memofun — scripts/check.js
+   Memofun — scripts/checks/check.js
    Structural check with no dependencies (plain Node only), same
    convention as the sibling projects (Apptonomia, Okeymoney, Sinonimia,
    Calculia, Teclatlon).
-   Usage: node scripts/check.js
+   Usage: node scripts/checks/check.js
    Checks:
    1. That every .js file at the repo root, in assets/js/, settings/,
       tools/study/ and scripts/ parses (equivalent to `node --check`).
@@ -34,7 +34,7 @@
      still repeat the "Tema N" prefix (technical.md §4 — the topic level
      exists so sections aren't flattened into one grid).
    9. doc/curriculum/ (recursively): every .md file parses as a valid
-      content config (frontmatter with `topic`, via scripts/config-parser.js)
+      content config (frontmatter with `topic`, via scripts/content/config-parser.js)
       and, if it has a `# Índice` section, that section is not empty.
   10. _redirects stays within Cloudflare's per-file limits
       (https://developers.cloudflare.com/pages/configuration/redirects/):
@@ -79,7 +79,7 @@ var common = require('./check-common.js');
    touches document or fetch never rejects. There is no global
    unhandledRejection handler: a real error in this script must fail loudly. */
 
-var ROOT = path.join(__dirname, '..');
+var ROOT = path.join(__dirname, '..', '..');
 var failures = [];
 var warnings = [];
 var checks = 0;
@@ -615,9 +615,9 @@ checks += 1;
 
   var configParser;
   try {
-    configParser = require(path.join(ROOT, 'scripts', 'config-parser.js'));
+    configParser = require(path.join(ROOT, 'scripts', 'content', 'config-parser.js'));
   } catch (e) {
-    failures.push('doc/curriculum/: could not load scripts/config-parser.js — ' + e.message);
+    failures.push('doc/curriculum/: could not load scripts/content/config-parser.js — ' + e.message);
     return;
   }
 

@@ -97,7 +97,7 @@ Rules for the anchor:
   criterion**: "the first of the three", "right in the middle", "its
   size is enormous".
 
-How it is checked: `node scripts/audit-deck-anchors.js decks/<course>`
+How it is checked: `node scripts/checks/audit-deck-anchors.js decks/<course>`
 flags the cards with no anchor (rule R4) and the ones that give the
 answer away (rule R3). With `--ancla-marcada` it also checks that the
 anchor is underlined (R5) and that the underlined word really points at
@@ -177,7 +177,7 @@ with a chat-only AI, in
       `alt` describes what is really in it.
 - [ ] Deck reviewed aloud with a learner (or someone playing the
       learner) before publishing.
-- [ ] `node scripts/check.js` passes.
+- [ ] `node scripts/checks/check.js` passes.
 - [ ] Service worker cache `VERSION` bumped in `sw.js` if the new
       deck file should be available offline (default: yes).
 
