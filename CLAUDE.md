@@ -179,6 +179,37 @@ stable.
 
 ---
 
+
+## Scripts layout (suite-wide)
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit in apptonomia) are app-specific.
+
+The root of `scripts/` is not a dumping ground: it holds only the entry
+points that run other scripts. Apptonomia keeps one there
+(`apptonomia/scripts/sync-graphify-skill.js`, the CLI that drives `graphify update` and
+the meta-graph builder); in every other app the root is empty. Everything
+else belongs to a folder.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `apptonomia/scripts/suite/sync-suite-test-kit.js`, `apptonomia/scripts/suite/sync-check-common.js` and
+`apptonomia/scripts/suite/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
 ## Block B — Suite-wide policies
 
 ### B.1 Service worker cache

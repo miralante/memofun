@@ -2,7 +2,7 @@
    Suite base stylesheet — the template every app of the suite follows.
 
    ONE definition, copied byte-for-byte into each app by
-   scripts/sync-suite-base.js (check mode fails on drift). It owns the
+   scripts/suite/sync-suite-base.js (check mode fails on drift). It owns the
    shared VOCABULARY of design tokens (surfaces, text, feedback, focus,
    shape, light and dark). It never names a brand colour: an app sets its
    own colours and images in assets/css/brand.css, which loads AFTER this
@@ -72,7 +72,7 @@
 /* suite:celebrate:begin
    Apptonomia achievement screen, styles. ONE definition for every suite app.
    Canonical source: apptonomia/scripts/suite/celebrate.css. Copied byte for byte
-   into each app's shared stylesheet by apptonomia/scripts/sync-answer-round.js.
+   into each app's shared stylesheet by apptonomia/scripts/suite/sync-answer-round.js.
    Never edit a copy by hand. The achievement is a state of the page: while it is
    shown, <main> carries .is-celebrating and the activity's own content is hidden. */
 .celebration {
@@ -126,7 +126,7 @@ main.is-celebrating > :not(.celebration) {
    Apptonomia answer round, styles. ONE definition for every suite app.
    Canonical source: apptonomia/scripts/suite/answer-round.css. The block between
    the markers is copied byte for byte into each app's shared stylesheet by
-   apptonomia/scripts/sync-answer-round.js. Never edit a copy by hand. */
+   apptonomia/scripts/suite/sync-answer-round.js. Never edit a copy by hand. */
 .btn-got-it {
   margin-left: auto;
   white-space: nowrap;
