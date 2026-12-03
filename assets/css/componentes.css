@@ -553,33 +553,12 @@
   justify-content: center;
   gap: var(--space-2);
   touch-action: pan-y;
-  transform: scaleX(1);
-  transition: transform var(--motion-fast) var(--ease);
 }
 
-/* "The Flip" — the study screen's real reveal/next mechanic, whenever a
-   new question or its answer appears. A 2D scaleX squash-and-release,
-   deliberately not a 3D rotateY/perspective transform, to avoid the
-   spatial disorientation a 3D flip can cause. tools/study/app.js toggles
-   this class, swaps the content once the squash finishes, then removes
-   it so the card releases back open. Neutralized to an instant swap
-   site-wide by prefers-reduced-motion. */
-.flashcard.flip-out { transform: scaleX(0); }
-
-/* Soft reveal feedback: when the answer appears, the border briefly
-   tints to the success colour and the card does a barely-perceptible
-   pulse (≤6% scale, ~480ms). Deliberately subtle — Easy Read and
-   SPEC.md §2.4 say no visual noise competing with the text. Auto-
-   neutralized to an instant colour change by the site-wide
-   prefers-reduced-motion rule in base.css (animation-duration forced
-   to 0.001ms). */
-.flashcard.revealed { border-color: var(--color-success); animation: cardReveal 0.48s var(--ease); }
-
-@keyframes cardReveal {
-  0% { transform: scaleX(1) scale(1); }
-  35% { transform: scaleX(1) scale(1.03); }
-  100% { transform: scaleX(1) scale(1); }
-}
+/* The flip (squash-and-release on each change) and the reveal pulse and
+   border tint are the shared recall card's (.recall-card in suite-base.css,
+   toggled by assets/js/recall-card.js: .is-flipping, .is-revealed). This
+   file only styles what the card shows. */
 
 /* Text stack: kept as one flex item (sibling to .card-image below)
    so the image-beside-text row layout has exactly two columns — the
@@ -624,7 +603,7 @@
    `<mark>`-wrapped term — see doc/en/technical.md §3) reads as a big
    title, and the clue that led to it (`.face`, same class used for the
    full-size question before reveal) shrinks to a small caption below
-   it. Scoped under .revealed so the pre-reveal question keeps its own
+   it. Scoped under .is-revealed so the pre-reveal question keeps its own
    full-size .face style above. */
 .flashcard .answer {
   font-size: var(--text-title);
@@ -632,13 +611,13 @@
   line-height: 1.15;
 }
 
-.flashcard.revealed .face {
+.flashcard.is-revealed .face {
   font-size: var(--text-small);
   font-weight: var(--weight-regular);
   color: var(--color-text-soft);
 }
 
-.flashcard.revealed .face b {
+.flashcard.is-revealed .face b {
   font-weight: var(--weight-strong);
   color: var(--color-text);
 }
@@ -980,7 +959,7 @@ button.blocked {
   gap: 12px;
 }
 
-/* The help block: the hint, or the explanation after a second miss, with its «Entendido». */
+/* The help block: the hint, or the explanation after a second miss, with its acknowledgement button. */
 .help-block {
   display: flex;
   align-items: center;

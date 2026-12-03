@@ -72,7 +72,7 @@
 /* suite:celebrate:begin
    Apptonomia achievement screen, styles. ONE definition for every suite app.
    Canonical source: apptonomia/scripts/suite/celebrate.css. Copied byte for byte
-   into each app's shared stylesheet by apptonomia/scripts/suite/sync-answer-round.js.
+   into each app's shared stylesheet by apptonomia/scripts/suite/sync-suite-blocks.js.
    Never edit a copy by hand. The achievement is a state of the page: while it is
    shown, <main> carries .is-celebrating and the activity's own content is hidden. */
 .celebration {
@@ -126,7 +126,7 @@ main.is-celebrating > :not(.celebration) {
    Apptonomia answer round, styles. ONE definition for every suite app.
    Canonical source: apptonomia/scripts/suite/answer-round.css. The block between
    the markers is copied byte for byte into each app's shared stylesheet by
-   apptonomia/scripts/suite/sync-answer-round.js. Never edit a copy by hand. */
+   apptonomia/scripts/suite/sync-suite-blocks.js. Never edit a copy by hand. */
 .btn-got-it {
   margin-left: auto;
   white-space: nowrap;
@@ -146,7 +146,7 @@ button.blocked {
   gap: 12px;
 }
 
-/* The help block: the hint, or the explanation after a second miss, with its «Entendido». */
+/* The help block: the hint, or the explanation after a second miss, with its acknowledgement button. */
 .help-block {
   display: flex;
   align-items: center;
@@ -237,4 +237,154 @@ button.blocked {
   margin-top: 8px;
   color: var(--color-texto, #1A1A2E);
 }
+
+/* The one line of a try that has nothing else to say: the praise of a right try
+   or the encouragement of a wrong one, with no explanation or hint. It always takes
+   the big line, whatever wraps it, so the two messages look the same size. */
+.feedback-main {
+  display: block;
+  font-size: var(--texto-grande, 28px);
+  font-weight: 800;
+}
 /* suite:answer-round:end */
+
+/* suite:carousel:begin
+   The explanation carousel, styles. ONE definition for every suite app.
+   Canonical source: apptonomia/scripts/suite/carousel.css. Copied byte for byte
+   into each app's shared stylesheet by apptonomia/scripts/suite/sync-suite-blocks.js.
+   Never edit a copy by hand. The card of one idea at a time, with ← and → under it
+   (doc/es/diseno.md §3.3). */
+/* The carousel arrows keep the plain look: they only move through the slides.
+   The start and end buttons of the activity carry the progress bar's colour. */
+.carousel-controls .btn-secondary {
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border-color: var(--color-borde);
+}
+
+/* ---- Explanation carousel ----
+   The card that explains one idea at a time, with ← and → under it: a picto
+   or a drawing (.carousel-display, .carousel-figure), its name (.carousel-name),
+   one sentence (.carousel-caption or .gallery-note) and the arrows
+   (.carousel-controls). Every activity that paints its own carousel uses these
+   classes and no copy of them: the arrows sit centred in all of them. What is
+   specific to one card (a month grid, a symbol, a row of balls) gets its own
+   class in the activity's styles.css. The engine (assets/js/activity-flow.js)
+   draws the same arrows. Guarded by scripts/checks/design.js. */
+.carousel-card { border-color: var(--mod-razonamiento-suave); align-items: center; }
+.carousel-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 160px;
+  width: 100%;
+  max-width: 480px;
+  padding: var(--espacio);
+  border: 2px dashed var(--mod-razonamiento-suave);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+.carousel-display:active { transform: scale(0.97); }
+.carousel-display:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 2px; }
+.carousel-figure { font-size: 56px; line-height: 1.1; }
+.carousel-name {
+  font-size: clamp(1.6rem, 5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--mod-razonamiento);
+}
+.carousel-caption {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: var(--texto-pequeno);
+  color: var(--color-texto);
+  text-align: center;
+}
+.gallery-note {
+  margin: 0;
+  max-width: 480px;
+  font-size: var(--texto-grande);
+  line-height: 1.4;
+  text-align: center;
+}
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espacio);
+  width: 100%;
+}
+.carousel-controls .btn { min-width: 44px; min-height: 44px; }
+.carousel-controls .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+.intro-buttons { flex-wrap: wrap; justify-content: center; gap: var(--espacio); }
+/* suite:carousel:end */
+
+/* suite:recall-card:begin
+   The recall card, styles. ONE definition for every suite app.
+   Canonical source: apptonomia/scripts/suite/recall-card.css. Copied byte for byte
+   into each app's shared stylesheet by apptonomia/scripts/suite/sync-suite-blocks.js.
+   Never edit a copy by hand. The card asks one question; its answer stays hidden until
+   the person reveals it (wiring: js/recall-card.js). */
+.recall-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius, 12px);
+  box-shadow: var(--shadow);
+  min-height: 280px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-text);
+  touch-action: pan-y;
+  transform: scaleX(1);
+  transition: transform var(--motion-fast, 150ms) ease;
+}
+
+/* The squash: the card closes to a line while its content changes, then opens again. */
+.recall-card.is-flipping { transform: scaleX(0); }
+
+/* The answer has appeared: the border takes the success colour and the card pulses once,
+   barely (at most 3%). */
+.recall-card.is-revealed {
+  border-color: var(--color-success);
+  animation: recall-card-reveal 0.48s ease;
+}
+
+@keyframes recall-card-reveal {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* The text of the question or of the answer. */
+.recall-card-text {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.recall-card-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.recall-card-controls .btn { min-width: 48px; min-height: var(--button-min, 48px); transform: translateZ(0); }
+.recall-card-controls [hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .recall-card, .recall-card.is-revealed { transition: none; animation: none; }
+}
+/* suite:recall-card:end */

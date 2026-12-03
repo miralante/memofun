@@ -74,7 +74,7 @@ async function waitForFlipDone(page) {
   // Safety net: confirm btn-reveal is visible (evaluate-based, not locator)
   try {
     await page.waitForFunction(
-      () => !document.querySelector('#btn-reveal.hidden'),
+      () => !document.querySelector('#btn-reveal[hidden]'),
       { timeout: 3000, polling: 100 }
     );
   } catch { /* safety net: ignore timeout */ }
@@ -84,10 +84,10 @@ async function waitForFlipDone(page) {
     shows #study-area and immediately plays the first card's flip; the app's
     flipping guard (tools/study/app.js flip()) ignores a reveal pressed during
     that flip, so clicking #btn-reveal right after #study-area turns visible
-    was dropped on most runs. window.__studyFlipping is the app's own signal. */
+    was dropped on most runs. the shared recall card marks the card .is-flipping while it squashes. */
 async function waitForStudyReady(page) {
   await expect(page.locator('#study-area')).toBeVisible({ timeout: 10000 });
-  await page.waitForFunction(() => typeof window.__studyFlipping === 'function' && !window.__studyFlipping(),
+  await page.waitForFunction(() => !document.querySelector('#flashcard.is-flipping'),
     null, { timeout: 5000, polling: 50 });
 }
 
@@ -285,14 +285,14 @@ test('8 — reveal button shows the answer', async ({ browser }) => {
     console.log('Deck responses captured:', JSON.stringify(deckResponses));
     console.log('Console errors:', JSON.stringify(consoleLogs));
     await expect(page.locator('#study-area')).toBeVisible({ timeout: 10000 });
-    /* The card renders with class "flip-out" while its initial flip runs, and
+    /* The card renders with class "is-flipping" while its initial flip runs, and
        the app's animation guard correctly refuses to reveal mid-flip. Clicking
        before the flip settles made this test fail intermittently depending on
        machine speed — the same race the other card tests already guard against
        with waitForFlipDone. */
     await waitForFlipDone(page);
     await page.locator('#btn-reveal').click();
-    await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
   } finally {
     // Clean up page event listeners and close resources to prevent state leakage
     page.removeAllListeners('response');
@@ -309,7 +309,7 @@ test('9 — next button advances to the next card', async ({ browser }) => {
   await waitForStudyReady(page);
   // Reveal card 0
   await page.locator('#btn-reveal').click();
-  await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
   // Wait for the reveal flip to finish before navigating — with slowMo: 0
   // the evaluate click fires immediately, so goNext()'s flipping-guard would
   // block navigation unless flipping is already false.
@@ -319,7 +319,7 @@ test('9 — next button advances to the next card', async ({ browser }) => {
   await waitForFlipDone(page);
   // Check #flashcard is visible AND does NOT have .revealed class
   await expect(page.locator('#flashcard')).toBeVisible();
-  const hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('revealed'));
+  const hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('is-revealed'));
   expect(hasRevealed).toBeFalsy();
 });
 
@@ -329,7 +329,7 @@ test('10 — prev button returns to the previous card (after reveal)', async ({ 
   await waitForStudyReady(page);
   // Reveal card 0 (locator.click for proper actionability checks)
   await page.locator('#btn-reveal').click();
-  await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
   // Wait for reveal flip to finish before navigating (same flipping-guard issue
   // as test 9 — evaluate click fires immediately with slowMo:0).
   await waitForFlipDone500(page);
@@ -337,11 +337,11 @@ test('10 — prev button returns to the previous card (after reveal)', async ({ 
   await page.evaluate(() => document.querySelector('#btn-next').click());
   await waitForFlipDone(page);
   await expect(page.locator('#flashcard')).toBeVisible();
-  let hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('revealed'));
+  let hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('is-revealed'));
   expect(hasRevealed).toBeFalsy();
   // Reveal card 1 (locator.click)
   await page.locator('#btn-reveal').click();
-  await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
   // Wait for reveal flip to finish before navigating (same flipping-guard issue
   // as test 9 — evaluate click fires immediately with slowMo:0).
   await waitForFlipDone500(page);
@@ -352,12 +352,12 @@ test('10 — prev button returns to the previous card (after reveal)', async ({ 
   // Explicitly wait for .revealed to be absent before asserting.
   try {
     await page.waitForFunction(
-      () => !document.querySelector('#flashcard.revealed'),
+      () => !document.querySelector('#flashcard.is-revealed'),
       { timeout: 5000 }
     );
   } catch { /* safety net */ }
   await expect(page.locator('#flashcard')).toBeVisible();
-  hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('revealed'));
+  hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('is-revealed'));
   expect(hasRevealed).toBeFalsy();
   // After goPrev() from revealed, btn-reveal is shown immediately (the flip
   // animation runs in parallel). Wait for it to become visible before clicking.
@@ -370,7 +370,7 @@ test('11 — arrow keys navigate cards (keyboard accessibility)', async ({ brows
   await waitForStudyReady(page);
   // Reveal card 0 via button click (study tool uses ArrowRight for navigation, not reveal)
   await page.locator('#btn-reveal').click();
-  await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
   // Wait for reveal flip to finish before navigating (same flipping-guard issue
   // as tests 9 and 10 — keyboard.press fires immediately with slowMo:0).
   await waitForFlipDone500(page);
@@ -379,7 +379,7 @@ test('11 — arrow keys navigate cards (keyboard accessibility)', async ({ brows
   await waitForFlipDone(page);
   // Check #flashcard is visible AND does NOT have .revealed class
   await expect(page.locator('#flashcard')).toBeVisible();
-  const hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('revealed'));
+  const hasRevealed = await page.locator('#flashcard').evaluate(el => el.classList.contains('is-revealed'));
   expect(hasRevealed).toBeFalsy();
 });
 
@@ -449,7 +449,7 @@ async function advanceCard(page) {
 
   if (newCard > before.current) {
     // Wait for btn-reveal on the new card to appear
-    await page.waitForSelector('#btn-reveal:not(.hidden)', { timeout: 10000 });
+    await page.waitForSelector('#btn-reveal:not([hidden])', { timeout: 10000 });
     return true;
   }
 
@@ -462,7 +462,7 @@ async function advanceCard(page) {
     if (endNow) return false;
     const numNow = (await page.evaluate(getCardNum)).current;
     if (numNow > before.current) {
-      await page.waitForSelector('#btn-reveal:not(.hidden)', { timeout: 10000 });
+      await page.waitForSelector('#btn-reveal:not([hidden])', { timeout: 10000 });
       return true;
     }
   }
@@ -477,9 +477,9 @@ test('12 — completing all cards shows the end screen', async ({ browser }) => 
 
   // Click through all 14 cards.
   for (let i = 0; i < 20; i++) {
-    await page.waitForSelector('#btn-reveal:not(.hidden)', { timeout: 15000 });
+    await page.waitForSelector('#btn-reveal:not([hidden])', { timeout: 15000 });
     await page.evaluate(() => document.querySelector('#btn-reveal').click());
-    await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
     // Wait for entrance animation to settle before advancing
     await page.waitForTimeout(400);
     const advanced = await advanceCard(page);
@@ -497,9 +497,9 @@ test('13 — completing a deck earns one star', async ({ browser }) => {
 
   // Click through all 14 cards.
   for (let i = 0; i < 20; i++) {
-    await page.waitForSelector('#btn-reveal:not(.hidden)', { timeout: 15000 });
+    await page.waitForSelector('#btn-reveal:not([hidden])', { timeout: 15000 });
     await page.evaluate(() => document.querySelector('#btn-reveal').click());
-    await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
     // Wait for entrance animation to settle before advancing
     await page.waitForTimeout(400);
     const advanced = await advanceCard(page);
@@ -520,9 +520,9 @@ test('14 — "study again" restarts the same deck', async ({ browser }) => {
 
   // Click through all 14 cards.
   for (let i = 0; i < 20; i++) {
-    await page.waitForSelector('#btn-reveal:not(.hidden)', { timeout: 15000 });
+    await page.waitForSelector('#btn-reveal:not([hidden])', { timeout: 15000 });
     await page.evaluate(() => document.querySelector('#btn-reveal').click());
-    await expect(page.locator('#flashcard.revealed')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#flashcard.is-revealed')).toBeVisible({ timeout: 5000 });
     // Wait for entrance animation to settle before advancing
     await page.waitForTimeout(400);
     const advanced = await advanceCard(page);

@@ -28,7 +28,6 @@
   var explicitBack = params.get('back');
 
   var cards = [];
-  var index = 0;
 
   var statusEl = document.getElementById('study-status');
   var areaEl = document.getElementById('study-area');
@@ -90,9 +89,9 @@
   }
 
 
-  function progressText() {
+  function progressText(i) {
     var base = App.i18n.t('study.progress')
-      .replace('{n}', index + 1)
+      .replace('{n}', i + 1)
       .replace('{total}', cards.length);
     /* Gentle milestone nudge (halfway / three-quarters), read by the
        screen reader via the existing aria-live="polite". Not gamified:
@@ -100,7 +99,7 @@
        making progress. Only fires when the deck is long enough for the
        midpoint to actually feel like progress (≥ 6 cards). */
     if (cards.length >= 6) {
-      var pos = (index + 1) / cards.length;
+      var pos = (i + 1) / cards.length;
       var key = pos >= 0.75 ? 'study.milestoneThreeQuarters'
              : pos >= 0.5  ? 'study.milestoneHalf'
              : null;
@@ -109,72 +108,10 @@
     return base;
   }
 
-  function updateProgress() {
-    progressEl.textContent = progressText();
+  function updateProgress(i) {
+    progressEl.textContent = progressText(i);
     progressLabelEl.textContent = '';
-    progressFillEl.style.width = Math.round(((index + 1) / cards.length) * 100) + '%';
-  }
-
-  /* "The Flip" — every card change (a new question, or its answer being
-     revealed) plays as a 2D squash-and-release rather than a plain
-     content swap (see .flashcard.flip-out in componentes.css). `flipping`
-     blocks a second flip from starting mid-transition — without it a
-     rapid double-swipe/double-tap could stack transitions and desync the
-     visible card from `index`. `transitionend` is the real signal the
-     squash finished; the timeout is a fallback because
-     prefers-reduced-motion sets the transition to a near-zero duration,
-     where transitionend can be unreliable in some browsers. */
-  var flipping = false;
-  var pendingPaint = null; /* ultima pintura pedida durante un volteo; se encola al terminar */
-  var isUnrevealing = false; /* true while goPrev() is un-revealing so paintAnswer() knows not to hide btn-reveal */
-  window.__studyFlipping = function() { return flipping; };
-  window._studyIndex = function() { return index; };
-  window._studyCardsLen = function() { return cards.length; };
-  window._goNextCalls = 0;
-
-  function onceSquashed(cb) {
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      cardEl.removeEventListener('transitionend', onEnd);
-      clearTimeout(timer);
-      cb();
-    }
-    function onEnd(e) { if (e.target === cardEl && e.propertyName === 'transform') finish(); }
-    cardEl.addEventListener('transitionend', onEnd);
-    var timer = setTimeout(finish, 200);
-  }
-
-  function flip(paint) {
-    if (flipping) {
-      /* Antes esto devolvia en silencio y el toque se perdia: al cargar
-         la tarjeta ya hay un volteo en curso (renderCard -> flip), asi que
-         pulsar "revelar respuesta" durante esos ~400 ms no pintaba nada.
-         El boton seguia visible y pulsable, de modo que parecia roto.
-         Ahora la ultima pintura pedida queda en cola y se encola al
-         terminar el volteo actual.
-
-         La navegacion (goNext/goPrev) conserva su guarda a proposito: alla
-         son pulsaciones repetidas y reencolarlas saltaria tarjetas. */
-      pendingPaint = paint;
-      return;
-    }
-    flipping = true;
-    pendingPaint = null;
-    cardEl.classList.add('flip-out');
-    onceSquashed(function () {
-      paint();
-      cardEl.classList.remove('flip-out');
-      onceSquashed(function () {
-        flipping = false;
-        if (pendingPaint) {
-          var queued = pendingPaint;
-          pendingPaint = null;
-          flip(queued);
-        }
-      });
-    });
+    progressFillEl.style.width = Math.round(((i + 1) / cards.length) * 100) + '%';
   }
 
   /* Renders a card's optional `imagen` (visual support — see
@@ -211,54 +148,56 @@
     return html.slice(0, idx) + '<b>' + html.slice(idx) + '</b>';
   }
 
-  function paintQuestion() {
-    var card = cards[index];
-    cardEl.innerHTML = imagenHtml(card) +
+  function questionHtml(card) {
+    return imagenHtml(card) +
       '<div class="card-content"><div class="face">' + boldClosingQuestion(card.question) + '</div></div>';
-    btnReveal.classList.remove('hidden');
-    btnNext.classList.add('secondary');
-    cardEl.classList.remove('revealed');
-    updateProgress();
-    btnNext.setAttribute('aria-label', (index === cards.length - 1)
-      ? App.i18n.t('study.finish')
-      : App.i18n.t('core.next'));
-    btnPrev.disabled = index === 0;
   }
 
-  function paintAnswer() {
-    var card = cards[index];
-    cardEl.innerHTML =
-      imagenHtml(card) +
+  function answerHtml(card) {
+    return imagenHtml(card) +
       '<div class="card-content">' +
       '<div class="answer">' + card.answer + '</div>' +
       '<hr>' +
       '<div class="face">' + boldClosingQuestion(card.question) + '</div>' +
       '</div>';
-    /* Only hide btn-reveal when arriving at the answer normally (a real
-       reveal). When goPrev() triggers paintAnswer() during an un-reveal,
-       isUnrevealing is true and the button must stay visible. */
-    if (!isUnrevealing) btnReveal.classList.add('hidden');
-    isUnrevealing = false;
-    btnNext.classList.remove('secondary');
-    cardEl.classList.add('revealed');
-    /* Unlike moving to a different card, "prev" from a revealed answer
-       first goes back to this same card's question (see goPrev()) — so
-       it must stay enabled even on card 1, where paintQuestion() just
-       disabled it. */
-    btnPrev.disabled = false;
-    updateProgress();
+  }
+
+  /* Paints card `i`: its question, or its answer when `revealed`. The shared
+     recall card (assets/js/recall-card.js) owns the state, the squash
+     transition, the reveal button and the controls, and calls this after
+     each change. "Prev" from a revealed answer goes back to the same card's
+     question, so it stays enabled there; on card 1 it is disabled only
+     while the question shows. */
+  function paintCard(i, revealed) {
+    var card = cards[i];
+    cardEl.innerHTML = revealed ? answerHtml(card) : questionHtml(card);
+    btnNext.classList.toggle('secondary', !revealed);
+    btnNext.setAttribute('aria-label', (i === cards.length - 1)
+      ? App.i18n.t('study.finish')
+      : App.i18n.t('core.next'));
+    btnPrev.disabled = !revealed && i === 0;
+    updateProgress(i);
     /* Soft positive reinforcement on reveal — the only moment a card
        "responds". Tied to the existing sounds-on/off toggle (handled
-       inside App.feedback); no new mechanic, just connects what was
-       already designed. Skipped on the very last card so the bigger
+       inside App.feedback). Skipped on the very last card so the bigger
        finish-time celebration stays the moment of the session. */
-    if (index < cards.length - 1) {
+    if (revealed && i < cards.length - 1) {
       App.feedback.encourage();
     }
   }
 
-  function renderCard() { flip(paintQuestion); }
-  function revealAnswer() { flip(paintAnswer); }
+  /* Reveal, next (the last card ends the pass through onEnd), prev and the
+     arrow keys: all wired by the shared recall card. */
+  var recall = App.utils.recallCard({
+    card: cardEl,
+    count: function () { return cards.length; },
+    paint: paintCard,
+    reveal: btnReveal,
+    prev: btnPrev,
+    next: btnNext,
+    onEnd: showEndScreen,
+    keys: true
+  });
 
   /* The progress line of the achievement screen: "Ya tienes X estrellas · A por
      las Y estrellas", with X = the stars the person has now and Y = the next
@@ -311,74 +250,6 @@
       starsGoal(App.storage.totalStars()));
   }
 
-  function goNext() {
-    window._goNextCalls = (window._goNextCalls || 0) + 1;
-    var callNum = window._goNextCalls;
-    cardEl.classList.remove('revealed');
-    /* Last card: show end screen immediately — no animation.
-       Must be checked before renderCard() so it fires even when
-       the squash animation from revealing the last card is still running. */
-    console.log('GN' + callNum + ': idx=' + index + '/len=' + cards.length + ' flip=' + flipping);
-    if (index === cards.length - 1) {
-      console.log('GN' + callNum + ': showEndScreen');
-      showEndScreen();
-      return;
-    }
-    /* Block mid-flip navigation so the reveal callback doesn't race
-       with a new renderCard() — same protection goPrev() has. */
-    if (flipping) { console.log('GN' + callNum + ': blocked by flipping'); return; }
-    index++;
-    renderCard();
-  }
-
-  function goPrev() {
-    /* First press undoes the reveal (back to this card's own question)
-       instead of jumping straight to the previous card — otherwise
-       there's no way back to the question once the answer is showing,
-       and on card 1 there's no earlier card to go to at all.
-       The flipping guard is intentionally omitted here: goPrev() must
-       be able to interrupt a mid-flip navigation (e.g. user clicks prev
-       while the reveal animation is still running) so that the reveal
-       state is properly reset and btn-reveal is shown again. */
-    if (cardEl.classList.contains('revealed')) {
-      isUnrevealing = true;
-      btnReveal.classList.remove('hidden');
-      renderCard();
-      return;
-    }
-    if (index === 0) return;
-    index--;
-    renderCard();
-  }
-
-  /* Swipe left/right on the card — pass to the next one or go back,
-     like flicking a physical card. Doesn't preventDefault on touchmove,
-     so vertical scrolling of a long answer still works. */
-  var touchStartX = null;
-  var touchStartY = null;
-  cardEl.addEventListener('touchstart', function (e) {
-    var t = e.changedTouches[0];
-    touchStartX = t.clientX;
-    touchStartY = t.clientY;
-  }, { passive: true });
-  cardEl.addEventListener('touchend', function (e) {
-    if (touchStartX === null) return;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - touchStartX;
-    var dy = t.clientY - touchStartY;
-    touchStartX = null;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0) goNext(); else goPrev();
-    }
-  }, { passive: true });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') goNext();
-    else if (e.key === 'ArrowLeft') goPrev();
-  });
-  btnReveal.addEventListener('click', revealAnswer);
-  btnNext.addEventListener('click', goNext);
-  btnPrev.addEventListener('click', goPrev);
   btnStudyAgain.addEventListener('click', startSession);
 
   /* Start (or restart) a pass through the deck from its first card, in
@@ -386,10 +257,9 @@
      after the deck loads, so both paths reset the end screen, the card
      counter and the focus the same way. */
   function startSession() {
-    index = 0;
     endScreenEl.classList.add('hidden');
     areaEl.classList.remove('hidden');
-    renderCard();
+    recall.start();
     btnReveal.focus();
   }
 
