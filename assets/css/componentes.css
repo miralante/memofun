@@ -34,26 +34,19 @@
   text-overflow: ellipsis;
 }
 
-/* Quiet line under the study title naming the tema the section belongs
+/* Quiet line under the progress bar naming the tema the section belongs
    to (app.js studyUrl passes `temaGrupo`). It is context, not a second
    heading: regular weight and the faintest text tone available, and it
    never truncates because it wraps — a long tema name must stay
-   readable. Hidden entirely for decks with no tema. */
+   readable. Hidden entirely for decks with no tema. It sits below the
+   progress row, outside the suite header, so the header keeps only the
+   brand, the back link, the title and the controls. */
 .deck-context {
-  margin: calc(var(--space-2) * -1 + var(--space-1)) 0 var(--space-2);
+  margin: 0 0 var(--space-2);
   font-size: var(--text-small);
   font-weight: var(--weight-regular);
   color: var(--color-text-tenue);
-  text-align: center;
-}
-
-/* Inside the suite header's activity block the context line takes its own row
-   under the title: no pull-up margin, full width of the block. The activity
-   block has to wrap for that to happen — see the note at the end of this
-   file, where this app overrides the shared block's `nowrap`. */
-.suite-chrome-activity .deck-context {
-  flex: 1 0 100%;
-  margin: 0;
+  text-align: start;
 }
 
 
