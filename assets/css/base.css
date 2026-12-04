@@ -94,7 +94,12 @@ img { max-width: 100%; display: block; }
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 clamp(12px, 3vw, var(--space-2));
+  /* Same space above the header as the rest of the suite. */
+  padding: clamp(12px, 2.5vw, var(--space-3)) clamp(12px, 3vw, var(--space-2)) 0;
+}
+
+@media (min-height: 720px), (max-width: 640px) {
+  .container { padding-top: var(--space-2); }
 }
 
 img, svg, canvas, input, select, textarea, button { max-width: 100%; }

@@ -168,7 +168,6 @@
 }
 
 @media (max-width: 640px) {
-  .container { padding-top: var(--space-2); }
   .flashcard { margin-block: var(--space-2); padding: var(--space-3) var(--space-2); }
 }
 
@@ -1506,6 +1505,10 @@ main.is-celebrating > :not(.celebration) {
 /* Page body (suite-body, see the shared block): memofun widths. The home screen keeps its wider grid. */
 .suite-body { --suite-body-max: var(--container-max); --suite-body-gutter: clamp(12px, 3vw, var(--space-2)); }
 header + main.suite-body { --suite-body-max: var(--container-max-wide); }
+
+/* Space under the header of a subpage, as in the rest of the suite: the progress
+   bar and the body do not touch the header. */
+.suite-chrome-header:has(> .suite-chrome-activity) { margin-bottom: var(--space-2); }
 
 /* suite:screen-body:begin
    The body of a screen, styles. ONE definition for every suite app.
