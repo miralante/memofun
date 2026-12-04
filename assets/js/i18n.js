@@ -43,7 +43,7 @@
     es: {
       core: {
         appName: 'Memofun',
-        back: 'Menú de Teclatlon',
+        back: 'Volver',
         close: 'Cerrar',
         next: 'Siguiente →',
         previous: '← Anterior',
@@ -73,7 +73,7 @@
     en: {
       core: {
         appName: 'Memofun',
-        back: 'Teclatlon menu',
+        back: 'Back',
         close: 'Close',
         next: 'Next →',
         previous: '← Previous',

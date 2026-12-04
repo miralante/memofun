@@ -40,7 +40,7 @@ if (window.App.i18n) {
     },
     core: {
       chrome: { appName: 'Memofun' },
-      back: 'Teclatlon menu',
+      back: 'Back',
       next: 'Next',
       understood: 'Got it',
       previous: 'Previous',
