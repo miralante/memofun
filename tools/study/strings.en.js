@@ -3,6 +3,7 @@ window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
     study: {
+      instruction: 'Think of the answer, then tap 👀 to see it.',
       showAnswer: '👀 Answer',
       progress: 'Card {n} of {total}',
       finish: "✅ I'm done",

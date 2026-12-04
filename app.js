@@ -418,6 +418,12 @@
       '</div>';
   }
 
+  /* The screen's instruction line: always the first thing in the body, above
+     the level's "back" button and name. */
+  function instructionHtml(key) {
+    return '<p class="instruction">' + App.i18n.t('home.' + key) + '</p>';
+  }
+
   function emptyStateHtml() {
     return '<div class="empty-state">' +
       '<p><strong>' + App.i18n.t('home.emptyTitle') + '</strong></p>' +
@@ -532,7 +538,7 @@
     var byCourse = groupBy(withCourse, function (d) { return d.course; });
 
     if (!byCourse.order.length) {
-      grid.innerHTML = localeInviteHtml() + (withoutCourse.length
+      grid.innerHTML = (withoutCourse.length ? instructionHtml('chooseDeck') : '') + localeInviteHtml() + (withoutCourse.length
         ? '<div class="deck-grid" role="list">' +
           withoutCourse.map(function (d, i) { return deckCardHtml(d, i, progress); }).join('') +
           '</div>'
@@ -540,7 +546,7 @@
       return;
     }
 
-    var html = localeInviteHtml();
+    var html = instructionHtml('chooseCourse') + localeInviteHtml();
     var prefs = App.storage.get('prefs');
     var pinned = prefs.cursoFijado;
     /* The pinned shortcut obeys the same rule as the grid below. Someone
@@ -558,7 +564,6 @@
         '</a></div></section>';
     }
 
-    html += '<h2 class="section-heading">' + App.i18n.t('home.chooseCourse') + '</h2>';
     html += '<div class="deck-grid" role="list">' + byCourse.order.map(function (course, i) {
       var courseDecks = byCourse.map[course];
       var subjectCount = groupBy(courseDecks, function (d) { return d.subject || ''; }).order.length;
@@ -608,7 +613,7 @@
       if (subjects.indexOf(s) === -1) subjects.push(s);
     });
 
-    var html = '<div class="section-header">' +
+    var html = instructionHtml('chooseSubject') + '<div class="section-header">' +
       '<div class="heading-with-back">' + backLinkHtml(buildUrl()) +
       '<h2 class="section-heading">' + App.utils.escapeHtml(course) + '</h2></div>' +
       '<button type="button" class="btn secondary" id="btn-pin-course" aria-pressed="' + pinned + '">' +
@@ -703,7 +708,8 @@
     var topics = byTopic.order.filter(function (t) { return !!t; });
     var ungrouped = byTopic.map[''] || [];
 
-    var html = '<div class="heading-with-back">' + backLinkHtml(buildUrl(course)) +
+    var html = instructionHtml(topics.length ? 'chooseTopic' : 'chooseDeck') +
+      '<div class="heading-with-back">' + backLinkHtml(buildUrl(course)) +
       '<h2 class="section-heading">' +
       App.utils.escapeHtml(subject) +
       ' <span class="section-heading-meta">' + App.utils.escapeHtml(course) + '</span>' +
@@ -744,7 +750,7 @@
       renderTopicLevel(decks, grid, progress, course, subject);
       return;
     }
-    var html = '<div class="heading-with-back">' + backLinkHtml(buildUrl(course, subject)) +
+    var html = instructionHtml('chooseSection') + '<div class="heading-with-back">' + backLinkHtml(buildUrl(course, subject)) +
       '<h2 class="section-heading">' +
       App.utils.escapeHtml(topicGroup) +
       ' <span class="section-heading-meta">' + App.utils.escapeHtml(subject) + '</span>' +
@@ -822,7 +828,7 @@
   }
 
   function renderEnCurriculumLevel(grid) {
-    var html = localeInviteHtml();
+    var html = instructionHtml('chooseCourse') + localeInviteHtml();
     html += '<h2 class="section-heading">' + App.i18n.t('home.enCurriculumHeading') + '</h2>';
     html += '<div class="deck-grid" role="list">' + EN_CURRICULUM.map(function (entry, i) {
       var subjectCount = entry.subjects.length;
@@ -843,7 +849,7 @@
       renderEnCurriculumLevel(grid);
       return;
     }
-    var html = '<div class="section-header">' +
+    var html = instructionHtml('chooseSubject') + '<div class="section-header">' +
       '<div class="heading-with-back">' + backLinkHtml(enBuildUrl()) +
       '<h2 class="section-heading">' + App.utils.escapeHtml(course) + '</h2></div>' +
       '</div>';

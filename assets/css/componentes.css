@@ -171,6 +171,12 @@
   .flashcard { margin-block: var(--space-2); padding: var(--space-3) var(--space-2); }
 }
 
+/* ---------- Instruction line ---------- */
+
+/* The instruction of a screen: one line first in the body, left-aligned and
+   across its row. */
+.instruction { width: 100%; margin: 0 0 var(--space-2); text-align: start; }
+
 /* ---------- Course / subject navigation (home screen) ---------- */
 
 .section-heading {

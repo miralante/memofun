@@ -3,6 +3,7 @@ window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
     study: {
+      instruction: 'Piensa la respuesta y toca 👀 para verla.',
       showAnswer: '👀 Respuesta',
       progress: 'Tarjeta {n} de {total}',
       finish: '✅ He terminado',

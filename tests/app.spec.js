@@ -673,11 +673,11 @@ test('19 — switching locale to English changes the UI text', async ({ browser 
     localStorage.setItem('memofun:locale', JSON.stringify('en'));
   });
   await page.reload();
-  // Header tagline should be in English
-  await expect(page.locator('.tagline')).toBeVisible();
-  const taglineText = await page.locator('.tagline').textContent();
-  // The English tagline invites to choose a deck
-  expect(taglineText.trim().length).toBeGreaterThan(0);
+  // The instruction line should be in English
+  await expect(page.locator('#deck-grid .instruction')).toBeVisible();
+  const instructionText = await page.locator('#deck-grid .instruction').textContent();
+  // The English instruction invites to choose a course
+  expect(instructionText.trim().length).toBeGreaterThan(0);
   // The page title should be in English (Memofun or similar)
   const title = await page.title();
   expect(title.trim().length).toBeGreaterThan(0);
@@ -690,7 +690,7 @@ test('19a — the header language dropdown switches to English and persists', as
   try {
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    const spanishTagline = (await page.locator('.tagline').textContent()).trim();
+    const spanishInstruction = (await page.locator('#deck-grid .instruction').textContent()).trim();
 
     // The language lives in the ⚙️ drawer as its first row, so the gear
     // has to open it: it is not a first-level control in the header.
@@ -702,7 +702,7 @@ test('19a — the header language dropdown switches to English and persists', as
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(drawer.locator('.locale-picker-current')).toHaveText('EN');
     expect(await page.evaluate(() => localStorage.getItem('memofun:locale'))).toBe('en');
-    expect((await page.locator('.tagline').textContent()).trim()).not.toBe(spanishTagline);
+    expect((await page.locator('#deck-grid .instruction').textContent()).trim()).not.toBe(spanishInstruction);
   } finally {
     await context.close();
   }
