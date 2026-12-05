@@ -4,6 +4,7 @@ if (window.App.i18n) {
   App.i18n.register({
     suiteBy: 'Una app de',
     home: {
+      greeting: 'Hola. ¿Qué quieres repasar hoy?',
       title: 'Memofun',
       emptyTitle: 'Todavía no hay barajas',
       emptyBody: 'Pídele a la persona que te ayuda que prepare una baraja nueva.',

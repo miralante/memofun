@@ -4,6 +4,7 @@ if (window.App.i18n) {
   App.i18n.register({
     suiteBy: 'An app by',
     home: {
+      greeting: 'Hi. What do you want to review today?',
       title: 'Memofun',
       emptyTitle: 'No decks yet',
       emptyBody: 'Ask the person who supports you to prepare a new deck.',
