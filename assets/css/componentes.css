@@ -617,7 +617,10 @@
 }
 
 .flashcard.is-revealed .face {
-  font-size: var(--text-small);
+  /* The clue that led to the answer shrinks, but it does not become small
+     print: --text-small (17px) was below the size of the body text of the
+     suite. It steps down one notch instead. */
+  font-size: var(--text-base);
   font-weight: var(--weight-regular);
   color: var(--color-text-soft);
 }
