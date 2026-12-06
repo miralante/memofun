@@ -39,6 +39,11 @@ if (window.App.i18n) {
       enSubjectInviteHelp: 'Elige esta asignatura y pide al agente de IA la baraja, o escríbela a mano siguiendo la guía.',
       enContributeGuide: 'Ver la guía para colaboradores'
     },
+    /* The /dev/ mirror: the same home, with every course open. Its title says in
+       the header that the reader is not on the public home. */
+    dev: {
+      title: 'Copia de desarrollo'
+    },
     core: {
       chrome: { appName: 'Memofun' },
       back: 'Volver',

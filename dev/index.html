@@ -47,6 +47,12 @@
      o una asignatura, esta página lo refleja automáticamente, y los iconos,
      las traducciones y la cuenta de tarjetas los pone app.js sin tener
      que mantenerlos a mano en este HTML.
+
+     La página declara su clase (data-suite-kind="info") y su título ("Copia
+     de desarrollo"): el título va en el bloque de actividad, que el chrome
+     compartido mueve a la cabecera, así que quien llega ve de inmediato que
+     está en la copia de desarrollo y no en la portada pública. El "← Menú"
+     que dibuja el chrome lo lleva de vuelta a la portada pública.
      ============================================================================ -->
 <html lang="es" data-i18n-title="home.seoTitle">
 <head>
@@ -77,6 +83,7 @@
 
 <div class="suite-chrome-activity" data-suite-activity>
   <a href="../" class="back-link" data-i18n="core.back">Volver</a>
+  <h1 data-i18n="dev.title">Copia de desarrollo</h1>
 </div>
 <main id="content" class="suite-body">
   <div id="deck-grid" aria-live="polite"></div>
