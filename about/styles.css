@@ -16,7 +16,7 @@
    .about-intro (.tagline, .lead, .route-notice, .eyebrow opcional), nav.index,
    main.stack > section.card, .principles-grid > .principle[style="--acento…"],
    .areas-grid > .area (.area-figure), .figures-note, .steps, .list,
-   footer.page-footer.
+   div.page-footer.
    ========================================================================== */
 
 .about {
