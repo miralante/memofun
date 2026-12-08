@@ -131,7 +131,7 @@ console.log(
   try {
     const out = require('node:child_process').execFileSync(
       process.execPath, [suiteTool, 'memofun'],
-      { cwd: require('path').join(__dirname, '..'), encoding: 'utf8', stdio: 'pipe' }
+      { cwd: require('path').join(__dirname, '..', '..'), encoding: 'utf8', stdio: 'pipe' }
     );
     console.log(String(out).trim());
   } catch (e) {
