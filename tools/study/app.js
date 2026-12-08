@@ -34,7 +34,7 @@
   var endScreenEl = document.getElementById('end-screen');
   var progressEl = document.getElementById('progress');
   var progressLabelEl = document.getElementById('progress-label');
-  var progressFillEl = document.getElementById('progress-fill');
+  var progressFillEl = document.getElementById('progressFill');
   var cardEl = document.getElementById('flashcard');
   var btnReveal = document.getElementById('btn-reveal');
   var btnPrev = document.getElementById('btn-prev');
