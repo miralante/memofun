@@ -15,7 +15,7 @@
   var params = new URLSearchParams(location.search);
   var deckFile = params.get('deck');
   var deckId = params.get('id') || deckFile || 'deck';
-  var deckTitle = params.get('title') || 'Memofun';
+  var deckTitle = params.get('title') || App.i18n.t('study.title');
   var deckCourse = params.get('course');
   var deckSubject = params.get('subject');
   var deckTopicGroup = params.get('topicGroup');

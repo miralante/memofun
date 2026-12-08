@@ -21,16 +21,16 @@
 
 <div class="container">
   <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-name="Memofun" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-  <div class="suite-chrome-activity" data-suite-activity>
+  <div class="suite-chrome-activity" data-suite-activity data-suite-icon="📝">
   <a class="back-link" id="btn-back" href="../../" data-i18n="core.back">Volver</a>
   <h1 id="test-title"></h1>
 </div>
 
-<main id="contenido" class="suite-body test-wrap">
+<main id="contenido" class="suite-main test-wrap">
   <p id="test-status" class="empty-state" data-i18n="test.loading">Cargando la autoevaluación…</p>
 
   <form id="test-form" class="hidden" novalidate>
-    <p id="test-intro" class="instruction" data-i18n="test.intro">Responde con calma. No hay nota ni prisa: sirve para ver qué ya sabes y qué puedes repasar.</p>
+    <p data-suite-instruction id="test-intro" class="instruction" data-i18n="test.intro">Responde con calma. No hay nota ni prisa: sirve para ver qué ya sabes y qué puedes repasar.</p>
     <div id="test-questions"></div>
     <div class="btn-row">
       <button id="btn-check" class="btn" type="button" data-i18n="test.check">✅ Comprobar</button>

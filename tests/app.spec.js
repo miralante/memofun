@@ -579,7 +579,7 @@ test('16 — stars live only in the session: a reload keeps them, a new visit st
   await expect(fresh.locator('#stars-total .stars-count')).toHaveText('0');
 });
 
-test('16b — footer links "Sobre la app" and "Protección de datos", no longer repeats Ajustes, and keeps achievements out of it', async ({ browser }) => {
+test('16b — footer links "Sobre la app", "Protección de datos" and the contact address, no longer repeats Ajustes, and keeps achievements out of it', async ({ browser }) => {
   // Progress saved before achievements existed: 2 stars, 1 deck. The home
   // screen grants firstStar and reviewAgain silently (no announcement there);
   // the about page describes the app and shows no rewards.
@@ -597,11 +597,12 @@ test('16b — footer links "Sobre la app" and "Protección de datos", no longer 
   )).toEqual(['firstStar', 'reviewAgain']);
 
   const footerLinks = page.locator('footer[data-suite-footer] a');
-  await expect(footerLinks).toHaveCount(2);
+  await expect(footerLinks).toHaveCount(3);
   await expect(footerLinks.nth(0)).toHaveAttribute('href', './about/');
   await expect(footerLinks.nth(0)).toHaveText('Sobre la app');
   await expect(footerLinks.nth(1)).toHaveAttribute('href', './legal/');
   await expect(footerLinks.nth(1)).toHaveText('Protección de datos');
+  await expect(footerLinks.nth(2)).toHaveAttribute('href', 'mailto:hello@apptonomia.uk');
   await expect(page.locator('footer[data-suite-footer] a[href*="config"]')).toHaveCount(0);
 
   await footerLinks.nth(0).click();

@@ -3,6 +3,7 @@ window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
     test: {
+      title: 'Autoevaluación',
       loading: 'Cargando la autoevaluación…',
       error: 'No se pudo abrir esta autoevaluación.',
       intro: 'Responde con calma. No hay nota ni prisa: sirve para ver qué ya sabes y qué puedes repasar.',

@@ -7,6 +7,7 @@ if (window.App.i18n) {
       showAnswer: '👀 Respuesta',
       progress: 'Tarjeta {n} de {total}',
       finish: '✅ He terminado',
+      title: 'Repasar',
       loading: 'Cargando la baraja…',
       error: 'No se pudo abrir esta baraja.',
       doneTitle: '¡Has llegado al final de la baraja!',

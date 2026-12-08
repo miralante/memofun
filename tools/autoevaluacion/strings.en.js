@@ -3,6 +3,7 @@ window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
     test: {
+      title: 'Self-assessment',
       loading: 'Loading the self-assessment…',
       error: 'This self-assessment could not be opened.',
       intro: 'Take your time. There is no grade and no rush: it helps you see what you already know and what to review.',

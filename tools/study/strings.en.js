@@ -7,6 +7,7 @@ if (window.App.i18n) {
       showAnswer: '👀 Answer',
       progress: 'Card {n} of {total}',
       finish: "✅ I'm done",
+      title: 'Review',
       loading: 'Loading the deck…',
       error: 'This deck could not be opened.',
       doneTitle: "You've reached the end of the deck!",

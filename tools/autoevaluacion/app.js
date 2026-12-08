@@ -373,6 +373,8 @@
   }
 
   function start() {
+    /* The header always names the activity, also when the deck cannot be opened. */
+    titleEl.textContent = App.i18n.t('test.title');
     backEl.setAttribute('href', back);
     /* "Terminar" closes the self-assessment and leaves to the same place as
      * "Volver" (the study screen's end screen does the same). */
@@ -395,7 +397,7 @@
         test = data;
         var title = topicGroup || data.topicGroup || '';
         document.title = title ? 'Memofun · ' + title : 'Memofun';
-        titleEl.textContent = title;
+        titleEl.textContent = title || App.i18n.t('test.title');
         introEl.textContent = App.i18n.t('test.intro');
         renderQuestions();
         statusEl.classList.add('hidden');
