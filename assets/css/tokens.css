@@ -14,13 +14,10 @@
 :root {
   /* ---------- Surfaces ---------- */
   --color-bg: #FAF7F2;
-  --color-surface: #FFFFFF;
   --color-surface-2: #F3F0EA;
   --color-border: #D8D2C8;
 
   /* ---------- Text ---------- */
-  --color-text: #1A1A2E;
-  --color-text-soft: #4A4A68;
   --color-text-tenue: #6E6E86;
 
   /* ---------- Brand accents (teal and gold): see brand.css. ---------- */
@@ -28,8 +25,6 @@
   /* ---------- Feedback: only ever praise, never a punitive red ----------
      Exact values from Apptonomia's tokens.css — same reasoning: mistakes
      get an encouraging warm tone, never red. */
-  --color-success: #2E7D32;
-  --color-success-soft: #E6F2E6;
   --color-encourage: #C05621;
   --color-encourage-soft: #F9EBE2;
   --color-star: #B8860B;
@@ -73,8 +68,6 @@
   --space-3: 24px;
   --space-4: 32px;
   --radius: 16px;
-  --radius-pill: 999px;
-  --shadow: 0 2px 8px rgba(26, 26, 46, 0.12);
   --shadow-lg: 0 8px 24px rgba(26, 26, 46, 0.16);
 
   /* ---------- Focus (must stay highly visible, never removed) ----------
@@ -84,7 +77,6 @@
   --color-focus: #00695C;
 
   /* ---------- Motion — disabled wholesale via prefers-reduced-motion in base.css ---------- */
-  --motion-fast: 150ms;
   --motion-normal: 240ms;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
@@ -98,7 +90,6 @@
   /* ---------- Text on solid accents (primary buttons) ----------
      In dark/contrast the accents get lighter, so the text on top has to
      turn dark or the button is unreadable. */
-  --color-on-accent: #FFFFFF;
   --color-on-error: #FFFFFF;
   --color-on-success: #FFFFFF;
 }
@@ -110,16 +101,11 @@
    that nobody had asked for. */
 [data-theme="dark"] {
   --color-bg: #14161E;
-  --color-surface: #1E2230;
   --color-surface-2: #262B3C;
   --color-border: #39405A;
 
-  --color-text: #F2F0EA;
-  --color-text-soft: #B3B0C8;
   --color-text-tenue: #9693AC;
 
-  --color-success: #7BD389;
-  --color-success-soft: #1E3D24;
   --color-encourage: #F2B07A;
   --color-encourage-soft: #3A2C1E;
   --color-star: #E0B85C;
@@ -129,11 +115,9 @@
   --sticker-d: #C3A0F0;
   --sticker-d-soft: #2C2340;
 
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
   --color-focus: #6FD0C4;
 
-  --color-on-accent: #14161E;
   --color-on-error: #14161E;
   --color-on-success: #14161E;
 }
