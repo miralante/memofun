@@ -62,7 +62,7 @@ page's own stylesheet holds only what is specific to it (a picture, a grid,
 a symbol). Copies drift apart without anybody noticing: the same control ends
 up in a different place on each page, and every copy is valid CSS, so no check
 fails. A component used by two pages moves to the shared sheet in the same
-change. This app keeps its shared stylesheet in `assets/css/componentes.css`.
+change. This app keeps its shared stylesheet in `assets/css/components.css`.
 
 Where an app has a shared component, it documents it in its design guide and
 guards it with a check. Calculia is the reference: the explanation carousel
@@ -452,7 +452,7 @@ not AI-bulk-built.
    - **Highlight the example inside `pregunta` too.** The study
      screen now renders `respuesta` as a big title and `pregunta`
      as a small caption below it (`tools/study/app.js`
-     `paintAnswer()`, `assets/css/componentes.css`
+     `paintAnswer()`, `assets/css/components.css`
      `.flashcard .respuesta`/`.cara`), so the clue benefits from
      the same color cue already used for the answer. Wrap the
      ANALOGY/EXAMPLE phrase itself — not the whole clue, not the
@@ -671,7 +671,7 @@ not AI-bulk-built.
    whole deck, batch the JSON edits into as few read/write passes
    over the file as practical rather than one full round trip per
    card. Bump `sw.js` `VERSION` if you touched
-   `tools/study/app.js` or `componentes.css` to add the rendering
+   `tools/study/app.js` or `components.css` to add the rendering
    — the images themselves don't need a `FILES` entry (see the
    service-worker rule above; they're cached on first view like
    any deck JSON).

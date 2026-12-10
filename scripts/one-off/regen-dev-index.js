@@ -161,7 +161,7 @@ function buildHeader() {
 
 <link rel="stylesheet" href="../assets/css/tokens.css?v=memofun-v2ca">
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="../assets/css/componentes.css">
+<link rel="stylesheet" href="../assets/css/components.css">
 <link rel="stylesheet" href="../assets/css/locale-picker.css?v=memofun-v2caa">
 <link rel="manifest" href="../manifest.json">
 </head>

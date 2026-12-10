@@ -19,7 +19,7 @@ memofun/
 ├── app.js  ·  strings.es.js  ·  strings.en.js
 ├── manifest.json  ·  sw.js  ·  offline.html  ·  404.html
 ├── assets/
-│   ├── css/  tokens.css · base.css · componentes.css
+│   ├── css/  tokens.css · base.css · components.css
 │   ├── js/   utils.js · i18n.js · tts.js · storage.js · feedback.js · deck-loader.js
 │   ├── fonts/ Atkinson Hyperlegible + Nunito (.woff2)
 │   └── img/decks/<slug>/ optional per-card images (see §3.1), bundled not hotlinked
