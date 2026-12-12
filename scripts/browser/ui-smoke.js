@@ -494,8 +494,8 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
     const bodyColors = () => page.evaluate(() => ({
       background: getComputedStyle(document.body).backgroundColor,
       color: getComputedStyle(document.body).color,
-      palette: ['--paper', '--color-bg', '--color-fondo', '--color-background',
-        '--ink', '--color-text', '--color-texto'].map(name =>
+      palette: ['--color-bg', '--color-bg', '--color-bg', '--color-background',
+        '--color-text', '--color-text', '--color-text'].map(name =>
         getComputedStyle(document.documentElement).getPropertyValue(name).trim()),
     }));
     await drawer.locator('[data-settings-theme="light"]').click();

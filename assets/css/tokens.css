@@ -47,9 +47,9 @@
      --font-display is used ONLY for the two spots that aren't reading
      content — the logotype and the star-count numeral. Every actual
      sentence (headings, questions, answers, buttons, labels) stays on
-     --font (Atkinson Hyperlegible), which is the only typeface this
+     --font-text (Atkinson Hyperlegible), which is the only typeface this
      project treats as legible enough for real reading content. */
-  --font: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-text: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
   --font-display: 'Nunito', system-ui, -apple-system, sans-serif;
   --text-scale: 1;
   --text-small: calc(17px * var(--text-scale));
