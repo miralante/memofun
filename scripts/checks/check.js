@@ -641,7 +641,7 @@ checks += 1;
       failures.push(rel(file) + ': ' + e.message);
       return;
     }
-    if (/^#{1,6}[ \t]*(?:[íÍ]ndice|indice)/im.test(raw) && !cfg.indice.length) {
+    if (/^#{1,6}[ \t]*(?:[íÍ]ndice|indice)/im.test(raw) && !cfg.index.length) {
       failures.push(rel(file) + ': has a "# Índice" heading but no bullet points were parsed from it');
     }
   });
@@ -876,16 +876,16 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
       if (isHtml(q.statement)) failures.push(where + ': "statement" must be plain text, no HTML');
       /* Texto corrupto (ver CJK/MOJIBAKE arriba): el enunciado y sus
        * opciones solo pueden estar en español o inglés. */
-      var textoPregunta = isText(q.statement) ? q.statement : '';
+      var questionText = isText(q.statement) ? q.statement : '';
       if (q.options && typeof q.options === 'object') {
         Object.keys(q.options).forEach(function (k) {
-          if (isText(q.options[k])) textoPregunta += ' ' + q.options[k];
+          if (isText(q.options[k])) questionText += ' ' + q.options[k];
         });
       }
-      if (CJK.test(textoPregunta)) {
+      if (CJK.test(questionText)) {
         failures.push(where + ': the question text contains CJK/ideographic characters — the text is corrupted (it must be Spanish or English)');
       }
-      if (MOJIBAKE.test(textoPregunta)) {
+      if (MOJIBAKE.test(questionText)) {
         failures.push(where + ': the question text has mojibake (UTF-8 read as Latin-1) — save the file as UTF-8 without BOM');
       }
 

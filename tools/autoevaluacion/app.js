@@ -54,7 +54,7 @@
 
   /* ----- rendering ----- */
 
-  function renderSeleccion(q, qi) {
+  function renderChoice(q, qi) {
     var name = 'q' + qi;
     var opts = sortedKeys(q.options).map(function (letter) {
       return '<label class="test-option"><input type="radio" name="' + name + '" value="' + esc(letter) + '"> ' +
@@ -63,7 +63,7 @@
     return '<div class="test-options">' + opts + '</div>';
   }
 
-  function renderVf(q, qi) {
+  function renderTrueFalse(q, qi) {
     return q.statements.map(function (a, ai) {
       var name = 'q' + qi + '-' + ai;
       return '<div class="test-row">' +
@@ -78,7 +78,7 @@
   /* With a `banco` (word bank) every gap is a dropdown holding those words,
      so the person picks instead of typing. Without one, the gap is a free
      text field. */
-  function renderCompletar(q, qi) {
+  function renderFill(q, qi) {
     var useBank = Array.isArray(q.bank) && q.bank.length > 0;
     var options = useBank ? q.bank.map(function (w) {
       return '<option value="' + esc(w) + '">' + esc(w) + '</option>';
@@ -94,7 +94,7 @@
     return rows;
   }
 
-  function renderUnir(q, qi) {
+  function renderMatch(q, qi) {
     var rightKeys = sortedKeys(q.right);
     var list = '<ol class="test-pairs-list">' + rightKeys.map(function (k) {
       return '<li value="' + esc(k) + '">' + esc(q.right[k]) + '</li>';
@@ -112,7 +112,7 @@
     return list + rows;
   }
 
-  function renderClasificar(q, qi) {
+  function renderClassify(q, qi) {
     return q.items.map(function (el, ei) {
       var name = 'q' + qi + '-' + ei;
       var radios = q.categories.map(function (cat) {
@@ -124,11 +124,11 @@
   }
 
   var RENDERERS = {
-    seleccion: renderSeleccion,
-    vf: renderVf,
-    completar: renderCompletar,
-    unir: renderUnir,
-    clasificar: renderClasificar
+    choice: renderChoice,
+    truefalse: renderTrueFalse,
+    fill: renderFill,
+    match: renderMatch,
+    classify: renderClassify
   };
 
   function renderQuestions() {

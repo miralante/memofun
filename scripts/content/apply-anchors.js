@@ -38,22 +38,22 @@ var path = require('path');
 var ROOT = path.resolve(__dirname, '..', '..');
 var args = process.argv.slice(2);
 var check = args.indexOf('--check') !== -1;
-var mapa = args.filter(function (a) { return a !== '--check'; })[0];
-if (!mapa) {
+var map = args.filter(function (a) { return a !== '--check'; })[0];
+if (!map) {
   console.error('Falta el fichero de mapa. Ejemplo:\n' +
     '  node scripts/content/apply-anchors.js audit-out/anclas/tema-1.json');
   process.exit(1);
 }
 
-var ACENTOS = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u', 'ñ': 'n' };
+var ACCENTS = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u', 'ñ': 'n' };
 
 function norm(s) {
   return s.toLowerCase()
-    .replace(/[áéíóúüñ]/g, function (c) { return ACENTOS[c]; });
+    .replace(/[áéíóúüñ]/g, function (c) { return ACCENTS[c]; });
 }
 
 /* Rangos [ini, fin) ocupados por el contenido de un `<mark>`. */
-function rangosMark(q) {
+function rangesMark(q) {
   var out = [];
   var re = /<mark>([\s\S]*?)<\/mark>/g;
   var m;
@@ -61,19 +61,19 @@ function rangosMark(q) {
   return out;
 }
 
-function dentroDeMark(rangos, ini, fin) {
-  return rangos.some(function (r) { return ini < r[1] && fin > r[0]; });
+function insideMark(ranges, ini, fin) {
+  return ranges.some(function (r) { return ini < r[1] && fin > r[0]; });
 }
 
 /* Busca el ancla en el anverso. Devuelve {inicio, fin} o null.
  * La frase puede llevar espacios flexibles entre palabras. */
-function buscar(q, ancla) {
-  var rangos = rangosMark(q);
-  var partes = norm(ancla).trim().split(/\s+/);
-  var patron = partes.map(function (p) {
+function findPhrase(q, anchor) {
+  var ranges = rangesMark(q);
+  var partes = norm(anchor).trim().split(/\s+/);
+  var pattern = partes.map(function (p) {
     return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }).join('\\s+');
-  var re = new RegExp(patron, 'g');
+  var re = new RegExp(pattern, 'g');
   var qn = norm(q);
   var m;
   var fallback = null;
@@ -82,10 +82,10 @@ function buscar(q, ancla) {
     var fin = m.index + m[0].length;
     /* ¿La coincidencia cae dentro de una etiqueta? entonces no vale:
      * el ancla es texto del anverso, no marcado. */
-    var enMarca = dentroDeMark(rangos, ini, fin);
-    var cruzaEtiqueta = /[<>]/.test(q.slice(ini, fin));
-    if (enMarca || cruzaEtiqueta) {
-      if (!fallback) fallback = { inicio: ini, fin: fin, enMarca: enMarca };
+    var inMarkTag = insideMark(ranges, ini, fin);
+    var crossesTag = /[<>]/.test(q.slice(ini, fin));
+    if (inMarkTag || crossesTag) {
+      if (!fallback) fallback = { inicio: ini, fin: fin, enMarca: inMarkTag };
       continue;
     }
     return { inicio: ini, fin: fin };
@@ -94,12 +94,12 @@ function buscar(q, ancla) {
 }
 
 function aplicar() {
-  var entradas = JSON.parse(fs.readFileSync(mapa, 'utf8'));
+  var entradas = JSON.parse(fs.readFileSync(map, 'utf8'));
   if (!Array.isArray(entradas)) {
     console.error('El mapa debe ser un array de entradas.');
     process.exit(1);
   }
-  var porFichero = {};
+  var byFile = {};
   var problemas = [];
 
   entradas.forEach(function (e) {
@@ -117,26 +117,26 @@ function aplicar() {
     }
     var card = cards[e.idx];
     var q = card.question || '';
-    var ancla = (e.ancla || '').trim();
-    if (!ancla) {
+    var anchor = (e.anchor || '').trim();
+    if (!anchor) {
       problemas.push('ANCLA VACÍA en ' + rel + ' [' + e.idx + ']');
       return;
     }
     if (/<u>[\s\S]*?<\/u>/.test(q)) {
       var ya = q.match(/<u>([\s\S]*?)<\/u>/);
-      if (ya && norm(ya[1]).indexOf(norm(ancla)) !== -1) {
-        porFichero[rel] = porFichero[rel] || { ok: 0, ya: 0, mal: 0 };
-        porFichero[rel].ya++;
+      if (ya && norm(ya[1]).indexOf(norm(anchor)) !== -1) {
+        byFile[rel] = byFile[rel] || { ok: 0, ya: 0, mal: 0 };
+        byFile[rel].ya++;
         return;
       }
     }
-    var pos = buscar(q, ancla);
+    var pos = findPhrase(q, anchor);
     if (!pos) {
-      problemas.push('NO SE ENCUENTRA "' + ancla + '" en ' + rel + ' [' + e.idx + ']');
+      problemas.push('NO SE ENCUENTRA "' + anchor + '" en ' + rel + ' [' + e.idx + ']');
       return;
     }
     if (pos.enMarca) {
-      problemas.push('SOLO DENTRO DE <mark>: "' + ancla + '" en ' + rel + ' [' + e.idx + ']');
+      problemas.push('SOLO DENTRO DE <mark>: "' + anchor + '" en ' + rel + ' [' + e.idx + ']');
       return;
     }
     if (!check) {
@@ -145,13 +145,13 @@ function aplicar() {
       card.question = nueva;
       fs.writeFileSync(abs, JSON.stringify(deck, null, 2) + '\n', 'utf8');
     }
-    porFichero[rel] = porFichero[rel] || { ok: 0, ya: 0, mal: 0 };
-    porFichero[rel].ok++;
+    byFile[rel] = byFile[rel] || { ok: 0, ya: 0, mal: 0 };
+    byFile[rel].ok++;
   });
 
   console.log((check ? 'CHEQUEO (no escribe)' : 'APLICADO') + ' — ' + entradas.length + ' entradas');
-  Object.keys(porFichero).sort().forEach(function (k) {
-    var v = porFichero[k];
+  Object.keys(byFile).sort().forEach(function (k) {
+    var v = byFile[k];
     console.log('  ' + k + ' → ' + v.ok + ' subrayadas' +
       (v.ya ? ', ' + v.ya + ' ya estaban' : ''));
   });

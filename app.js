@@ -641,14 +641,14 @@
       var topics = byTopic.order.filter(function (t) { return !!t; });
       var href, meta, icon, body;
       if (topics.length) {
-        var soloDeck = topics.length === 1 && byTopic.map[topics[0]].length === 1;
+        var onlyDeck = topics.length === 1 && byTopic.map[topics[0]].length === 1;
         /* Subject-level shortcut (one topic with one deck): "Volver"
            inside the study tool must land on the COURSE page, the level
            the user was on before drilling into this card. */
-        href = soloDeck
+        href = onlyDeck
           ? studyUrl(byTopic.map[topics[0]][0], { back: studyBackFrom(buildUrl(course)) })
           : buildUrl(course, subject);
-        icon = soloDeck ? (byTopic.map[topics[0]][0].icon || topicIcon(topics[0])) : topicIcon(topics[0]);
+        icon = onlyDeck ? (byTopic.map[topics[0]][0].icon || topicIcon(topics[0])) : topicIcon(topics[0]);
         /* Per the deck-grid policy (home.topics), one number is enough:
            how many topics the subject holds. Section and card counts
            used to live here too, but they don't change the answer to
@@ -796,7 +796,7 @@
 
   /* ----- English curriculum (en locale, invite-only, no real decks) ----- */
 
-  function enCourseByName(course) {
+  function englishCourseByName(course) {
     for (var i = 0; i < EN_CURRICULUM.length; i++) {
       if (EN_CURRICULUM[i].course === course) return EN_CURRICULUM[i];
     }
@@ -807,7 +807,7 @@
       key (`en=1`) so the Spanish flow can't accidentally land here
       and the EN flow can't accidentally trigger Spanish rendering if
       someone hand-edits the URL. */
-  function enBuildUrl(course, subject) {
+  function englishUrl(course, subject) {
     var qs = new URLSearchParams();
     qs.set('en', '1');
     if (course) qs.set('course', course);
@@ -820,7 +820,7 @@
       guide. It still uses the .deck-card shell so the grid layout and
       a11y pattern match the rest of the page — only the href is
       replaced by a CTA inside the card body. */
-  function enSubjectCardHtml(subject, i) {
+  function englishSubjectCardHtml(subject, i) {
     return (
       '<div class="deck-card deck-card-invite' + badgeClassFor(i) + '" role="listitem">' +
       '<span class="deck-icon" aria-hidden="true">' + subjectIcon(subject) + '</span>' +
@@ -834,13 +834,13 @@
     );
   }
 
-  function renderEnCurriculumLevel(grid) {
+  function renderEnglishCurriculumLevel(grid) {
     var html = instructionHtml('chooseCourse') + localeInviteHtml();
     html += '<h2 class="section-heading">' + App.i18n.t('home.enCurriculumHeading') + '</h2>';
     html += '<div class="deck-grid" role="list">' + EN_CURRICULUM.map(function (entry, i) {
       var subjectCount = entry.subjects.length;
       var meta = subjectCount + ' ' + App.i18n.t('home.subjects');
-      return '<a class="deck-card' + badgeClassFor(i) + '" role="listitem" href="' + enBuildUrl(entry.course) + '">' +
+      return '<a class="deck-card' + badgeClassFor(i) + '" role="listitem" href="' + englishUrl(entry.course) + '">' +
         '<span class="deck-icon" aria-hidden="true">' + courseIcon(entry.course) + '</span>' +
         '<h3>' + App.utils.escapeHtml(entry.course) + '</h3>' +
         '<span class="deck-meta">' + meta + '</span>' +
@@ -849,20 +849,20 @@
     grid.innerHTML = html;
   }
 
-  function renderEnSubjectLevel(grid, course) {
-    var entry = enCourseByName(course);
+  function renderEnglishSubjectLevel(grid, course) {
+    var entry = englishCourseByName(course);
     if (!entry) {
-      history.replaceState(null, '', enBuildUrl());
-      renderEnCurriculumLevel(grid);
+      history.replaceState(null, '', englishUrl());
+      renderEnglishCurriculumLevel(grid);
       return;
     }
     var html = instructionHtml('chooseSubject') + '<div class="section-header">' +
-      '<div class="heading-with-back">' + backLinkHtml(enBuildUrl()) +
+      '<div class="heading-with-back">' + backLinkHtml(englishUrl()) +
       '<h2 class="section-heading">' + App.utils.escapeHtml(course) + '</h2></div>' +
       '</div>';
     html += '<p class="en-curriculum-help">' + App.i18n.t('home.enSubjectInviteHelp') + '</p>';
     html += '<div class="deck-grid" role="list">' + entry.subjects.map(function (subject, i) {
-      return enSubjectCardHtml(subject, i);
+      return englishSubjectCardHtml(subject, i);
     }).join('') + '</div>';
     grid.innerHTML = html;
   }
@@ -871,12 +871,12 @@
       a course → subject drill-down with invite cards. Mirrors the
       Spanish navigation shape so back/forward, bookmarks and the
       "back" button all work the same way. */
-  function renderEnHome(grid) {
+  function renderEnglishHome(grid) {
     var params = new URLSearchParams(location.search);
     var course = params.get('course');
     var subject = params.get('subject');
-    if (course) renderEnSubjectLevel(grid, course);
-    else renderEnCurriculumLevel(grid);
+    if (course) renderEnglishSubjectLevel(grid, course);
+    else renderEnglishCurriculumLevel(grid);
   }
 
   async function loadDecks() {
@@ -889,7 +889,7 @@
        back-link semantics — just a different data source. */
     if (App.i18n.locale() === 'en') {
       if (App.achievements) App.achievements.announce(App.achievements.sync());
-      renderEnHome(grid);
+      renderEnglishHome(grid);
       return;
     }
 

@@ -49,7 +49,7 @@ var path = require('path');
 var dir = process.argv[2];
 /* R5/R6 (el ancla va subrayada con <u>) solo con --ancla-marcada: es la
  * regla del diseño nueva y no todas las barajas de la suite la cumplen. */
-var EXIGIR_ANCLA = process.argv.indexOf('--ancla-marcada') !== -1;
+var REQUIRE_ANCHOR = process.argv.indexOf('--ancla-marcada') !== -1;
 if (!dir && require.main === module) {
   console.error('Falta la carpeta de barajas. Ejemplo:\n' +
     '  node scripts/checks/audit-deck-anchors.js decks/fpb_sa_1_tecnicas-administrativas-basicas');
@@ -59,7 +59,7 @@ var OUT_DIR = path.resolve(__dirname, '..', '..', 'audit-out');
 
 /* Raíces: el anverso puede apuntar al término con otra forma de la misma
  * palabra (organiza → Organización, plan → Planificación). */
-var RAICES = {
+var ROOTS = {
   organigrama: 'organigram',
   jerarquica: 'jerarqu',
   funcional: 'funcion',
@@ -261,7 +261,7 @@ function mergeMaps(maps) {
   });
   return out;
 }
-var SINONIMOS = mergeMaps([
+var SYNONYMS = mergeMaps([
   {
   organigrama: ['diagrama', 'esquema', 'plano'],
   jerarquica: ['autoridad', 'rango', 'jefe', 'mando'],
@@ -1293,7 +1293,7 @@ var SINONIMOS = mergeMaps([
 ]);
 
 /* Palabras vacías: no cuentan como término de la respuesta. */
-var VACIAS = ['por', 'de', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas',
+var EMPTY_WORDS = ['por', 'de', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas',
   'sus', 'en', 'a', 'del', 'al', 'que', 'se', 'su', 'y', 'o', 'es', 'son',
   'como', 'para', 'con', 'entre', 'este', 'esta', 'esto', 'todos', 'otro',
   'estar', 'tener', 'haber', 'poder', 'hacer',
@@ -1308,7 +1308,7 @@ var VACIAS = ['por', 'de', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas'
 
 /* Sustantivos genéricos: nombrarlos en el anverso NO regala la respuesta
  * (la respuesta es "Empresa local", no "local"). */
-var GENERICAS = ['empresa', 'empresas', 'empresario', 'empresarios', 'elemento',
+var GENERIC_WORDS = ['empresa', 'empresas', 'empresario', 'empresarios', 'elemento',
   'elementos', 'estructura', 'estructuras', 'sector', 'sectores', 'clasificacion',
   'tipo', 'tipos', 'funcion', 'funciones', 'tarea', 'administrativa', 'parte',
   'organizacion', 'nombres', 'area', 'areas', 'departamento', 'departamentos',
@@ -1318,13 +1318,13 @@ var GENERICAS = ['empresa', 'empresas', 'empresario', 'empresarios', 'elemento',
   'documento', 'documentos', 'sistema', 'sistemas', 'red', 'redes',
   'informacion', 'buzones'];
 
-var ACENTOS = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u', 'ñ': 'n' };
+var ACCENTS = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u', 'ñ': 'n' };
 
 function norm(s) {
   return s.toLowerCase()
     .replace(/<[^>]+>/g, ' ')
     .replace(/[¿?¡!.,;:"'()]/g, ' ')
-    .replace(/[áéíóúüñ]/g, function (c) { return ACENTOS[c]; })
+    .replace(/[áéíóúüñ]/g, function (c) { return ACCENTS[c]; })
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -1332,22 +1332,22 @@ function norm(s) {
  * que el mapa de sinónimos tiene que normalizarse también al cargarlo:
  * si no, «sin engañarte» nunca casa con «sin enganarte» ni «compañeros»
  * con «companeros», y el detector marca como R6 anclas que son correctas. */
-var SINONIMOS_NORM = {};
-Object.keys(SINONIMOS).forEach(function (k) {
+var SYNONYMS_NORM = {};
+Object.keys(SYNONYMS).forEach(function (k) {
   var nk = norm(k);
-  var lista = SINONIMOS_NORM[nk] || [];
-  SINONIMOS[k].forEach(function (s) {
+  var list = SYNONYMS_NORM[nk] || [];
+  SYNONYMS[k].forEach(function (s) {
     var ns = norm(s);
-    if (ns && lista.indexOf(ns) === -1) lista.push(ns);
+    if (ns && list.indexOf(ns) === -1) list.push(ns);
   });
-  SINONIMOS_NORM[nk] = lista;
+  SYNONYMS_NORM[nk] = list;
 });
 
-function raizDe(palabra) {
-  var clave = Object.keys(RAICES).filter(function (k) {
-    return palabra.indexOf(RAICES[k]) === 0 || RAICES[k].indexOf(palabra) === 0;
+function rootOf(word) {
+  var key = Object.keys(ROOTS).filter(function (k) {
+    return word.indexOf(ROOTS[k]) === 0 || ROOTS[k].indexOf(word) === 0;
   })[0];
-  return clave || palabra;
+  return key || word;
 }
 
 function collectDecks(root, current, prefix, out) {
@@ -1364,7 +1364,7 @@ function collectDecks(root, current, prefix, out) {
 }
 
 /* Rangos [ini, fin) ocupados por el contenido de un `<mark>`. */
-function rangosMark(q) {
+function rangesMark(q) {
   var out = [];
   var re = /<mark>([\s\S]*?)<\/mark>/g;
   var m;
@@ -1372,12 +1372,12 @@ function rangosMark(q) {
   return out;
 }
 
-function dentroDeMark(rangos, ini, fin) {
-  return rangos.some(function (r) { return ini < r[1] && fin > r[0]; });
+function insideMark(ranges, ini, fin) {
+  return ranges.some(function (r) { return ini < r[1] && fin > r[0]; });
 }
 
 /* El ancla marcada: lo que va entre <u> en el anverso. */
-function subrayados(q) {
+function underlined(q) {
   var out = [];
   var re = /<u>([\s\S]*?)<\/u>/g;
   var m;
@@ -1390,13 +1390,13 @@ function conecta(sub, ansWords) {
   var u = norm(sub);
   var us = u.split(' ');
   return ansWords.some(function (aw) {
-    var raiz = raizDe(aw);
-    var sin = SINONIMOS_NORM[aw] || [];
+    var stem = rootOf(aw);
+    var sin = SYNONYMS_NORM[aw] || [];
     if (sin.indexOf(u) !== -1) return true;
     return us.some(function (w) {
       if (!w) return false;
       if (w === aw) return false;
-      if (raiz.length >= 4 && raizDe(w) === raiz) return true;
+      if (stem.length >= 4 && rootOf(w) === stem) return true;
       return sin.indexOf(w) !== -1;
     });
   });
@@ -1409,43 +1409,43 @@ function auditCard(card, file, idx) {
   var qNorm = norm(q);
   var ansNorm = norm(a);
 
-  var sinMark = q.replace(/<mark>[\s\S]*?<\/mark>/g, '').replace(/<\/?u>/g, '');
-  var frases = sinMark.split(/(?<=[.!?])\s+/).filter(function (s) {
+  var noMark = q.replace(/<mark>[\s\S]*?<\/mark>/g, '').replace(/<\/?u>/g, '');
+  var frases = noMark.split(/(?<=[.!?])\s+/).filter(function (s) {
     /* La marca inicial deja un punto suelto («</mark>. Una frase…»): no
      * cuenta como frase de pista. */
     return /\w/.test(s);
   });
-  var pistas = frases.slice(0, -1);
-  pistas.forEach(function (s) {
+  var hints = frases.slice(0, -1);
+  hints.forEach(function (s) {
     var n = s.trim().split(/\s+/).length;
     if (n > 12) flags.push({ rule: 'R1', msg: 'frase de ' + n + ' palabras: "' + s.trim() + '"' });
   });
-  if (pistas.length > 4) flags.push({ rule: 'R2', msg: pistas.length + ' frases de pista (max 4)' });
+  if (hints.length > 4) flags.push({ rule: 'R2', msg: hints.length + ' frases de pista (max 4)' });
 
   var ansWords = ansNorm.split(' ').filter(function (w) {
-    return w.length > 2 && VACIAS.indexOf(w) === -1;
+    return w.length > 2 && EMPTY_WORDS.indexOf(w) === -1;
   });
 
   /* R3: una palabra de CONTENIDO de la respuesta escrita en el anverso. */
   var spoiler = ansWords.filter(function (w) {
-    return GENERICAS.indexOf(w) === -1 &&
+    return GENERIC_WORDS.indexOf(w) === -1 &&
       new RegExp('\\b' + w + '\\b').test(qNorm);
   });
   if (spoiler.length) flags.push({ rule: 'R3', msg: 'el anverso dice: ' + spoiler.join(', ') });
 
   /* R4: alguna palabra del anverso apunta al término. */
-  var anclas = [];
+  var anchorList = [];
   var qWords = qNorm.split(' ');
   ansWords.forEach(function (aw) {
-    var raiz = raizDe(aw);
-    var sin = SINONIMOS_NORM[aw] || [];
+    var stem = rootOf(aw);
+    var sin = SYNONYMS_NORM[aw] || [];
     qWords.forEach(function (w) {
       if (w === aw) return;
-      if (raizDe(w) === raiz && raiz.length >= 4) anclas.push(w + '→' + aw);
-      else if (sin.indexOf(w) !== -1) anclas.push(w + '→' + aw);
+      if (rootOf(w) === stem && stem.length >= 4) anchorList.push(w + '→' + aw);
+      else if (sin.indexOf(w) !== -1) anchorList.push(w + '→' + aw);
     });
   });
-  if (!anclas.length) flags.push({ rule: 'R4', msg: 'sin ancla para: ' + ansWords.join(' / ') });
+  if (!anchorList.length) flags.push({ rule: 'R4', msg: 'sin ancla para: ' + ansWords.join(' / ') });
 
   /* R5/R6: el ancla tiene que estar marcada con <u> y apuntar al término.
    * R7: el ancla está dentro de la analogía <mark> (la analogía es otra
@@ -1453,8 +1453,8 @@ function auditCard(card, file, idx) {
    * R8: el ancla está dentro de la pregunta final (la que va en negrita,
    *     entre ¿...?): ahí ya no es una pista, es parte de lo que se
    *     pregunta. */
-  if (EXIGIR_ANCLA) {
-    var sub = subrayados(q);
+  if (REQUIRE_ANCHOR) {
+    var sub = underlined(q);
     if (!sub.length) {
       flags.push({ rule: 'R5', msg: 'el ancla no está subrayada (falta <u>)' });
     } else {
@@ -1462,33 +1462,33 @@ function auditCard(card, file, idx) {
       if (malas.length) {
         flags.push({ rule: 'R6', msg: 'no apunta al término: "' + malas.join('", "') + '"' });
       }
-      var rangos = rangosMark(q);
+      var ranges = rangesMark(q);
       var reU = /<u>([\s\S]*?)<\/u>/g;
       var mu;
-      var enMark = false;
-      var enPregunta = false;
+      var inMark = false;
+      var inQuestion = false;
       while ((mu = reU.exec(q)) !== null) {
-        if (dentroDeMark(rangos, mu.index, mu.index + mu[0].length)) enMark = true;
+        if (insideMark(ranges, mu.index, mu.index + mu[0].length)) inMark = true;
       }
-      var iPregunta = q.lastIndexOf('¿');
-      if (iPregunta !== -1) {
+      var questionIndex = q.lastIndexOf('¿');
+      if (questionIndex !== -1) {
         reU.lastIndex = 0;
         /* La pista es el texto SIN la analogía: lo que ya sale en ella
          * (fuera de <mark>) es lo que la tarjeta regalaría. */
-        var pista = norm(q.slice(0, iPregunta).replace(/<mark>[\s\S]*?<\/mark>/g, ' '));
+        var hint = norm(q.slice(0, questionIndex).replace(/<mark>[\s\S]*?<\/mark>/g, ' '));
         while ((mu = reU.exec(q)) !== null) {
-          if (mu.index <= iPregunta) continue;
+          if (mu.index <= questionIndex) continue;
           /* Un ancla en la pregunta final es legítima cuando es una
            * referencia hacia atrás («el peso de todo eso», «ese
            * contacto»): ahí se pregunta por el ancla. Solo es aviso
            * cuando la palabra sale YA en la pista: entonces no da
            * ninguna pista y la tarjeta se regala. */
           var n = norm(mu[1]);
-          if (n && pista.indexOf(n) !== -1) enPregunta = true;
+          if (n && hint.indexOf(n) !== -1) inQuestion = true;
         }
       }
-      if (enMark) flags.push({ rule: 'R7', msg: 'el ancla está dentro de la analogía <mark>' });
-      if (enPregunta) flags.push({ rule: 'R8', msg: 'el ancla está en la pregunta final' });
+      if (inMark) flags.push({ rule: 'R7', msg: 'el ancla está dentro de la analogía <mark>' });
+      if (inQuestion) flags.push({ rule: 'R8', msg: 'el ancla está en la pregunta final' });
     }
   }
 
@@ -1496,17 +1496,17 @@ function auditCard(card, file, idx) {
     file: file,
     idx: idx,
     answer: ansNorm,
-    ancla: anclas.filter(function (v, k, a) { return a.indexOf(v) === k; }),
+    anchor: anchorList.filter(function (v, k, a) { return a.indexOf(v) === k; }),
     flags: flags
   };
 }
 
 function main(baseDir) {
-  var raiz = baseDir || dir;
-  var stat = fs.statSync(raiz);
+  var stem = baseDir || dir;
+  var stat = fs.statSync(stem);
   var files = stat.isDirectory()
-    ? collectDecks(raiz, raiz, '', [])
-    : [raiz];
+    ? collectDecks(stem, stem, '', [])
+    : [stem];
   var results = [];
   files.forEach(function (f) {
     var deck = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -1518,29 +1518,29 @@ function main(baseDir) {
   });
 
   var conAvisos = results.filter(function (r) { return r.flags.length; });
-  var sinAncla = results.filter(function (r) {
+  var noAnchor = results.filter(function (r) {
     return r.flags.some(function (fl) { return fl.rule === 'R4'; });
   });
-  var porFichero = {};
+  var byFile = {};
   results.forEach(function (r) {
     var key = path.basename(r.file);
-    porFichero[key] = porFichero[key] || { total: 0, avisos: 0, sinAncla: 0 };
-    porFichero[key].total++;
-    if (r.flags.length) porFichero[key].avisos++;
-    if (r.flags.some(function (fl) { return fl.rule === 'R4'; })) porFichero[key].sinAncla++;
+    byFile[key] = byFile[key] || { total: 0, warnings: 0, noAnchor: 0 };
+    byFile[key].total++;
+    if (r.flags.length) byFile[key].warnings++;
+    if (r.flags.some(function (fl) { return fl.rule === 'R4'; })) byFile[key].noAnchor++;
   });
 
   console.log('Barajas analizadas: ' + files.length);
   console.log('Tarjetas: ' + results.length +
-    ' | con ancla: ' + (results.length - sinAncla.length) +
-    ' | sin ancla (R4): ' + sinAncla.length);
+    ' | con ancla: ' + (results.length - noAnchor.length) +
+    ' | sin ancla (R4): ' + noAnchor.length);
   console.log('');
   console.log('Fichero'.padEnd(46) + 'total  sin ancla  otros avisos');
-  Object.keys(porFichero).sort().forEach(function (k) {
-    var v = porFichero[k];
+  Object.keys(byFile).sort().forEach(function (k) {
+    var v = byFile[k];
     console.log(k.padEnd(46) + String(v.total).padStart(5) +
-      String(v.sinAncla).padStart(11) +
-      String(v.avisos - v.sinAncla).padStart(14));
+      String(v.noAnchor).padStart(11) +
+      String(v.warnings - v.noAnchor).padStart(14));
   });
 
   if (conAvisos.length) {
@@ -1565,12 +1565,12 @@ function main(baseDir) {
 if (require.main === module) main();
 
 module.exports = {
-  RAICES: RAICES,
-  SINONIMOS: SINONIMOS,
-  VACIAS: VACIAS,
-  GENERICAS: GENERICAS,
+  ROOTS: ROOTS,
+  SYNONYMS: SYNONYMS,
+  EMPTY_WORDS: EMPTY_WORDS,
+  GENERIC_WORDS: GENERIC_WORDS,
   norm: norm,
-  raizDe: raizDe,
+  rootOf: rootOf,
   collectDecks: collectDecks,
   auditCard: auditCard,
   main: main

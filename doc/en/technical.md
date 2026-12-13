@@ -512,7 +512,7 @@ agent directly instead of by a script:
   ready-made library in `doc/curriculum/`.
 
 `scripts/content/config-parser.js` keeps the **parsing** of this format
-(`parseMarkdown()`, `parseIndice()`, `slugify()`) as pure functions,
+(`parseMarkdown()`, `parseIndex()`, `slugify()`) as pure functions,
 no network, no keys — used by `scripts/checks/check.js` to validate that
 every file under `doc/curriculum/` has correct frontmatter and, if it
 declares an outline, that it isn't empty. It doesn't generate content;

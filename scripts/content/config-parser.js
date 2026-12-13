@@ -46,23 +46,23 @@ function slugify(text) {
  * matched heading+list block is removed from the returned context so it
  * isn't duplicated in free-text notes.
  */
-function parseIndice(body) {
+function parseIndex(body) {
   // The lookahead avoids a bare `$`: with the /m flag `$` matches at every
   // line ending, which would make the lazy `[\s\S]*?` stop after the
   // índice's first bullet line instead of consuming the whole list.
   // `(?![\s\S])` only matches true end-of-string, immune to /m.
   const match = body.match(/^(#{1,6})[ \t]*(?:[íÍ]ndice|indice)[ \t]*\r?\n([\s\S]*?)(?=\r?\n#{1,6}[ \t]|(?![\s\S]))/im);
   if (!match) {
-    return { indice: [], contexto: body.trim() };
+    return { index: [], context: body.trim() };
   }
-  const indice = match[2]
+  const index = match[2]
     .split('\n')
     .map((line) => line.match(/^\s*[-*][ \t]+(.+?)\s*$/))
     .filter(Boolean)
     .map((m) => m[1].trim())
     .filter(Boolean);
-  const contexto = (body.slice(0, match.index) + body.slice(match.index + match[0].length)).trim();
-  return { indice, contexto };
+  const context = (body.slice(0, match.index) + body.slice(match.index + match[0].length)).trim();
+  return { index, context };
 }
 
 function parseMarkdown(text) {
@@ -79,10 +79,10 @@ function parseMarkdown(text) {
   cfg.cantidad = cfg.cantidad || 10;
   cfg.idioma = cfg.idioma || 'es';
   cfg.salida = cfg.salida || `${slugify(cfg.tema)}.json`;
-  const { indice, contexto } = parseIndice(match[2]);
-  cfg.indice = indice;
-  cfg.contexto = contexto;
+  const { index, context } = parseIndex(match[2]);
+  cfg.index = index;
+  cfg.context = context;
   return cfg;
 }
 
-module.exports = { parseFrontmatter, slugify, parseIndice, parseMarkdown };
+module.exports = { parseFrontmatter, slugify, parseIndex, parseMarkdown };

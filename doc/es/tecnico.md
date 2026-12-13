@@ -559,7 +559,7 @@ que ahora lo lee el agente directamente en vez de un script:
   `config.md`, o la biblioteca ya preparada en `doc/curriculum/`.
 
 `scripts/content/config-parser.js` conserva el **análisis** de este formato
-(`parseMarkdown()`, `parseIndice()`, `slugify()`) como funciones puras
+(`parseMarkdown()`, `parseIndex()`, `slugify()`) como funciones puras
 sin red ni claves — las usa `scripts/checks/check.js` para validar que todos
 los archivos de `doc/curriculum/` tienen un frontmatter correcto y,
 si declaran un índice, que no está vacío. No genera contenido; solo
