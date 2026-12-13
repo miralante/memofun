@@ -80,7 +80,7 @@ hermano coherente.
 | Corregir o mejorar una baraja existente | Edita el `.json` directamente, o pide al agente que la regenere. |
 | Tocar código (HTML/CSS/JS) | Sigue el flujo de GitHub de arriba. Lee primero [`doc/es/tecnico.md`](doc/es/tecnico.md). |
 | Traducir la UI a un nuevo idioma | Sigue la guía en [`doc/es/I18N.md`](doc/es/I18N.md). |
-| Reportar una tarjeta cuya `imagen` no encaja | Abre un issue nombrando la baraja, la tarjeta y el problema. |
+| Reportar una tarjeta cuya `image` no encaja | Abre un issue nombrando la baraja, la tarjeta y el problema. |
 
 ---
 

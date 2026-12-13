@@ -77,7 +77,7 @@ set of recipes that keep every sibling consistent.
 | Fix or improve an existing deck | Edit the `.json` directly, or ask the agent to regenerate it. |
 | Touch code (HTML/CSS/JS) | Follow the GitHub flow above. Read [`doc/en/technical.md`](doc/en/technical.md) first. |
 | Translate the UI into a new language | Follow the [`doc/en/i18n.md`](doc/en/i18n.md) guide. |
-| Report a card whose `imagen` doesn't match | Open an issue naming the deck, the card, and the problem. |
+| Report a card whose `image` doesn't match | Open an issue naming the deck, the card, and the problem. |
 
 ---
 

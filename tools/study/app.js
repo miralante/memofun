@@ -15,7 +15,10 @@
   var params = new URLSearchParams(location.search);
   var deckFile = params.get('deck');
   var deckId = params.get('id') || deckFile || 'deck';
-  var deckTitle = params.get('title') || App.i18n.t('study.title');
+  /* `title` is what the home and every link send; `titulo` is still read for links made before the rename. */
+  var deckTitle = params.get('title') || params.get('titulo') || App.i18n.t('study.title');
+  var deckIcon = params.get('icono') || '';
+  var topicIcon = params.get('iconoTema') || '';
   var deckCourse = params.get('course');
   var deckSubject = params.get('subject');
   var deckTopicGroup = params.get('topicGroup');
@@ -44,18 +47,18 @@
   var starsEl = document.getElementById('stars-total');
   var btnBack = document.getElementById('btn-back');
 
-  document.getElementById('deck-title').textContent = deckTitle;
   document.title = deckTitle + ' | Memofun';
 
-  /* Which topic the section belongs to, when the deck was opened from a
-     topic level (app.js renderSectionLevel). Shown as a quiet line under
-     the title: the deck title is the section name on its own, so
-     without this the header loses the "Topic 1 · …" context that used
-     to be flattened into every section's title. */
+  /* Header, by the suite rule for a page under a group (guia-de-cumplimiento
+     §6.4): the group is the title and the page's own name is the subtitle,
+     each with its card's pictogram. Without a topic the deck is the title
+     (with its own pictogram) and the subtitle stays empty. */
   if (deckTopicGroup) {
-    var contextEl = document.getElementById('deck-context');
-    contextEl.textContent = deckTopicGroup;
-    contextEl.classList.remove('hidden');
+    App.suiteChrome.setTitle(deckTopicGroup, topicIcon);
+    App.suiteChrome.setSubtitle(deckTitle, deckIcon);
+  } else {
+    App.suiteChrome.setTitle(deckTitle, deckIcon);
+    App.suiteChrome.setSubtitle('');
   }
 
   /* "Volver" returns to the screen this deck was opened from — the topic
@@ -114,18 +117,18 @@
     progressFillEl.style.width = Math.round(((i + 1) / cards.length) * 100) + '%';
   }
 
-  /* Renders a card's optional `imagen` (visual support — see
+  /* Renders a card's optional `image` (visual support — see
      technical.md §3.1) as a small thumbnail to the side of the text.
-     The attribution (Title/Author/Source/License) is intentionally NOT
+     The attribution (title/author/source/license) is intentionally NOT
      shown on the card itself: that data stays in the JSON and in the
      repo's CONTRIBUTING.md, but the reader doesn't need to parse it
      mid-session. Images are bundled in the repo (never hotlinked), so
-     `archivo` is resolved relative to the site root, same as a deck's
+     `file` is resolved relative to the site root, same as a deck's
      own JSON. */
-  function imagenHtml(card) {
+  function imageHtml(card) {
     if (!card.image) return '';
     var img = card.image;
-    var src = img.file || img.archivo || '';
+    var src = img.file || '';
     var alt = img.alt || '';
     return '<figure class="card-image">' +
       '<img src="../../' + src + '" alt="' + App.utils.escapeHtml(alt) + '" loading="lazy">' +
@@ -149,12 +152,12 @@
   }
 
   function questionHtml(card) {
-    return imagenHtml(card) +
+    return imageHtml(card) +
       '<div class="card-content"><div class="face">' + boldClosingQuestion(card.question) + '</div></div>';
   }
 
   function answerHtml(card) {
-    return imagenHtml(card) +
+    return imageHtml(card) +
       '<div class="card-content">' +
       '<div class="answer">' + card.answer + '</div>' +
       '<hr>' +

@@ -1403,8 +1403,8 @@ function conecta(sub, ansWords) {
 }
 
 function auditCard(card, file, idx) {
-  var q = card.question || card.pregunta || '';
-  var a = card.answer || card.respuesta || '';
+  var q = card.question || '';
+  var a = card.answer || '';
   var flags = [];
   var qNorm = norm(q);
   var ansNorm = norm(a);
@@ -1510,7 +1510,7 @@ function main(baseDir) {
   var results = [];
   files.forEach(function (f) {
     var deck = JSON.parse(fs.readFileSync(f, 'utf8'));
-    var cards = deck.cards || deck.tarjetas;
+    var cards = deck.cards;
     if (!Array.isArray(cards)) return;
     cards.forEach(function (card, i) {
       results.push(auditCard(card, f, i));

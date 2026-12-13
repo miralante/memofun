@@ -626,7 +626,7 @@ la señal como imagen y la pregunta por su nombre.
 > amarillo).
 >
 > - Ficha TASL: `title` = el nombre de la señal, `source` = la URL del fichero
->   original en Commons, `autor` = el autor del vector, `licencia` = CC0 o
+>   original en Commons, `author` = el autor del vector, `license` = CC0 o
 >   dominio público. Las de la ISO 7010 llevan «Public domain» y las del Real
 >   Decreto 485/1992 «Dominio público (España)».
 > - Rasterizado: **1024×1024 px**, fondo blanco, señal centrada y **JPEG real**

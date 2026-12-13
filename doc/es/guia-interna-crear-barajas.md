@@ -68,7 +68,7 @@ ahora lo lee el agente en vez de un script.
 | `nivel` | No | `principiante`, `intermedio` o `avanzado`. | `intermedio` |
 | `cantidad` | No | Cuántas tarjetas generar. | `10` |
 | `salida` | No | Nombre del archivo `.json` de salida. | se genera del `tema` |
-| `idioma` | No | Idioma del contenido de la baraja (no de la interfaz). | `es` |
+| `locale` | No | Idioma del contenido de la baraja (no de la interfaz). | `es` |
 | `# Índice` | No | Lista de viñetas con los subtemas a cubrir. | el agente los elige |
 
 ## 3. Lo que hace el agente
@@ -77,9 +77,9 @@ Cuando le pides una baraja, el agente:
 
 1. Escribe las `cantidad` tarjetas siguiendo las reglas de
    `CLAUDE.md` → "Generating deck content" — aprendizaje significativo
-   como tarjeta de pista primero (`pregunta` lleva una analogía, un
+   como tarjeta de pista primero (`question` lleva una analogía, un
    ejemplo práctico o el "por qué importa" y cierra con una pregunta
-   corta; `respuesta` es solo el concepto/término corto que se pide),
+   corta; `answer` es solo el concepto/término corto que se pide),
    Lectura Fácil, tono divertido y cercano, algún dato curioso cuando
    encaja, y cobertura completa del índice si le diste uno. Si el tema
    tiene una
@@ -148,7 +148,7 @@ Para cada tarjeta, el agente:
    foto a una fracción del tamaño, de sobra para ilustrar una tarjeta.
    Si el proxy de miniaturas de Openverse falla con un 400 en ese
    origen concreto, **genera la miniatura tú mismo en vez de caer al
-   fallback `image` a resolución completa** — el campo `fuente` de
+   fallback `image` a resolución completa** — el campo `source` de
    la candidata casi siempre apunta a Wikimedia Commons, y Wikimedia
    sirve una miniatura oficial de cualquier archivo vía
    `https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<nombre>&width=800`
@@ -162,13 +162,13 @@ Para cada tarjeta, el agente:
    debajo de 200 KB en disco** (≤1024 px en el lado largo — ver
    `tecnico.md` §3.1). El check en `scripts/checks/check.js` falla el build
    por encima de 200 KB.
-4. Añade el campo `imagen` a esa tarjeta con todos sus subcampos
-   (`archivo`, `alt`, `titulo`, `autor`, `fuente`, `licencia`) — `alt`
+4. Añade el campo `image` a esa tarjeta con todos sus subcampos
+   (`file`, `alt`, `title`, `author`, `source`, `license`) — `alt`
    describe lo que la imagen muestra de verdad, en el idioma de la
    baraja.
 
 Si te piden añadir imágenes a toda una baraja en vez de a una sola
-tarjeta, agrupa las ediciones del campo `imagen` en el menor número de
+tarjeta, agrupa las ediciones del campo `image` en el menor número de
 pasadas posible sobre el JSON de la baraja, en vez de releer y volver a
 editar el archivo completo por cada tarjeta — la búsqueda y descarga sí
 va tarjeta a tarjeta (cada una necesita su propia imagen), pero el
@@ -181,9 +181,9 @@ pena echar un vistazo antes de considerarla publicada — es la misma
 idea que revisar cualquier contenido antes de un examen. Comprueba:
 
 - [ ] **Lectura fácil**: frases cortas, una idea por frase.
-- [ ] **Formato pista-primero**: `pregunta` es la pista (analogía,
+- [ ] **Formato pista-primero**: `question` es la pista (analogía,
       ejemplo o "por qué importa"), sin nombrar el concepto;
-      `respuesta` es solo ese concepto/término, corto (1-6 palabras) —
+      `answer` es solo ese concepto/término, corto (1-6 palabras) —
       nunca una frase, nunca una definición de diccionario reformulada.
 - [ ] **Densidad conceptual**: como mucho un concepto nuevo por
       tarjeta, anclado en algo concreto — no varios nombres o ideas
@@ -204,7 +204,7 @@ idea que revisar cualquier contenido antes de un examen. Comprueba:
       baraja se ciñe a esos puntos y no deriva a temas adyacentes que
       no se estudian en ese curso (`SPEC.md` §1.3).
 - [ ] Si pediste un índice: **todos los puntos están cubiertos**.
-- [ ] Si alguna tarjeta tiene `imagen`: la licencia es CC0/Dominio
+- [ ] Si alguna tarjeta tiene `image`: la licencia es CC0/Dominio
       público/CC BY/CC BY-SA (nunca `-NC`/`-ND` — `scripts/checks/check.js` lo
       detecta, pero conviene un vistazo humano también) y el texto
       `alt` describe la propia imagen. Si de verdad muestra lo que
@@ -249,7 +249,7 @@ rejilla de inicio.
 - `CLAUDE.md` → "Generating deck content" — el ruleset completo que
   sigue el agente al escribir las tarjetas.
 - [`tecnico.md`](tecnico.md) §3 — formato JSON de una baraja.
-- [`tecnico.md`](tecnico.md) §3.1 — el campo opcional `imagen` por tarjeta.
+- [`tecnico.md`](tecnico.md) §3.1 — el campo opcional `image` por tarjeta.
 - [`tecnico.md`](tecnico.md) §8 — cómo funciona la ingesta de contenido por dentro.
 - [`guia-chat-ia-crear-barajas.md`](guia-chat-ia-crear-barajas.md) — la misma tarea, pero con un chat de IA genérico sin acceso al repositorio.
 - [`SPEC.md`](SPEC.md) §1.3 — por qué repetir con propósito y ceñirse al temario apuntalan el aprendizaje significativo.

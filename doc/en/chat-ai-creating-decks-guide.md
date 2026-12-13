@@ -57,31 +57,31 @@ skipped, none invented; leave empty to pick your own subtopics):
 - [subtopic 2]
 
 CONTENT RULES (mandatory):
-- Each card is an object {"pregunta": "...", "respuesta": "..."}
+- Each card is an object {"question": "...", "answer": "..."}
   (keep these exact JSON key names, even if your content is in
   English).
 - CARD DESIGN PRINCIPLE: the priority is never "explain a lot" — it's
   getting the learner to (a) understand one concrete idea, (b)
   recognize it in another context, (c) recall it with little help.
-- FORMAT — clue first, concept as the answer: "pregunta" carries the
+- FORMAT — clue first, concept as the answer: "question" carries the
   explanation, built around ONE of an everyday ANALOGY, a concrete
   PRACTICAL EXAMPLE, or the real PROBLEM the concept solves ("why it
   matters") — described WITHOUT naming the concept — closed by one
   short, direct question asking the reader to name or identify it
   ("What is it called...?", "Who...?", "Which number is it?").
-  "respuesta" is ONLY that concept/term/name/value, short (1-6 words),
+  "answer" is ONLY that concept/term/name/value, short (1-6 words),
   wrapped in <mark> and </mark>. Never a full sentence, never a
   restatement of the clue, never a dictionary definition.
-- Easy Read: "pregunta" has 2 to 4 clue sentences (max 12 words each),
+- Easy Read: "question" has 2 to 4 clue sentences (max 12 words each),
   one idea per sentence, everyday vocabulary, active voice, ending in
   the short closing question. Simple HTML allowed (<b>, <i>, <br>,
   <mark>, <u>) — never markdown (no **, _, #, etc.).
-- The ANCHOR word — the one that brings the term of "respuesta" back
-  (root or close synonym) — goes in "pregunta" wrapped in <u> and </u>,
+- The ANCHOR word — the one that brings the term of "answer" back
+  (root or close synonym) — goes in "question" wrapped in <u> and </u>,
   in the plain text of the front and never inside the <mark> analogy.
   The <mark> marks the analogy; the underline marks the anchor.
 - At most ONE new concept (a proper name, a technical term, an
-  abstract idea) per card — that concept is exactly what "respuesta"
+  abstract idea) per card — that concept is exactly what "answer"
   names. Always anchor it in a concrete everyday image before naming
   it. If the topic has many names in a row (movements, eras, people),
   use MORE, smaller cards — don't compress several names into one
@@ -91,7 +91,7 @@ CONTENT RULES (mandatory):
 - Fun and warm tone, like explaining something interesting to a
   friend — never sarcasm, irony, or double meanings.
 - When it fits naturally, weave ONE curious fact ("Did you know...?")
-  into the clue in "pregunta" — never forced, never in "respuesta".
+  into the clue in "question" — never forced, never in "answer".
 - Never use the words "disability", "patient", or clinical language —
   the content is about the topic, not about who's studying it.
 - Don't number the cards or repeat the topic name verbatim in every
@@ -107,13 +107,13 @@ fence around it:
 {
   "tema": "...",
   "nivel": "...",
-  "idioma": "...",
-  "tarjetas": [
-    { "pregunta": "...", "respuesta": "..." }
+  "locale": "...",
+  "cards": [
+    { "question": "...", "answer": "..." }
   ]
 }
 
-The "tarjetas" array must have EXACTLY the number of cards requested
+The "cards" array must have EXACTLY the number of cards requested
 above. Count them before answering.
 ```
 
@@ -202,7 +202,7 @@ purposeful repetition, faithfulness to the outline if you gave one.
 - **Inventing fields that don't exist** in the schema (`author`,
   `date`, `difficulty`…) — delete them; the schema is exactly
   `{tema, nivel, idioma, tarjetas}`.
-- **Using markdown instead of HTML** inside `respuesta` — only `<b>`,
+- **Using markdown instead of HTML** inside `answer` — only `<b>`,
   `<i>`, `<br>`, `<mark>`, `<u>` are allowed.
 - **Miscounting the cards** — you asked for 15 and got 12, or 18.
   Count them yourself before integrating.

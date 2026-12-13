@@ -259,7 +259,7 @@ test('6 — clicking a deck card opens the study tool', async ({ browser }) => {
 test('7 — study screen shows flashcard and reveal button', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
   // Navigate directly to study tool via URL
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await expect(page.locator('#study-area')).toBeVisible({ timeout: 10000 });
   await expect(page.locator('#flashcard')).toBeVisible();
   await expect(page.locator('#btn-reveal')).toBeVisible();
@@ -279,7 +279,7 @@ test('8 — reveal button shows the answer', async ({ browser }) => {
   });
   page.on('pageerror', err => consoleLogs.push('[PAGEERROR] ' + err.message));
   try {
-    const gotoUrl = BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia';
+    const gotoUrl = BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia';
     await page.goto(gotoUrl);
     console.log('Current URL after goto:', page.url());
     console.log('Deck responses captured:', JSON.stringify(deckResponses));
@@ -305,7 +305,7 @@ test('8 — reveal button shows the answer', async ({ browser }) => {
 
 test('9 — next button advances to the next card', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await waitForStudyReady(page);
   // Reveal card 0
   await page.locator('#btn-reveal').click();
@@ -325,7 +325,7 @@ test('9 — next button advances to the next card', async ({ browser }) => {
 
 test('10 — prev button returns to the previous card (after reveal)', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await waitForStudyReady(page);
   // Reveal card 0 (locator.click for proper actionability checks)
   await page.locator('#btn-reveal').click();
@@ -366,7 +366,7 @@ test('10 — prev button returns to the previous card (after reveal)', async ({ 
 
 test('11 — arrow keys navigate cards (keyboard accessibility)', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await waitForStudyReady(page);
   // Reveal card 0 via button click (study tool uses ArrowRight for navigation, not reveal)
   await page.locator('#btn-reveal').click();
@@ -471,7 +471,7 @@ async function advanceCard(page) {
 
 test('12 — completing all cards shows the end screen', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await expect(page.locator('#study-area')).toBeVisible({ timeout: 10000 });
   await page.waitForTimeout(1200); // wait for entrance animation
 
@@ -491,7 +491,7 @@ test('12 — completing all cards shows the end screen', async ({ browser }) => 
 
 test('13 — completing a deck earns one star', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await expect(page.locator('#study-area')).toBeVisible({ timeout: 10000 });
   await page.waitForTimeout(1200); // wait for entrance animation
 
@@ -514,7 +514,7 @@ test('13 — completing a deck earns one star', async ({ browser }) => {
 
 test('14 — "study again" restarts the same deck', async ({ browser }) => {
   const page = await openWithStorage(browser, () => {}, 0);
-  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&titulo=Biologia');
+  await page.goto(BASE + 'tools/study/index.html?deck=' + ESO1_BIO_DECK_FILE + '&id=' + ESO1_BIO_DECK_ID + '&title=Biologia');
   await expect(page.locator('#study-area')).toBeVisible({ timeout: 10000 });
   await page.waitForTimeout(1200); // wait for entrance animation
 
@@ -750,7 +750,7 @@ test('21 — study tool back button respects course param', async ({ browser }) 
     BASE + 'tools/study/index.html' +
     '?deck=' + ESO1_BIO_DECK_FILE +
     '&id=' + ESO1_BIO_DECK_ID +
-    '&titulo=Biologia' +
+    '&title=Biologia' +
     '&course=' + encodeURIComponent('1º de ESO') +
     '&subject=' + encodeURIComponent('Biología y Geología')
   );

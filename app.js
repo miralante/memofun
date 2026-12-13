@@ -353,7 +353,11 @@
     opts = opts || {};
     var url = BASE + 'tools/study/index.html?deck=' + encodeURIComponent(deck.file) +
       '&id=' + encodeURIComponent(deck.id) +
-      '&titulo=' + encodeURIComponent(deck.topic);
+      '&title=' + encodeURIComponent(deck.topic);
+    /* The pictograms the card shows, so the study header carries the same
+       ones (suite rule, guia-de-cumplimiento §6.4): the deck's own icon for
+       the subtitle, and the topic's icon for the title when there is a topic. */
+    if (deck.icon) url += '&icono=' + encodeURIComponent(deck.icon);
     /* Carries the course/subject/topic the deck was opened from so the
        study screen's "Volver" can return to that same level instead of
        always resetting to the top-level home (see buildUrl /
@@ -362,7 +366,10 @@
     if (deck.course) {
       url += '&course=' + encodeURIComponent(deck.course);
       if (deck.subject) url += '&subject=' + encodeURIComponent(deck.subject);
-      if (deck.topicGroup) url += '&topicGroup=' + encodeURIComponent(deck.topicGroup);
+      if (deck.topicGroup) {
+        url += '&topicGroup=' + encodeURIComponent(deck.topicGroup);
+        url += '&iconoTema=' + encodeURIComponent(topicIcon(deck.topicGroup));
+      }
     }
     /* Optional explicit back target for shortcut entries (single-deck
        topic, single-topic subject, single-deck flat subject): the

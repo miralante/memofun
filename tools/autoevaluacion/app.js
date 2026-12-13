@@ -56,18 +56,18 @@
 
   function renderSeleccion(q, qi) {
     var name = 'q' + qi;
-    var opts = sortedKeys(q.opciones).map(function (letter) {
+    var opts = sortedKeys(q.options).map(function (letter) {
       return '<label class="test-option"><input type="radio" name="' + name + '" value="' + esc(letter) + '"> ' +
-        '<span>' + esc(letter) + ') ' + esc(q.opciones[letter]) + '</span></label>';
+        '<span>' + esc(letter) + ') ' + esc(q.options[letter]) + '</span></label>';
     }).join('');
     return '<div class="test-options">' + opts + '</div>';
   }
 
   function renderVf(q, qi) {
-    return q.afirmaciones.map(function (a, ai) {
+    return q.statements.map(function (a, ai) {
       var name = 'q' + qi + '-' + ai;
       return '<div class="test-row">' +
-        '<span class="test-row-text">' + esc(a.texto) + '</span>' +
+        '<span class="test-row-text">' + esc(a.text) + '</span>' +
         '<span class="test-radios">' +
         '<label><input type="radio" name="' + name + '" value="V"> ' + esc(App.i18n.t('test.trueFalseTrue')) + '</label>' +
         '<label><input type="radio" name="' + name + '" value="F"> ' + esc(App.i18n.t('test.trueFalseFalse')) + '</label>' +
@@ -79,12 +79,12 @@
      so the person picks instead of typing. Without one, the gap is a free
      text field. */
   function renderCompletar(q, qi) {
-    var useBank = Array.isArray(q.banco) && q.banco.length > 0;
-    var options = useBank ? q.banco.map(function (w) {
+    var useBank = Array.isArray(q.bank) && q.bank.length > 0;
+    var options = useBank ? q.bank.map(function (w) {
       return '<option value="' + esc(w) + '">' + esc(w) + '</option>';
     }).join('') : '';
-    var rows = q.huecos.map(function (h, hi) {
-      var parts = String(h.texto).split('___');
+    var rows = q.gaps.map(function (h, hi) {
+      var parts = String(h.text).split('___');
       var name = 'name="q' + qi + '-' + hi + '" aria-label="' + esc(App.i18n.t('test.gapLabel')) + '"';
       var control = useBank
         ? '<select class="test-select test-gap" ' + name + '><option value="">—</option>' + options + '</select>'
@@ -95,16 +95,16 @@
   }
 
   function renderUnir(q, qi) {
-    var rightKeys = sortedKeys(q.derecha);
+    var rightKeys = sortedKeys(q.right);
     var list = '<ol class="test-pairs-list">' + rightKeys.map(function (k) {
-      return '<li value="' + esc(k) + '">' + esc(q.derecha[k]) + '</li>';
+      return '<li value="' + esc(k) + '">' + esc(q.right[k]) + '</li>';
     }).join('') + '</ol>';
     var numbers = rightKeys.map(function (k) {
       return '<option value="' + esc(k) + '">' + esc(k) + '</option>';
     }).join('');
-    var rows = sortedKeys(q.izquierda).map(function (k) {
+    var rows = sortedKeys(q.left).map(function (k) {
       return '<div class="test-row">' +
-        '<span class="test-row-text">' + esc(k) + '. ' + esc(q.izquierda[k]) + '</span>' +
+        '<span class="test-row-text">' + esc(k) + '. ' + esc(q.left[k]) + '</span>' +
         '<select class="test-select" name="q' + qi + '-' + esc(k) + '" aria-label="' +
         esc(App.i18n.t('test.pairsIn')) + ' ' + esc(k) + '">' +
         '<option value="">—</option>' + numbers + '</select></div>';
@@ -113,12 +113,12 @@
   }
 
   function renderClasificar(q, qi) {
-    return q.elementos.map(function (el, ei) {
+    return q.items.map(function (el, ei) {
       var name = 'q' + qi + '-' + ei;
-      var radios = q.categorias.map(function (cat) {
+      var radios = q.categories.map(function (cat) {
         return '<label><input type="radio" name="' + name + '" value="' + esc(cat) + '"> ' + esc(cat) + '</label>';
       }).join('');
-      return '<fieldset class="test-sub"><legend>' + esc(el.texto) + '</legend>' +
+      return '<fieldset class="test-sub"><legend>' + esc(el.text) + '</legend>' +
         '<div class="test-radios">' + radios + '</div></fieldset>';
     }).join('');
   }
@@ -132,10 +132,10 @@
   };
 
   function renderQuestions() {
-    questionsEl.innerHTML = test.preguntas.map(function (q, qi) {
-      var body = RENDERERS[q.tipo] ? RENDERERS[q.tipo](q, qi) : '';
+    questionsEl.innerHTML = test.questions.map(function (q, qi) {
+      var body = RENDERERS[q.type] ? RENDERERS[q.type](q, qi) : '';
       return '<fieldset class="test-q" data-q="' + qi + '">' +
-        '<legend><span class="test-num">' + (qi + 1) + '.</span> ' + esc(q.enunciado) + '</legend>' +
+        '<legend><span class="test-num">' + (qi + 1) + '.</span> ' + esc(q.statement) + '</legend>' +
         body +
         '<p class="test-feedback" aria-live="polite"></p>' +
         '</fieldset>';
@@ -150,34 +150,34 @@
     var parts = [];
     var expectedTexts = [];
 
-    if (q.tipo === 'seleccion') {
+    if (q.type === 'choice') {
       var chosen = formEl.querySelector('input[name="q' + qi + '"]:checked');
       var given = chosen ? chosen.value : '';
-      parts.push(given === q.respuesta);
-      expectedTexts.push(q.respuesta + ') ' + q.opciones[q.respuesta]);
-    } else if (q.tipo === 'vf') {
-      q.afirmaciones.forEach(function (a, ai) {
+      parts.push(given === q.answer);
+      expectedTexts.push(q.answer + ') ' + q.options[q.answer]);
+    } else if (q.type === 'truefalse') {
+      q.statements.forEach(function (a, ai) {
         var c = formEl.querySelector('input[name="q' + qi + '-' + ai + '"]:checked');
-        parts.push(!!c && c.value === a.respuesta);
-        expectedTexts.push((ai + 1) + ': ' + a.respuesta);
+        parts.push(!!c && c.value === a.answer);
+        expectedTexts.push((ai + 1) + ': ' + a.answer);
       });
-    } else if (q.tipo === 'completar') {
-      q.huecos.forEach(function (h, hi) {
+    } else if (q.type === 'fill') {
+      q.gaps.forEach(function (h, hi) {
         var input = formEl.querySelector('[name="q' + qi + '-' + hi + '"]');
-        parts.push(!!input && sameWord(input.value, h.respuesta));
-        expectedTexts.push(h.respuesta);
+        parts.push(!!input && sameWord(input.value, h.answer));
+        expectedTexts.push(h.answer);
       });
-    } else if (q.tipo === 'unir') {
-      sortedKeys(q.izquierda).forEach(function (k) {
+    } else if (q.type === 'match') {
+      sortedKeys(q.left).forEach(function (k) {
         var sel = formEl.querySelector('select[name="q' + qi + '-' + k + '"]');
-        parts.push(!!sel && sel.value === String(q.respuesta[k]));
-        expectedTexts.push(k + '→' + q.respuesta[k]);
+        parts.push(!!sel && sel.value === String(q.answer[k]));
+        expectedTexts.push(k + '→' + q.answer[k]);
       });
-    } else if (q.tipo === 'clasificar') {
-      q.elementos.forEach(function (el, ei) {
+    } else if (q.type === 'classify') {
+      q.items.forEach(function (el, ei) {
         var c = formEl.querySelector('input[name="q' + qi + '-' + ei + '"]:checked');
-        parts.push(!!c && c.value === el.respuesta);
-        expectedTexts.push((ei + 1) + ': ' + el.respuesta);
+        parts.push(!!c && c.value === el.answer);
+        expectedTexts.push((ei + 1) + ': ' + el.answer);
       });
     }
 
@@ -221,46 +221,46 @@
   }
 
   function markInPlace(q, qi) {
-    if (q.tipo === 'seleccion') {
+    if (q.type === 'choice') {
       var chosen = formEl.querySelector('input[name="q' + qi + '"]:checked');
-      if (!chosen || chosen.value === q.respuesta) return;
+      if (!chosen || chosen.value === q.answer) return;
       markChoice(chosen, 'wrong');
       groupRadios('q' + qi).forEach(function (r) {
-        if (r.value === q.respuesta) markChoice(r, 'right');
+        if (r.value === q.answer) markChoice(r, 'right');
       });
-    } else if (q.tipo === 'vf') {
-      q.afirmaciones.forEach(function (a, ai) {
+    } else if (q.type === 'truefalse') {
+      q.statements.forEach(function (a, ai) {
         var name = 'q' + qi + '-' + ai;
         var c = formEl.querySelector('input[name="' + name + '"]:checked');
-        if (!c || c.value === a.respuesta) return;
+        if (!c || c.value === a.answer) return;
         markChoice(c, 'wrong');
         groupRadios(name).forEach(function (r) {
-          if (r.value === a.respuesta) markChoice(r, 'right');
+          if (r.value === a.answer) markChoice(r, 'right');
         });
       });
-    } else if (q.tipo === 'clasificar') {
-      q.elementos.forEach(function (el, ei) {
+    } else if (q.type === 'classify') {
+      q.items.forEach(function (el, ei) {
         var name = 'q' + qi + '-' + ei;
         var c = formEl.querySelector('input[name="' + name + '"]:checked');
-        if (!c || c.value === el.respuesta) return;
+        if (!c || c.value === el.answer) return;
         markChoice(c, 'wrong');
         groupRadios(name).forEach(function (r) {
-          if (r.value === el.respuesta) markChoice(r, 'right');
+          if (r.value === el.answer) markChoice(r, 'right');
         });
       });
-    } else if (q.tipo === 'completar') {
-      q.huecos.forEach(function (h, hi) {
+    } else if (q.type === 'fill') {
+      q.gaps.forEach(function (h, hi) {
         var input = formEl.querySelector('[name="q' + qi + '-' + hi + '"]');
-        if (!input || sameWord(input.value, h.respuesta)) return;
+        if (!input || sameWord(input.value, h.answer)) return;
         input.classList.add('is-wrong-field');
-        showAnswer(input, h.respuesta);
+        showAnswer(input, h.answer);
       });
-    } else if (q.tipo === 'unir') {
-      sortedKeys(q.izquierda).forEach(function (k) {
+    } else if (q.type === 'match') {
+      sortedKeys(q.left).forEach(function (k) {
         var sel = formEl.querySelector('select[name="q' + qi + '-' + k + '"]');
-        if (!sel || sel.value === String(q.respuesta[k])) return;
+        if (!sel || sel.value === String(q.answer[k])) return;
         sel.classList.add('is-wrong-field');
-        showAnswer(sel, q.respuesta[k]);
+        showAnswer(sel, q.answer[k]);
       });
     }
   }
@@ -279,7 +279,7 @@
     var right = 0;
     wrongIdx = [];
     clearMarks();
-    test.preguntas.forEach(function (q, qi) {
+    test.questions.forEach(function (q, qi) {
       var r = checkQuestion(q, qi);
       if (r.ok) right++; else wrongIdx.push(qi);
       var box = questionsEl.querySelector('.test-q[data-q="' + qi + '"]');
@@ -295,7 +295,7 @@
         : App.i18n.t('test.wrong') + ' — ' + App.i18n.t('test.answerIs').replace('{answer}', r.expected);
       if (!r.ok) markInPlace(q, qi);
     });
-    var total = test.preguntas.length;
+    var total = test.questions.length;
     var message = App.i18n.t(right === total ? 'test.summaryAll' : 'test.summaryMore');
     resultEl.textContent = App.i18n.t('test.summary').replace('{n}', right).replace('{total}', total) +
       ' ' + message;
@@ -391,7 +391,7 @@
         return res.json();
       })
       .then(function (data) {
-        if (!data || data.tipo !== 'autoevaluacion' || !Array.isArray(data.preguntas) || !data.preguntas.length) {
+        if (!data || data.type !== 'selftest' || !Array.isArray(data.questions) || !data.questions.length) {
           throw new Error('testInvalido');
         }
         test = data;

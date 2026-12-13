@@ -34,21 +34,6 @@
   text-overflow: ellipsis;
 }
 
-/* Quiet line under the progress bar naming the tema the section belongs
-   to (app.js studyUrl passes `temaGrupo`). It is context, not a second
-   heading: regular weight and the faintest text tone available, and it
-   never truncates because it wraps — a long tema name must stay
-   readable. Hidden entirely for decks with no tema. It sits below the
-   progress row, outside the suite header, so the header keeps only the
-   brand, the back link, the title and the controls. */
-.deck-context {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-small);
-  font-weight: var(--weight-regular);
-  color: var(--color-text-tenue);
-  text-align: start;
-}
-
 
 /* ---------- Language selector (present in the header, like Apptonomia's
    idioma-selector — a language switch is a day-one decision the end

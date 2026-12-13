@@ -64,26 +64,26 @@ JSON plano.
 {
   "topic": "Docker y Contenedores",
   "level": "intermedio",
-  "idioma": "es",
-  "tarjetas": [
-    { "pregunta": "...", "respuesta": "..." }
+  "locale": "es",
+  "cards": [
+    { "question": "...", "answer": "..." }
   ]
 }
 ```
 
-`pregunta` lleva la pista — la analogía cotidiana, el ejemplo práctico
+`question` lleva la pista — la analogía cotidiana, el ejemplo práctico
 o el "por qué importa" — cerrada con una pregunta corta que pide
-nombrar o identificar el concepto; `respuesta` es SOLO ese
+nombrar o identificar el concepto; `answer` es SOLO ese
 concepto/término, corto (1-6 palabras), envuelto en `<mark></mark>`
 (ver las reglas de contenido en §8 y en `CLAUDE.md`). La pantalla de
-estudio muestra `respuesta` como título grande y `pregunta` como texto
+estudio muestra `answer` como título grande y `question` como texto
 pequeño debajo (imagen, si la hay, a la izquierda —
 `tools/study/app.js`), así que la propia analogía/ejemplo de
-`pregunta` también va envuelta en un `<mark></mark>` (no toda la
+`question` también va envuelta en un `<mark></mark>` (no toda la
 pista, no la pregunta final) para llevar el mismo color de resaltado.
 
 La palabra **ancla** —la que devuelve el término, raíz o sinónimo
-cercano (ver `guia-crear-elementos.md` §2.3)— va en `pregunta`
+cercano (ver `guia-crear-elementos.md` §2.3)— va en `question`
 envuelta en `<u></u>`, y sale subrayada en el color de acento. Es una
 señal distinta de la píldora de `<mark>`: la píldora marca la
 analogía (la imagen) y el subrayado marca el ancla (la palabra). El
@@ -91,29 +91,29 @@ ancla va en el texto del anverso, no dentro de la analogía.
 
 HTML simple únicamente (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`).
 `App.decks` normaliza cualquier archivo con esta forma; un archivo sin
-`tarjetas` (array) se rechaza.
+`cards` (array) se rechaza.
 
-### 3.1 Imagen opcional por tarjeta (`imagen`)
+### 3.1 Imagen opcional por tarjeta (`image`)
 
 Una tarjeta puede llevar una foto/ilustración opcional como apoyo
 visual a la explicación:
 
 ```json
 {
-  "pregunta": "Es una historia que se cuenta desde hace muchísimos años, de abuelos a nietos. ¿Cómo se llama esta clase de historia?",
-  "respuesta": "<mark>Cuento popular</mark>",
-  "imagen": {
-    "archivo": "assets/img/decks/primaria_1_literatura/cuento-popular.jpg",
+  "question": "Es una historia que se cuenta desde hace muchísimos años, de abuelos a nietos. ¿Cómo se llama esta clase de historia?",
+  "answer": "<mark>Cuento popular</mark>",
+  "image": {
+    "file": "assets/img/decks/primaria_1_literatura/cuento-popular.jpg",
     "alt": "Portada de un libro de cuentos: una niña sentada, leyendo",
-    "titulo": "Fairy Tales",
-    "autor": "Boston Public Library",
-    "fuente": "https://www.flickr.com/photos/24029425@N06/10871801484",
-    "licencia": "CC BY 2.0"
+    "title": "Fairy Tales",
+    "author": "Boston Public Library",
+    "source": "https://www.flickr.com/photos/24029425@N06/10871801484",
+    "license": "CC BY 2.0"
   }
 }
 ```
 
-- `archivo`: ruta relativa a la raíz del sitio, dentro del propio
+- `file`: ruta relativa a la raíz del sitio, dentro del propio
   repositorio en `assets/img/decks/<slug-de-la-baraja>/<archivo>.jpg`
   — **nunca** un enlace directo a un servicio externo. Las imágenes se
   descargan una vez, en el momento de preparar el contenido, y se
@@ -126,15 +126,15 @@ visual a la explicación:
 - `alt`: descripción llana de lo que la imagen muestra de verdad, en
   el idioma de la baraja — texto de accesibilidad, no un resumen de la
   tarjeta.
-- `titulo` / `autor` / `fuente` / `licencia`: atribución de la obra
+- `title` / `author` / `source` / `license`: atribución de la obra
   original (Título/Autor/Fuente/Licencia, el convenio "TASL" de
   Creative Commons), que se muestra como pie de foto pequeño bajo la
-  imagen. `licencia` debe ser una licencia que permita uso comercial y
+  imagen. `license` debe ser una licencia que permita uso comercial y
   modificación sin restricciones extra — CC0, Dominio público, CC BY o
   CC BY-SA. Nunca una licencia `-NC` (no comercial) o `-ND` (sin
   obra derivada): `scripts/checks/check.js` rechaza ambas.
-- Los cinco campos son obligatorios cuando `imagen` está presente; una
-  tarjeta sin `imagen` se ve exactamente igual que antes (la imagen es
+- Los cinco campos son obligatorios cuando `image` está presente; una
+  tarjeta sin `image` se ve exactamente igual que antes (la imagen es
   opcional, por tarjeta, no por baraja).
 - **Las imágenes son siempre miniaturas. El archivo publicado TIENE que
   ser una miniatura de la fuente, no la imagen a resolución completa.**
@@ -163,7 +163,7 @@ un único paquete de datos.
   `thumb` de Openverse desde `buscar-imagen.js`, que ya entra en ese
   rango (JPEGs de decenas de KB); (b) si esa URL falla con un 400,
   genera la miniatura tú mismo en vez de caer al fallback `image` a
-  resolución completa — el campo `fuente` de la candidata de
+  resolución completa — el campo `source` de la candidata de
   Openverse casi siempre apunta a Wikimedia Commons, y Wikimedia
   sirve una miniatura oficial de cualquier archivo vía
   `https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<nombre>&width=800`
@@ -407,15 +407,15 @@ está publicado y, por tanto, no tiene autoevaluación.
 
 ```json
 {
-  "tipo": "autoevaluacion",
-  "idioma": "es",
+  "type": "selftest",
+  "locale": "es",
   "topicGroup": "Tema 1 · Seguridad y salud en el trabajo",
   "course": "1º de FP Básica Servicios Administrativos",
   "subject": "Itinerario Personal para la Empleabilidad",
-  "preguntas": [
-    { "id": "p1", "tipo": "seleccion", "enunciado": "¿Qué es la prevención de riesgos laborales?",
-      "opciones": { "a": "Trabajar más rápido.", "b": "Evitar accidentes y enfermedades.", "c": "Cobrar más por trabajos peligrosos." },
-      "respuesta": "b" }
+  "questions": [
+    { "id": "p1", "type": "choice", "statement": "¿Qué es la prevención de riesgos laborales?",
+      "options": { "a": "Trabajar más rápido.", "b": "Evitar accidentes y enfermedades.", "c": "Cobrar más por trabajos peligrosos." },
+      "answer": "b" }
   ]
 }
 ```
@@ -424,15 +424,15 @@ está publicado y, por tanto, no tiene autoevaluación.
 que las barajas del tema en `manifest.json` (el prefijo "Tema N · " sí
 va aquí, como en el manifest).
 
-Tipos de pregunta (`tipo`):
+Tipos de pregunta (`type`):
 
-| `tipo` | Campos | Respuesta |
+| `type` | Campos | Respuesta |
 |---|---|---|
-| `seleccion` | `opciones` `{letra: texto}` | `respuesta`: la letra correcta |
-| `vf` | `afirmaciones` `[{texto, respuesta}]` | `respuesta` de cada una: `"V"` o `"F"` |
-| `completar` | `huecos` `[{texto, respuesta}]` (el hueco va como `___`), `banco` opcional | `respuesta`: la palabra exacta |
-| `unir` | `izquierda` `{letra: texto}`, `derecha` `{número: texto}` | `respuesta`: `{letra: número}` |
-| `clasificar` | `categorias` `[texto]`, `elementos` `[{texto, respuesta}]` | `respuesta`: una de `categorias` |
+| `seleccion` | `options` `{letra: texto}` | `answer`: la letra correcta |
+| `vf` | `statements` `[{texto, respuesta}]` | `answer` de cada una: `"V"` o `"F"` |
+| `completar` | `gaps` `[{texto, respuesta}]` (el hueco va como `___`), `bank` opcional | `answer`: la palabra exacta |
+| `unir` | `left` `{letra: texto}`, `right` `{número: texto}` | `answer`: `{letra: número}` |
+| `clasificar` | `categories` `[texto]`, `items` `[{texto, respuesta}]` | `answer`: una de `categories` |
 
 Reglas:
 
@@ -544,7 +544,7 @@ API keys, cero llamadas de red a servicios de IA, en ningún archivo
 del proyecto.
 
 El **punto de ingesta de contenidos** sigue siendo un archivo Markdown
-con frontmatter (`topic`, `level`, `amount`, `salida`, `idioma`
+con frontmatter (`topic`, `level`, `amount`, `salida`, `locale`
 opcional) + el cuerpo del documento — el mismo formato de antes, solo
 que ahora lo lee el agente directamente en vez de un script:
 
@@ -600,7 +600,7 @@ cambio.
   usuario mencione discapacidad o lenguaje clínico, que el CSP de
   `_headers` esté bien formado, que cada `data-i18n*`/`App.i18n.t()`
   resuelva a una clave registrada, y que `decks/manifest.json` apunte a
-  archivos `.json` reales con `tarjetas` no vacío.
+  archivos `.json` reales con `cards` no vacío.
 - **`node scripts/checks/check-version-bump.js`**: falla si un archivo listado
   en `sw.js` cambió en el diff sin subir `VERSION` (regla de
   `CLAUDE.md`). Se salta la comprobación si no hay repositorio git o no

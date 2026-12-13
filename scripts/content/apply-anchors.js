@@ -110,13 +110,13 @@ function aplicar() {
       return;
     }
     var deck = JSON.parse(fs.readFileSync(abs, 'utf8'));
-    var cards = deck.cards || deck.tarjetas;
+    var cards = deck.cards;
     if (!cards || !cards[e.idx]) {
       problemas.push('NO EXISTE la tarjeta ' + e.idx + ' en ' + rel);
       return;
     }
     var card = cards[e.idx];
-    var q = card.question || card.pregunta || '';
+    var q = card.question || '';
     var ancla = (e.ancla || '').trim();
     if (!ancla) {
       problemas.push('ANCLA VACÍA en ' + rel + ' [' + e.idx + ']');
@@ -143,7 +143,6 @@ function aplicar() {
       var nueva = q.slice(0, pos.inicio) + '<u>' + q.slice(pos.inicio, pos.fin) +
         '</u>' + q.slice(pos.fin);
       card.question = nueva;
-      if (card.pregunta) card.pregunta = nueva;
       fs.writeFileSync(abs, JSON.stringify(deck, null, 2) + '\n', 'utf8');
     }
     porFichero[rel] = porFichero[rel] || { ok: 0, ya: 0, mal: 0 };

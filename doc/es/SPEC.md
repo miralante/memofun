@@ -190,12 +190,12 @@ No hay cronómetros visibles. El ritmo lo marca la persona usuaria.
 ### 2.4 Lectura Fácil siempre
 
 - Frases cortas, una idea por frase, vocabulario cotidiano.
-  - Métrica concreta: **2–4 frases de pista en `pregunta`**, **≤ 12
+  - Métrica concreta: **2–4 frases de pista en `question`**, **≤ 12
     palabras por frase**, más una pregunta final corta. La cifra
     `<= 12` viene del estándar UNE 153101:2018 EX para lectura fácil y
     se aplica a todas las tarjetas — ver `CLAUDE.md` §"Generating deck
     content" para el detalle de cada nivel (`principiante` /
-    `intermedio` / `avanzado`). `respuesta` es el propio concepto o
+    `intermedio` / `avanzado`). `answer` es el propio concepto o
     término, corto (1-6 palabras), no una frase.
 - Sin lenguaje clínico en la interfaz ni en las tarjetas ("paciente",
   "discapacidad", etc. — ver la regla correspondiente en "Generating
@@ -209,14 +209,14 @@ No hay cronómetros visibles. El ritmo lo marca la persona usuaria.
   muchos nombres seguidos (movimientos literarios, épocas históricas)
   necesita más tarjetas, más pequeñas, no comprimir — ver "Generating
   deck content" en `CLAUDE.md`.
-- La pantalla de estudio muestra `respuesta` como título grande y
-  `pregunta` como texto pequeño debajo, con la imagen opcional a la
+- La pantalla de estudio muestra `answer` como título grande y
+  `question` como texto pequeño debajo, con la imagen opcional a la
   izquierda — ver "Generating deck content" en `CLAUDE.md`. La propia
-  analogía/ejemplo dentro de `pregunta` va envuelta en
+  analogía/ejemplo dentro de `question` va envuelta en
   `<mark></mark>` (el mismo color de resaltado que la píldora de
-  `respuesta`), para que la pista también lleve una pista de color, no
+  `answer`), para que la pista también lleve una pista de color, no
   solo texto plano. La palabra **ancla** —la que devuelve el término de
-  `respuesta`— va aparte, envuelta en `<u></u>` y subrayada en el color
+  `answer`— va aparte, envuelta en `<u></u>` y subrayada en el color
   de acento: la píldora marca la analogía y el subrayado marca el ancla,
   dos señales distintas para dos cosas distintas.
 
@@ -231,10 +231,10 @@ como quien le cuenta algo interesante a un amigo, no como un manual:
   (§2.4): quien lee de forma literal necesita que lo escrito signifique
   exactamente lo que dice.
 - **Datos curiosos**: cuando encaja de forma natural con el tema, la
-  pista en `pregunta` teje un "¿Sabías que...?" sorprendente o
+  pista en `question` teje un "¿Sabías que...?" sorprendente o
   pintoresco, para anclar mejor el aprendizaje significativo y hacerlo
   memorable. Nunca se fuerza uno si el tema no da pie a ello, nunca a
-  costa de la claridad, y nunca en `respuesta`.
+  costa de la claridad, y nunca en `answer`.
 - Esto se aplica al escribir el contenido (regla obligatoria para el
   agente de IA, ver "Generating deck content" en `CLAUDE.md`) y a la
   revisión antes de publicar: una tarjeta con tono plano o de examen se

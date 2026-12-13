@@ -213,11 +213,11 @@ function main() {
   var out = [];
   files.forEach(function (f) {
     var deck = JSON.parse(fs.readFileSync(f, 'utf8'));
-    var cards = deck.cards || deck.tarjetas;
+    var cards = deck.cards;
     if (!Array.isArray(cards)) return;
     cards.forEach(function (card, i) {
-      var q = card.question || card.pregunta || '';
-      var a = card.answer || card.respuesta || '';
+      var q = card.question || '';
+      var a = card.answer || '';
       var cands = candidatos(q, a);
       var elegida = cands[0] || null;
       out.push({

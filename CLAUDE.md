@@ -411,7 +411,7 @@ not AI-bulk-built.
 
 1. Read the content config: either a `doc/curriculum/**/*.md` file
    or a one-off `config.md`-shaped file (frontmatter: `topic`,
-   `level`, `amount`, `salida`, optional `idioma`; body: optional
+   `level`, `amount`, `salida`, optional `locale`; body: optional
    `# Índice` bullet list — see `doc/es/tecnico.md` §3 and §8 for
    the exact shape, `scripts/content/config-parser.js` for the parsing
    rules if you need them read programmatically).
@@ -427,21 +427,21 @@ not AI-bulk-built.
    then show it working) rather than quiz-style. Skip this step for
    topics that are just a set of facts with no mechanic to
    front-load.
-3. Write `amount` cards in Spanish (or `idioma` if set), each
-   `{"pregunta": "...", "respuesta": "..."}`. **Card design
+3. Write `amount` cards in Spanish (or `locale` if set), each
+   `{"question": "...", "answer": "..."}`. **Card design
    principle — read this before writing a single card**: the
    priority is never "explain a lot." It's getting the person to (a)
    understand one concrete idea, (b) recognize it in another
    context, (c) recall it with little help. Every rule below serves
    that goal — when a card is explaining too much, cut it, don't
    compress it into denser prose.
-   - **Format: clue first, concept as the answer.** `pregunta`
+   - **Format: clue first, concept as the answer.** `question`
      carries the explanation — an everyday ANALOGY, a concrete
      PRACTICAL EXAMPLE, or the real PROBLEM the concept solves
      ("why it matters") — described without naming the concept
      itself, closed by one short, direct question that asks the
      learner to name or identify it ("¿Cómo se llama...?",
-     "¿Quién...?", "¿Qué número es?"). `respuesta` is ONLY the
+     "¿Quién...?", "¿Qué número es?"). `answer` is ONLY the
      concept/term/name/value being asked for — short (1-6 words),
      wrapped in `<mark></mark>`, never a full sentence, never a
      restatement of the clue, never a dictionary definition. This
@@ -449,21 +449,21 @@ not AI-bulk-built.
      lesson cards from step 2: state the rule or fact as the clue,
      let the specific term/value/result be the short recalled
      answer.
-   - **Highlight the example inside `pregunta` too.** The study
-     screen now renders `respuesta` as a big title and `pregunta`
+   - **Highlight the example inside `question` too.** The study
+     screen now renders `answer` as a big title and `question`
      as a small caption below it (`tools/study/app.js`
      `paintAnswer()`, `assets/css/components.css`
      `.flashcard .respuesta`/`.cara`), so the clue benefits from
      the same color cue already used for the answer. Wrap the
      ANALOGY/EXAMPLE phrase itself — not the whole clue, not the
      closing question — in `<mark></mark>` so it reads in the same
-     accent color as `respuesta`'s pill against the plain
+     accent color as `answer`'s pill against the plain
      surrounding sentence. One `<mark>` span per card, only around
      the concrete image/example, never around the abstract term
-     being taught (that would just duplicate `respuesta`).
-   - **Underline the ANCHOR inside `pregunta` too.** A clue only works
+     being taught (that would just duplicate `answer`).
+   - **Underline the ANCHOR inside `question` too.** A clue only works
      if the learner can get back to the term from it, so the front must
-     carry an ANCHOR: the word that points to the term of `respuesta`
+     carry an ANCHOR: the word that points to the term of `answer`
      by root or close synonym ("la empresa **organiza** el trabajo"
      anchors "Organización"; "es una **mezcla**" anchors "Mixta").
      Mark that word with `<u></u>` — it renders UNDERLINED in the accent
@@ -471,7 +471,7 @@ not AI-bulk-built.
      the ANALOGY (the picture), the underline marks the ANCHOR (the
      word). The anchor lives in the plain text of the clue, never
      inside the `<mark>` analogy, and never repeats a word of
-     `respuesta` (that would give the answer away). It may sit in the
+     `answer` (that would give the answer away). It may sit in the
      closing question when it is a back-reference to the clue
      ("el peso de todo eso", "ese contacto") — there the card is
      asking you to name the anchor — but then the word must not
@@ -486,7 +486,7 @@ not AI-bulk-built.
      with an intellectual disability) means short sentences AND few
      new ideas at once. At most one new named/abstract concept per
      card (a movement, an author, a technical term) — that concept
-     is exactly what `respuesta` names; the clue in `pregunta` must
+     is exactly what `answer` names; the clue in `question` must
      not smuggle in a second, unnamed concept. Anchor every
      abstract idea in a concrete everyday image before naming it
      (e.g. describe *desengaño* as "a soap bubble: it shines,
@@ -501,15 +501,15 @@ not AI-bulk-built.
      a friend — never sarcasm, irony, wordplay, or double meanings
      (they break literal comprehension and Easy Read).
    - When it fits naturally, weave ONE surprising/curious fact (a
-     "¿Sabías que...?") into the clue in `pregunta` — never forced,
-     never at the cost of clarity, and never in `respuesta`.
-   - `pregunta`: 2-4 clue sentences ≤12 words each, one idea per
+     "¿Sabías que...?") into the clue in `question` — never forced,
+     never at the cost of clarity, and never in `answer`.
+   - `question`: 2-4 clue sentences ≤12 words each, one idea per
      sentence, everyday vocabulary, active voice, ending in a short
      closing question. Those are ceilings, not targets — prefer 2
      sentences over 4 and short words over long ones whenever the
      clue still lands; the shorter card that still teaches the one
      idea always beats the longer one that explains more.
-     `respuesta`: 1-6 words, no sentence structure needed. Simple
+     `answer`: 1-6 words, no sentence structure needed. Simple
      HTML only (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`) — never markdown.
    - Adapt depth to `level` (principiante/intermedio/avanzado).
      Don't number cards or repeat the topic name verbatim in every
@@ -618,7 +618,7 @@ not AI-bulk-built.
    tiene autoevaluación**: ni `"selfTest": true` ni `autoevaluacion.json`
    (`scripts/checks/check.js` §14).
 9. **Per-card image — always a thumbnail, on every card by
-   default.** Every card in a deck should carry one `imagen` field
+   default.** Every card in a deck should carry one `image` field
    with a photo/illustration as visual support (schema:
    `doc/en/technical.md` §3.1) — this is no longer an opt-in step
    the user has to request; generate images for every card of every
@@ -650,7 +650,7 @@ not AI-bulk-built.
    cheaper to inspect if you ever do need to. If the Openverse
    thumbnail proxy 400s on that specific source host, **generate
    the thumbnail yourself instead of falling back to the full-res
-   `image` URL** — the candidate's `fuente` field almost always
+   `image` URL** — the candidate's `source` field almost always
    points to Wikimedia Commons, and Wikimedia serves an official
    thumbnail of any file via
    `https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<name>&width=800`
@@ -666,8 +666,8 @@ not AI-bulk-built.
    `scripts/checks/check.js` **fails the build over 200 KB**, a hard
    gate, not a soft aesthetic preference. Save it under
    `assets/img/decks/<deck-slug>/<file>.<ext>` and fill in all of
-   `imagen`'s subfields, including the TASL attribution
-   (`titulo`/`autor`/`fuente`/`licencia`). When a request covers a
+   `image`'s subfields, including the TASL attribution
+   (`title`/`author`/`source`/`license`). When a request covers a
    whole deck, batch the JSON edits into as few read/write passes
    over the file as practical rather than one full round trip per
    card. Bump `sw.js` `VERSION` if you touched

@@ -55,7 +55,7 @@ async function search(query, limit) {
     return {
       title: p.title,
       lic: strip(md.LicenseShortName && md.LicenseShortName.value) || '?',
-      autor: strip(md.Artist && md.Artist.value) || '?',
+      author: strip(md.Artist && md.Artist.value) || '?',
       w: ii.width, h: ii.height,
       thumb: ii.thumburl || ii.url,
       desc: strip(md.ImageDescription && md.ImageDescription.value).slice(0, 160)
@@ -76,7 +76,7 @@ async function search(query, limit) {
     console.error('  (filas: ' + rows.length + ')');(q, 12);
     rows.forEach((r, i) => {
       console.log(`${i + 1}. ${r.title}`);
-      console.log(`   ${r.lic} | ${r.autor} | ${r.w}x${r.h}`);
+      console.log(`   ${r.lic} | ${r.author} | ${r.w}x${r.h}`);
       if (r.desc) console.log('   ' + r.desc);
       console.log('   ' + r.thumb);
     });

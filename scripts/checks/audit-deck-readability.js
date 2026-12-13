@@ -9,21 +9,21 @@
  * leyendo los casos dudosos.
  *
  * Reglas:
- *   R1  > 5 frases en `respuesta`.
- *   R2  Alguna frase de `respuesta` con > 12 palabras.
- *   R3  `pregunta` es sí/no (empieza por verbo ser/estar/tener/se puede
+ *   R1  > 5 frases en `answer`.
+ *   R2  Alguna frase de `answer` con > 12 palabras.
+ *   R3  `question` es sí/no (empieza por verbo ser/estar/tener/se puede
  *       o termina en ¿...? ¿verdad? ¿no?).
- *   R4  Markdown en `pregunta`/`respuesta` (asteriscos dobles,
+ *   R4  Markdown en `question`/`answer` (asteriscos dobles,
  *       almohadillas, guiones bajos, bloques ```).
  *   R5  Sarcasmo / dobles sentidos (signos de admiración duplicados,
  *       emojis, "literal", "básicamente", "en realidad"...).
  *   R6  Varios conceptos abstractos nuevos en una misma tarjeta
  *       (heurística: ≥ 3 sustantivos abstractos candidatos en
- *       `respuesta` — lista cerrada).
- *   R7  `pregunta` o `respuesta` vacíos / solo espacios.
+ *       `answer` — lista cerrada).
+ *   R7  `question` o `answer` vacíos / solo espacios.
  *   R8  Falta `<mark>` en la respuesta (sugiere respuesta no
  *       "anclada").
- *   R9  Longitud total de `respuesta` excesiva (> ~400 caracteres,
+ *   R9  Longitud total de `answer` excesiva (> ~400 caracteres,
  *       aviso pedagógico).
  *
  * Uso:
@@ -97,40 +97,40 @@ function wordCount(s) {
 
 function auditCard(card, idx, deckFile) {
   var flags = [];
-  var pregunta = (card.question || card.pregunta || '').trim();
-  var respuesta = (card.answer || card.respuesta || '').trim();
+  var question = (card.question || '').trim();
+  var answer = (card.answer || '').trim();
 
   // R7
-  if (!pregunta || !respuesta) {
+  if (!question || !answer) {
     flags.push({ rule: 'R7', msg: 'pregunta o respuesta vacía' });
-    return { file: deckFile, idx: idx, pregunta: pregunta, flags: flags };
+    return { file: deckFile, idx: idx, question: question, flags: flags };
   }
 
   // R3
-  if (YESNO_PREFIX.test(pregunta) || YESNO_SUFFIX.test(pregunta)) {
+  if (YESNO_PREFIX.test(question) || YESNO_SUFFIX.test(question)) {
     flags.push({ rule: 'R3', msg: 'pregunta sí/no o cerrada' });
   }
 
   // R4
-  if (/(\*\*|__|```|^#{1,6}\s)/m.test(pregunta) ||
-      /(\*\*|__|```|^#{1,6}\s)/m.test(respuesta)) {
+  if (/(\*\*|__|```|^#{1,6}\s)/m.test(question) ||
+      /(\*\*|__|```|^#{1,6}\s)/m.test(answer)) {
     flags.push({ rule: 'R4', msg: 'markdown detectado' });
   }
 
   // R5
   SARCASTIC_PATTERNS.forEach(function (re) {
-    if (re.test(pregunta) || re.test(respuesta)) {
+    if (re.test(question) || re.test(answer)) {
       flags.push({ rule: 'R5', msg: 'posible sarcasmo / dobles sentidos: ' + re.toString() });
     }
   });
 
   // R8
-  if (!/<mark>/.test(respuesta)) {
+  if (!/<mark>/.test(answer)) {
     flags.push({ rule: 'R8', msg: 'sin <mark>' });
   }
 
   // R1 / R2
-  var sentences = splitSentences(respuesta);
+  var sentences = splitSentences(answer);
   if (sentences.length > 5) {
     flags.push({ rule: 'R1', msg: sentences.length + ' frases (>5)' });
   }
@@ -148,7 +148,7 @@ function auditCard(card, idx, deckFile) {
   // R6
   var abstractHits = ABSTRACT_NOUNS.filter(function (w) {
     var re = new RegExp('\\b' + w + '\\b', 'i');
-    return re.test(respuesta);
+    return re.test(answer);
   });
   if (abstractHits.length >= 3) {
     flags.push({
@@ -158,14 +158,14 @@ function auditCard(card, idx, deckFile) {
   }
 
   // R9
-  if (respuesta.length > 400) {
-    flags.push({ rule: 'R9', msg: respuesta.length + ' chars (>400)' });
+  if (answer.length > 400) {
+    flags.push({ rule: 'R9', msg: answer.length + ' chars (>400)' });
   }
 
   return {
     file: deckFile,
     idx: idx,
-    pregunta: pregunta,
+    question: question,
     flags: flags
   };
 }
@@ -174,9 +174,9 @@ function auditDeck(deckFile) {
   var raw = fs.readFileSync(path.join(DECKS_DIR, deckFile), 'utf8');
   var deck;
   try { deck = JSON.parse(raw); }
-  catch (e) { return [{ file: deckFile, idx: -1, pregunta: '<parse error>', flags: [{ rule: 'X', msg: e.message }] }]; }
+  catch (e) { return [{ file: deckFile, idx: -1, question: '<parse error>', flags: [{ rule: 'X', msg: e.message }] }]; }
 
-  var cards = deck.cards || deck.tarjetas;
+  var cards = deck.cards;
   if (!Array.isArray(cards)) return [];
   return cards.map(function (card, i) {
     return auditCard(card, i, deckFile);

@@ -57,32 +57,32 @@ ninguno menos; si lo dejas vacío, elige tú los subtemas):
 - [subtema 2]
 
 REGLAS DE CONTENIDO (obligatorias):
-- Cada tarjeta es un objeto {"pregunta": "...", "respuesta": "..."}.
+- Cada tarjeta es un objeto {"question": "...", "answer": "..."}.
 - PRINCIPIO DE DISEÑO DE TARJETAS: la prioridad nunca es "explicar
   mucho" — es conseguir que la persona (a) entienda una idea concreta,
   (b) la reconozca en otro contexto, (c) la recuerde con poca ayuda.
-- FORMATO — pista primero, concepto como respuesta: "pregunta" lleva
+- FORMATO — pista primero, concepto como respuesta: "question" lleva
   la explicación, construida alrededor de UNA de estas tres cosas: una
   ANALOGÍA cotidiana, un EJEMPLO PRÁCTICO concreto, o el PROBLEMA real
   que resuelve ese concepto ("por qué importa") — descrita SIN nombrar
   el concepto — y cierra con una pregunta corta y directa que pide
   nombrarlo o identificarlo ("¿Cómo se llama...?", "¿Quién...?", "¿Qué
-  número es?"). "respuesta" es SOLO ese concepto/término/nombre/valor,
+  número es?"). "answer" es SOLO ese concepto/término/nombre/valor,
   corto (1-6 palabras), envuelto entre <mark> y </mark>. Nunca una
   frase completa, nunca una reformulación de la pista, nunca una
   definición de diccionario.
-- Lectura Fácil: "pregunta" tiene de 2 a 4 frases de pista (máximo 12
+- Lectura Fácil: "question" tiene de 2 a 4 frases de pista (máximo 12
   palabras cada una), una idea por frase, vocabulario cotidiano, voz
   activa, terminando en la pregunta corta de cierre. HTML simple
   permitido (<b>, <i>, <br>, <mark>, <u>) — nunca markdown (nada de **, _,
   #, etc.).
-- La palabra ANCLA —la que devuelve el término de "respuesta" (raíz o
-  sinónimo cercano)— va en "pregunta" envuelta en <u> y </u>, en el texto
+- La palabra ANCLA —la que devuelve el término de "answer" (raíz o
+  sinónimo cercano)— va en "question" envuelta en <u> y </u>, en el texto
   del anverso y nunca dentro de la analogía de <mark>. El <mark> marca la
   analogía; el subrayado marca el ancla.
 - Como mucho UN concepto nuevo (un nombre propio, un término técnico,
   una idea abstracta) por tarjeta — ese concepto es exactamente lo que
-  nombra "respuesta". Ancla siempre ese concepto en una imagen
+  nombra "answer". Ancla siempre ese concepto en una imagen
   cotidiana concreta antes de nombrarlo. Si el tema tiene muchos
   nombres seguidos (movimientos, épocas, personajes), usa MÁS
   tarjetas, más pequeñas — no comprimas varios nombres en una tarjeta.
@@ -91,8 +91,8 @@ REGLAS DE CONTENIDO (obligatorias):
 - Tono divertido y cercano, como quien le cuenta algo interesante a
   un amigo — nunca sarcasmo, ironía, ni dobles sentidos.
 - Cuando encaje de forma natural, teje UN dato curioso ("¿Sabías
-  que...?") dentro de la pista en "pregunta" — nunca forzado, nunca en
-  "respuesta".
+  que...?") dentro de la pista en "question" — nunca forzado, nunca en
+  "answer".
 - Nunca uses las palabras "discapacidad", "paciente" ni lenguaje
   clínico — el contenido trata del tema, no de quién lo estudia.
 - No numeres las tarjetas ni repitas el nombre del tema en cada
@@ -108,13 +108,13 @@ bloque de markdown alrededor:
 {
   "tema": "...",
   "nivel": "...",
-  "idioma": "...",
-  "tarjetas": [
-    { "pregunta": "...", "respuesta": "..." }
+  "locale": "...",
+  "cards": [
+    { "question": "...", "answer": "..." }
   ]
 }
 
-El array "tarjetas" debe tener EXACTAMENTE la cantidad de tarjetas
+El array "cards" debe tener EXACTAMENTE la cantidad de tarjetas
 pedida arriba. Cuéntalas antes de responder.
 ```
 
@@ -198,10 +198,10 @@ repetición con propósito, fidelidad al índice si diste uno.
 
 ## 7. Errores típicos de las IA de chat genéricas
 
-- **Se inventan campos que no existen** en el esquema (`autor`,
+- **Se inventan campos que no existen** en el esquema (`author`,
   `fecha`, `dificultad`…) — bórralos; el esquema es exactamente
   `{tema, nivel, idioma, tarjetas}`.
-- **Usan markdown en vez de HTML** dentro de `respuesta` — solo se
+- **Usan markdown en vez de HTML** dentro de `answer` — solo se
   permite `<b>`, `<i>`, `<br>`, `<mark>`, `<u>`.
 - **Cuentan mal las tarjetas** — pediste 15 y te da 12, o 18. Cuéntalas
   tú antes de integrar.

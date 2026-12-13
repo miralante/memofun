@@ -20,7 +20,7 @@
  * title text doesn't already give you (a full-res source image costs
  * ~1000+ vision tokens per view; a thumbnail still costs ~300-400).
  * Then download it by hand into assets/img/decks/<deck-slug>/<file>.jpg
- * and record its attribution in the card's `imagen` field (see
+ * and record its attribution in the card's `image` field (see
  * doc/en/technical.md §3).
  *
  * Acquisition order is: (a) the Openverse `thumb` URL — the shipped
@@ -32,7 +32,7 @@
  * which is plenty for a card. (b) If the Openverse thumbnail proxy
  * 400s on that source host, generate the thumbnail yourself from the
  * source instead of falling back to the full-res `image` URL — the
- * candidate's `fuente` field almost always points to Wikimedia
+ * candidate's `source` field almost always points to Wikimedia
  * Commons, and Wikimedia serves an official thumbnail of any file via
  * `https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<name>&width=800`
  * (or the API equivalent on the `curid` page); same author, same
@@ -73,10 +73,10 @@ async function searchOpenverse() {
   const data = await res.json();
   return (data.results || []).map(function (r) {
     return {
-      titulo: r.title || "(sin título)",
-      autor: r.creator || "(autor desconocido)",
-      licencia: "CC " + String(r.license || "").toUpperCase() + (r.license_version ? " " + r.license_version : ""),
-      fuente: r.foreign_landing_url,
+      title: r.title || "(sin título)",
+      author: r.creator || "(autor desconocido)",
+      license: "CC " + String(r.license || "").toUpperCase() + (r.license_version ? " " + r.license_version : ""),
+      source: r.foreign_landing_url,
       imageUrl: r.url,
       thumbUrl: r.thumbnail,
       dimensions: r.width && r.height ? r.width + "x" + r.height : "(unknown)",
@@ -90,9 +90,9 @@ function printResults(results) {
     'Openverse — ' + results.length + ' result(s) for "' + term + '" (licenses: CC0, Public Domain, CC BY, CC BY-SA only):\n'
   );
   results.forEach(function (r, i) {
-    console.log((i + 1) + ". " + r.titulo + "  [" + r.licencia + "]  " + r.dimensions);
-    console.log("   author: " + r.autor);
-    console.log("   source: " + r.fuente);
+    console.log((i + 1) + ". " + r.title + "  [" + r.license + "]  " + r.dimensions);
+    console.log("   author: " + r.author);
+    console.log("   source: " + r.source);
     console.log("   thumb:  " + r.thumbUrl + "  (prefer this one — smaller, same picture, always .jpg)");
     console.log("   image:  " + r.imageUrl + "  (full-res fallback if the thumb 400s — filetype: " + (r.filetype || "unknown") + ")");
     console.log("");
@@ -107,7 +107,7 @@ function printResults(results) {
     '  curl -f -o assets/img/decks/<deck-slug>/<file>.jpg "<thumb url>"\n' +
     "If that fails (HTTP 400 — the thumbnail proxy sometimes can't render a given\n" +
     "source host), DON'T fall back to the full-res `image` URL. Instead,\n" +
-    "generate the thumbnail yourself from the source: the candidate's `fuente`\n" +
+    "generate the thumbnail yourself from the source: the candidate's `source`\n" +
     "field almost always points to Wikimedia Commons, and Wikimedia serves an\n" +
     "official thumbnail of any file via:\n" +
     '  curl -L "https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<name>&width=800" -o assets/img/decks/<deck-slug>/<file>.jpg\n' +
@@ -128,13 +128,13 @@ function printResults(results) {
     "fails the build over 200 KB, a hard gate. See doc/en/technical.md\n" +
     "§3.1 for the rule.\n\n" +
     "Then add this to that card in the deck's JSON (doc/en/technical.md §3):\n" +
-    '  "imagen": {\n' +
-    '    "archivo": "assets/img/decks/<deck-slug>/<file>.jpg",\n' +
+    '  "image": {\n' +
+    '    "file": "assets/img/decks/<deck-slug>/<file>.jpg",\n' +
+    '    "title": "<title from above>",\n' +
+    '    "source": "<source from above>",\n' +
     '    "alt": "<plain description of what the image shows, in the deck\'s language>",\n' +
-    '    "titulo": "<titulo from above>",\n' +
-    '    "autor": "<autor from above>",\n' +
-    '    "fuente": "<source from above>",\n' +
-    '    "licencia": "<licencia from above>"\n' +
+    '    "author": "<author from above>",\n' +
+    '    "license": "<license from above>"\n' +
     "  }"
   );
 }

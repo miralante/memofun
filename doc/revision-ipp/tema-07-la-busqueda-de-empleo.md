@@ -409,7 +409,7 @@ a descubrirlas.
 ### Respuestas recortadas (regla de 1-6 palabras)
 
 Nueve respuestas eran frases enteras y violaban `CLAUDE.md` §B.8
-(`respuesta`: 1-6 palabras, nunca una frase):
+(`answer`: 1-6 palabras, nunca una frase):
 
 | Antes | Ahora |
 | --- | --- |

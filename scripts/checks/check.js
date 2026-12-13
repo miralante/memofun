@@ -23,8 +23,8 @@
       key actually registered (in each locale) by that page's own
       <script src> bundle.
    8. decks/manifest.json: every listed deck's `file` exists in decks/
-      and is valid JSON with a non-empty `tarjetas` array; any card's
-      optional `imagen` has all its subfields, the referenced file
+      and is valid JSON with a non-empty `cards` array; any card's
+      optional `image` has all its subfields, the referenced file
       exists on disk, the license isn't NC/ND, and the on-disk image
       size is within budget (technical.md §3.1 — fail over 200 KB so a
       full-res or otherwise non-thumbnail image can't sit in the repo
@@ -496,7 +496,7 @@ checks += 1;
     try {
       var deck = JSON.parse(fs.readFileSync(deckPath, 'utf8'));
       /* Support both old (Spanish) and new (English) schema keys */
-      var cards = deck.cards || deck.tarjetas;
+      var cards = deck.cards;
       if (!Array.isArray(cards) || !cards.length) {
         failures.push('decks/' + entry.file + ': "cards" must be a non-empty array');
       } else {
@@ -512,15 +512,15 @@ checks += 1;
         var missingAlt = 0;
         cards.forEach(function (card, ci) {
           /* question/pregunta → question */
-          var pregunta = card.question || card.pregunta || '';
-          var respuesta = card.answer || card.respuesta || '';
-          if (typeof pregunta !== 'string' || !pregunta.trim()) {
+          var question = card.question || '';
+          var answer = card.answer || '';
+          if (typeof question !== 'string' || !question.trim()) {
             failures.push('decks/' + entry.file + ': cards[' + ci + '].question' +
-              ' must be a non-empty string, got ' + (typeof pregunta));
+              ' must be a non-empty string, got ' + (typeof question));
           }
-          if (typeof respuesta !== 'string' || !respuesta.trim()) {
+          if (typeof answer !== 'string' || !answer.trim()) {
             failures.push('decks/' + entry.file + ': cards[' + ci + '].answer' +
-              ' must be a non-empty string, got ' + (typeof respuesta));
+              ' must be a non-empty string, got ' + (typeof answer));
           }
           /* Texto corrupto: el contenido de una tarjeta solo puede ser
            * español o inglés. Un anverso reescrito a mano puede colarse con
@@ -529,34 +529,34 @@ checks += 1;
            * equivocada deja mojibake («Ã©», «â€œ»). Los metadatos de la
            * imagen (título y autor) sí pueden llevar otros alfabetos: hay
            * fotografías de Commons con autoría japonesa. */
-          if (typeof pregunta === 'string' && CJK.test(pregunta)) {
+          if (typeof question === 'string' && CJK.test(question)) {
             failures.push('decks/' + entry.file + ': cards[' + ci + '].question' +
               ' contains CJK/ideographic characters — the card text is corrupted' +
               ' (it must be Spanish or English)');
           }
-          if (typeof respuesta === 'string' && CJK.test(respuesta)) {
+          if (typeof answer === 'string' && CJK.test(answer)) {
             failures.push('decks/' + entry.file + ': cards[' + ci + '].answer' +
               ' contains CJK/ideographic characters — the card text is corrupted' +
               ' (it must be Spanish or English)');
           }
-          if (MOJIBAKE.test(pregunta + ' ' + respuesta)) {
+          if (MOJIBAKE.test(question + ' ' + answer)) {
             failures.push('decks/' + entry.file + ': cards[' + ci + ']' +
               ' has mojibake in its text (UTF-8 read as Latin-1) — save the file' +
               ' as UTF-8 without BOM');
           }
-          var img = card.image || card.imagen;
+          var img = card.image;
           if (img !== undefined) {
             var imgLabel = 'decks/' + entry.file + ': cards[' + ci + '].image';
             if (typeof img !== 'object' || img === null) {
               failures.push(imgLabel + ' must be an object');
             } else {
-              ['file', 'alt', 'title', 'autor', 'source', 'licencia'].forEach(function (field) {
+              ['file', 'alt', 'title', 'author', 'source', 'license'].forEach(function (field) {
                 var v = img[field];
                 if (typeof v !== 'string' || !v.trim()) {
                   failures.push(imgLabel + '.' + field + ' must be a non-empty string, got ' + (typeof v));
                 }
               });
-              var imgSrc = img.file || img.archivo;
+              var imgSrc = img.file;
               if (typeof imgSrc === 'string' && imgSrc.trim()) {
                 var imgPath = path.join(ROOT, imgSrc);
                 if (!fs.existsSync(imgPath)) {
@@ -579,8 +579,8 @@ checks += 1;
                   }
                 }
               }
-              if (typeof img.licencia === 'string' && /(^|[\s-])(NC|ND)([\s-]|$)/i.test(img.licencia)) {
-                failures.push(imgLabel + '.licencia "' + img.licencia + '" is not safe to reuse — ' +
+              if (typeof img.license === 'string' && /(^|[\s-])(NC|ND)([\s-]|$)/i.test(img.license)) {
+                failures.push(imgLabel + '.license "' + img.license + '" is not safe to reuse — ' +
                   'NC (non-commercial) and ND (no derivatives) licenses are not allowed, see technical.md §3.1');
               }
               if (/\.(pdf|tif|djvu)(\?|#|$)/i.test(String(img.source || ''))) {
@@ -811,7 +811,7 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
   }
   if (!Array.isArray(entries)) return;
 
-  var TYPES = ['seleccion', 'vf', 'completar', 'unir', 'clasificar'];
+  var TYPES = ['choice', 'truefalse', 'fill', 'match', 'classify'];
   var folderOf = {}; // topicGroup -> folder under decks/, from the first deck
   var selfTestOf = {}; // topicGroup -> true when the topic declares a test
   var draftOf = {}; // topicGroup -> true when the topic is still a draft
@@ -848,38 +848,38 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
       failures.push(label + ': not valid JSON — ' + e.message);
       return;
     }
-    if (data.tipo !== 'autoevaluacion') failures.push(label + ': "tipo" must be "autoevaluacion"');
+    if (data.type !== 'selftest') failures.push(label + ': "type" must be "selftest"');
     if (data.topicGroup !== group) {
       failures.push(label + ': "topicGroup" must be "' + group + '" (same value as its decks in manifest.json)');
     }
-    if (!Array.isArray(data.preguntas)) {
-      failures.push(label + ': "preguntas" must be an array');
+    if (!Array.isArray(data.questions)) {
+      failures.push(label + ': "questions" must be an array');
       return;
     }
-    if (data.preguntas.length < 8 || data.preguntas.length > 15) {
-      failures.push(label + ': has ' + data.preguntas.length + ' questions — must be 8 to 15 (technical.md §4.3)');
+    if (data.questions.length < 8 || data.questions.length > 15) {
+      failures.push(label + ': has ' + data.questions.length + ' questions — must be 8 to 15 (technical.md §4.3)');
     }
 
     var ids = {};
     var usedTypes = {};
-    data.preguntas.forEach(function (q, qi) {
-      var where = label + ': preguntas[' + qi + ']';
+    data.questions.forEach(function (q, qi) {
+      var where = label + ': questions[' + qi + ']';
       if (!q || !isText(q.id)) { failures.push(where + ': missing "id"'); return; }
       if (ids[q.id]) failures.push(where + ': duplicate id "' + q.id + '"');
       ids[q.id] = true;
-      if (TYPES.indexOf(q.tipo) === -1) {
-        failures.push(where + ': "tipo" must be one of ' + TYPES.join(', '));
+      if (TYPES.indexOf(q.type) === -1) {
+        failures.push(where + ': "type" must be one of ' + TYPES.join(', '));
         return;
       }
-      usedTypes[q.tipo] = true;
-      if (!isText(q.enunciado)) failures.push(where + ': "enunciado" is empty');
-      if (isHtml(q.enunciado)) failures.push(where + ': "enunciado" must be plain text, no HTML');
+      usedTypes[q.type] = true;
+      if (!isText(q.statement)) failures.push(where + ': "statement" is empty');
+      if (isHtml(q.statement)) failures.push(where + ': "statement" must be plain text, no HTML');
       /* Texto corrupto (ver CJK/MOJIBAKE arriba): el enunciado y sus
        * opciones solo pueden estar en español o inglés. */
-      var textoPregunta = isText(q.enunciado) ? q.enunciado : '';
-      if (q.opciones && typeof q.opciones === 'object') {
-        Object.keys(q.opciones).forEach(function (k) {
-          if (isText(q.opciones[k])) textoPregunta += ' ' + q.opciones[k];
+      var textoPregunta = isText(q.statement) ? q.statement : '';
+      if (q.options && typeof q.options === 'object') {
+        Object.keys(q.options).forEach(function (k) {
+          if (isText(q.options[k])) textoPregunta += ' ' + q.options[k];
         });
       }
       if (CJK.test(textoPregunta)) {
@@ -889,61 +889,61 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
         failures.push(where + ': the question text has mojibake (UTF-8 read as Latin-1) — save the file as UTF-8 without BOM');
       }
 
-      if (q.tipo === 'seleccion') {
-        var letters = (q.opciones && typeof q.opciones === 'object') ? Object.keys(q.opciones) : [];
-        if (letters.length < 2) failures.push(where + ': "opciones" needs at least two options');
-        if (letters.indexOf(q.respuesta) === -1) failures.push(where + ': "respuesta" is not one of the option letters');
+      if (q.type === 'choice') {
+        var letters = (q.options && typeof q.options === 'object') ? Object.keys(q.options) : [];
+        if (letters.length < 2) failures.push(where + ': "options" needs at least two options');
+        if (letters.indexOf(q.answer) === -1) failures.push(where + ': "answer" is not one of the option letters');
         letters.forEach(function (k) {
-          if (isHtml(q.opciones[k])) failures.push(where + ': option "' + k + '" must be plain text');
+          if (isHtml(q.options[k])) failures.push(where + ': option "' + k + '" must be plain text');
         });
-      } else if (q.tipo === 'vf') {
-        if (!Array.isArray(q.afirmaciones) || !q.afirmaciones.length) {
-          failures.push(where + ': "afirmaciones" must be a non-empty array');
+      } else if (q.type === 'truefalse') {
+        if (!Array.isArray(q.statements) || !q.statements.length) {
+          failures.push(where + ': "statements" must be a non-empty array');
           return;
         }
-        q.afirmaciones.forEach(function (a, ai) {
-          if (!a || !isText(a.texto)) failures.push(where + ': afirmaciones[' + ai + '] has no "texto"');
-          if (!a || (a.respuesta !== 'V' && a.respuesta !== 'F')) {
-            failures.push(where + ': afirmaciones[' + ai + '] "respuesta" must be "V" or "F"');
+        q.statements.forEach(function (a, ai) {
+          if (!a || !isText(a.text)) failures.push(where + ': statements[' + ai + '] has no "text"');
+          if (!a || (a.answer !== 'V' && a.answer !== 'F')) {
+            failures.push(where + ': statements[' + ai + '] "answer" must be "V" or "F"');
           }
         });
-      } else if (q.tipo === 'completar') {
-        if (!Array.isArray(q.huecos) || !q.huecos.length) {
-          failures.push(where + ': "huecos" must be a non-empty array');
+      } else if (q.type === 'fill') {
+        if (!Array.isArray(q.gaps) || !q.gaps.length) {
+          failures.push(where + ': "gaps" must be a non-empty array');
           return;
         }
-        q.huecos.forEach(function (h, hi) {
-          if (!h || !isText(h.texto) || h.texto.indexOf('___') === -1) {
-            failures.push(where + ': huecos[' + hi + '] "texto" must contain the gap "___"');
+        q.gaps.forEach(function (h, hi) {
+          if (!h || !isText(h.text) || h.text.indexOf('___') === -1) {
+            failures.push(where + ': gaps[' + hi + '] "text" must contain the gap "___"');
           }
-          if (!h || !isText(h.respuesta)) failures.push(where + ': huecos[' + hi + '] has no "respuesta"');
+          if (!h || !isText(h.answer)) failures.push(where + ': gaps[' + hi + '] has no "answer"');
         });
-      } else if (q.tipo === 'unir') {
-        var left = q.izquierda && typeof q.izquierda === 'object' ? Object.keys(q.izquierda) : [];
-        var right = q.derecha && typeof q.derecha === 'object' ? Object.keys(q.derecha) : [];
+      } else if (q.type === 'match') {
+        var left = q.left && typeof q.left === 'object' ? Object.keys(q.left) : [];
+        var right = q.right && typeof q.right === 'object' ? Object.keys(q.right) : [];
         if (!left.length || !right.length) {
-          failures.push(where + ': "izquierda" and "derecha" must both have items');
+          failures.push(where + ': "left" and "right" must both have items');
           return;
         }
         left.forEach(function (k) {
-          var target = q.respuesta && q.respuesta[k];
+          var target = q.answer && q.answer[k];
           if (right.indexOf(target) === -1) {
-            failures.push(where + ': "respuesta" for "' + k + '" must point to a "derecha" key');
+            failures.push(where + ': "answer" for "' + k + '" must point to a "right" key');
           }
         });
-      } else if (q.tipo === 'clasificar') {
-        if (!Array.isArray(q.categorias) || !q.categorias.length) {
-          failures.push(where + ': "categorias" must be a non-empty array');
+      } else if (q.type === 'classify') {
+        if (!Array.isArray(q.categories) || !q.categories.length) {
+          failures.push(where + ': "categories" must be a non-empty array');
           return;
         }
-        if (!Array.isArray(q.elementos) || !q.elementos.length) {
-          failures.push(where + ': "elementos" must be a non-empty array');
+        if (!Array.isArray(q.items) || !q.items.length) {
+          failures.push(where + ': "items" must be a non-empty array');
           return;
         }
-        q.elementos.forEach(function (el, ei) {
-          if (!el || !isText(el.texto)) failures.push(where + ': elementos[' + ei + '] has no "texto"');
-          if (!el || q.categorias.indexOf(el.respuesta) === -1) {
-            failures.push(where + ': elementos[' + ei + '] "respuesta" must be one of "categorias"');
+        q.items.forEach(function (el, ei) {
+          if (!el || !isText(el.text)) failures.push(where + ': items[' + ei + '] has no "text"');
+          if (!el || q.categories.indexOf(el.answer) === -1) {
+            failures.push(where + ': items[' + ei + '] "answer" must be one of "categories"');
           }
         });
       }

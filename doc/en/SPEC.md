@@ -175,12 +175,12 @@ No visible timers. The person sets the pace.
 ### 2.4 Always Easy Read
 
 - Short sentences, one idea per sentence, everyday vocabulary.
-  - Concrete metric: **2–4 clue sentences in `pregunta`**, **≤ 12 words
+  - Concrete metric: **2–4 clue sentences in `question`**, **≤ 12 words
     per sentence**, plus a short closing question. The `<= 12` figure
     comes from the UNE 153101:2018 EX easy-read standard and applies to
     every card — see `CLAUDE.md` §"Generating deck content" for the
     per-level (`principiante` / `intermedio` / `avanzado`) detail.
-    `respuesta` is the short concept/term itself (1-6 words), not a
+    `answer` is the short concept/term itself (1-6 words), not a
     sentence.
 - No clinical language in the UI or on the cards ("patient",
   "disability", etc. — see the matching rule in "Generating deck
@@ -193,11 +193,11 @@ No visible timers. The person sets the pace.
   a row (literary movements, historical periods) needs more, smaller
   cards, not compression — see "Generating deck content" in
   `CLAUDE.md`.
-- The study screen renders `respuesta` as a large title and `pregunta`
+- The study screen renders `answer` as a large title and `question`
   as a small caption below it, with the optional image to the left —
-  see "Generating deck content" in `CLAUDE.md`. `pregunta`'s own
+  see "Generating deck content" in `CLAUDE.md`. `question`'s own
   analogy/example phrase is wrapped in `<mark></mark>` (same highlight
-  color as `respuesta`'s pill) so the clue itself carries a visual
+  color as `answer`'s pill) so the clue itself carries a visual
   color cue, not just plain text.
 
 ### 2.5 Fun tone and curious facts
@@ -211,10 +211,10 @@ like a manual:
   meanings — those clash with Easy Read (§2.4): a literal reader needs
   the text to mean exactly what it says.
 - **Curious facts**: whenever it fits naturally with the topic, the
-  clue in `pregunta` weaves in a surprising or picturesque "did you
+  clue in `question` weaves in a surprising or picturesque "did you
   know?" to better anchor the meaningful learning and make it
   memorable. Never forced when the topic doesn't lend itself to one,
-  never at the cost of clarity, and never in `respuesta`.
+  never at the cost of clarity, and never in `answer`.
 - This applies when the content is written (a mandatory rule for the
   AI agent — see "Generating deck content" in `CLAUDE.md`) and during
   review before publishing: a flat, exam-like card gets rewritten, not

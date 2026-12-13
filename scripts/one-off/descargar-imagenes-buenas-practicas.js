@@ -69,7 +69,7 @@ async function info(title) {
     thumb: ii.thumburl || ii.url,
     w: ii.width, h: ii.height,
     lic: strip(md.LicenseShortName && md.LicenseShortName.value),
-    autor: strip(md.Artist && md.Artist.value),
+    author: strip(md.Artist && md.Artist.value),
     desc: strip(md.ImageDescription && md.ImageDescription.value)
   };
 }
@@ -90,7 +90,7 @@ async function info(title) {
       if (res.status === 200 && res.buffer.length) {
         const out = path.join(DEST, name);
         fs.writeFileSync(out, res.buffer);
-        console.log(name + ' (' + Math.round(res.buffer.length / 1024) + ' KB) | ' + meta.lic + ' | ' + meta.autor);
+        console.log(name + ' (' + Math.round(res.buffer.length / 1024) + ' KB) | ' + meta.lic + ' | ' + meta.author);
         console.log('   ' + meta.desc.slice(0, 140));
         break;
       }

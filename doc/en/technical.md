@@ -60,26 +60,26 @@ Memofun uses **its own format**, not Anki's `.apkg`: a plain JSON file.
 {
   "topic": "Docker y Contenedores",
   "level": "intermedio",
-  "idioma": "es",
-  "tarjetas": [
-    { "pregunta": "...", "respuesta": "..." }
+  "locale": "es",
+  "cards": [
+    { "question": "...", "answer": "..." }
   ]
 }
 ```
 
-`pregunta` carries the clue — the everyday analogy, concrete example,
+`question` carries the clue — the everyday analogy, concrete example,
 or "why it matters" — closed by a short question asking the learner to
-name or identify the concept; `respuesta` is ONLY that concept/term
+name or identify the concept; `answer` is ONLY that concept/term
 itself, short (1-6 words), wrapped in `<mark></mark>` (see the content
-rules in §8 and in `CLAUDE.md`). The study screen renders `respuesta`
-as a large title and `pregunta` as a small caption below it (image, if
-any, to the left — `tools/study/app.js`), so `pregunta`'s own
+rules in §8 and in `CLAUDE.md`). The study screen renders `answer`
+as a large title and `question` as a small caption below it (image, if
+any, to the left — `tools/study/app.js`), so `question`'s own
 analogy/example phrase is also wrapped in one `<mark></mark>` span
 (not the whole clue, not the closing question) to carry the same
 highlight color.
 
 The **anchor** word — the one that returns the term, by root or close
-synonym (see `guia-crear-elementos.md` §2.3) — goes in `pregunta`
+synonym (see `guia-crear-elementos.md` §2.3) — goes in `question`
 wrapped in `<u></u>`, and renders underlined in the accent color. It
 is a different signal from the `<mark>` pill: the pill marks the
 ANALOGY (the picture), the underline marks the ANCHOR (the word). The
@@ -87,29 +87,29 @@ anchor belongs to the clue's plain text, not inside the analogy.
 
 Simple HTML only (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`).
 `App.decks` normalizes any file with this shape; a file with no
-`tarjetas` array is rejected.
+`cards` array is rejected.
 
-### 3.1 Optional per-card image (`imagen`)
+### 3.1 Optional per-card image (`image`)
 
 A card can carry one optional photo/illustration as visual support for
 the explanation:
 
 ```json
 {
-  "pregunta": "Es una historia que se cuenta desde hace muchísimos años, de abuelos a nietos. ¿Cómo se llama esta clase de historia?",
-  "respuesta": "<mark>Cuento popular</mark>",
-  "imagen": {
-    "archivo": "assets/img/decks/primaria_1_literatura/cuento-popular.jpg",
+  "question": "Es una historia que se cuenta desde hace muchísimos años, de abuelos a nietos. ¿Cómo se llama esta clase de historia?",
+  "answer": "<mark>Cuento popular</mark>",
+  "image": {
+    "file": "assets/img/decks/primaria_1_literatura/cuento-popular.jpg",
     "alt": "Portada de un libro de cuentos: una niña sentada, leyendo",
-    "titulo": "Fairy Tales",
-    "autor": "Boston Public Library",
-    "fuente": "https://www.flickr.com/photos/24029425@N06/10871801484",
-    "licencia": "CC BY 2.0"
+    "title": "Fairy Tales",
+    "author": "Boston Public Library",
+    "source": "https://www.flickr.com/photos/24029425@N06/10871801484",
+    "license": "CC BY 2.0"
   }
 }
 ```
 
-- `archivo`: site-root-relative path to the image file, bundled inside
+- `file`: site-root-relative path to the image file, bundled inside
   the repo at `assets/img/decks/<deck-slug>/<file>.jpg` — **never** a
   hotlink to an external host. Images are downloaded once at
   content-authoring time and shipped like any other static asset, so
@@ -119,15 +119,15 @@ the explanation:
   a deck's own JSON — no `FILES` entry needed per image).
 - `alt`: plain description of what the image actually shows, in the
   deck's language — accessibility text, not a restatement of the card.
-- `titulo` / `autor` / `fuente` / `licencia`: attribution for the
+- `title` / `author` / `source` / `license`: attribution for the
   source work (Title/Author/Source/License — the CC "TASL" convention),
-  shown as a small caption under the image. `licencia` must be a
+  shown as a small caption under the image. `license` must be a
   license that allows commercial reuse and modification with no extra
   restriction — CC0, Public Domain, CC BY, or CC BY-SA. Never a
   `-NC` (non-commercial) or `-ND` (no derivatives) license: `scripts/checks/check.js`
   rejects both.
-- All five fields are required when `imagen` is present; a card with
-  no `imagen` renders exactly as before (image is optional, per card,
+- All five fields are required when `image` is present; a card with
+  no `image` renders exactly as before (image is optional, per card,
   not per deck).
 - **Images are always thumbnails. The shipped file MUST be a thumbnail
   of the source, not the full-resolution original.** The repo ships as
@@ -147,7 +147,7 @@ the explanation:
   `buscar-imagen.js`, which is already in this range (tens-of-KB
   JPEGs); (b) if that 400s, generate the thumbnail yourself instead
   of falling back to the full-res `image` URL — the Openverse
-  candidate's `fuente` field almost always points to Wikimedia
+  candidate's `source` field almost always points to Wikimedia
   Commons, and Wikimedia serves an official thumbnail of any file
   via `https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<name>&width=800`
   (or its API equivalent `?action=query&prop=imageinfo&iiprop=url&iiurlwidth=800`
@@ -380,15 +380,15 @@ published, so it has no self-assessment either.
 
 ```json
 {
-  "tipo": "autoevaluacion",
-  "idioma": "es",
+  "type": "selftest",
+  "locale": "es",
   "topicGroup": "Tema 1 · Seguridad y salud en el trabajo",
   "course": "1º de FP Básica Servicios Administrativos",
   "subject": "Itinerario Personal para la Empleabilidad",
-  "preguntas": [
-    { "id": "p1", "tipo": "seleccion", "enunciado": "¿Qué es la prevención de riesgos laborales?",
-      "opciones": { "a": "Trabajar más rápido.", "b": "Evitar accidentes y enfermedades.", "c": "Cobrar más por trabajos peligrosos." },
-      "respuesta": "b" }
+  "questions": [
+    { "id": "p1", "type": "choice", "statement": "¿Qué es la prevención de riesgos laborales?",
+      "options": { "a": "Trabajar más rápido.", "b": "Evitar accidentes y enfermedades.", "c": "Cobrar más por trabajos peligrosos." },
+      "answer": "b" }
   ]
 }
 ```
@@ -397,15 +397,15 @@ published, so it has no self-assessment either.
 topic's decks in `manifest.json` (the "Tema N · " prefix stays here, as in
 the manifest). The file content is Spanish, like the decks it accompanies.
 
-Question types (`tipo`):
+Question types (`type`):
 
-| `tipo` | Fields | Answer |
+| `type` | Fields | Answer |
 |---|---|---|
-| `seleccion` | `opciones` `{letter: text}` | `respuesta`: the correct letter |
-| `vf` | `afirmaciones` `[{texto, respuesta}]` | each `respuesta`: `"V"` or `"F"` |
-| `completar` | `huecos` `[{texto, respuesta}]` (the gap is written `___`), optional `banco` | `respuesta`: the exact word |
-| `unir` | `izquierda` `{letter: text}`, `derecha` `{number: text}` | `respuesta`: `{letter: number}` |
-| `clasificar` | `categorias` `[text]`, `elementos` `[{texto, respuesta}]` | `respuesta`: one of `categorias` |
+| `seleccion` | `options` `{letter: text}` | `answer`: the correct letter |
+| `vf` | `statements` `[{texto, respuesta}]` | each `answer`: `"V"` or `"F"` |
+| `completar` | `gaps` `[{texto, respuesta}]` (the gap is written `___`), optional `bank` | `answer`: the exact word |
+| `unir` | `left` `{letter: text}`, `right` `{number: text}` | `answer`: `{letter: number}` |
+| `clasificar` | `categories` `[text]`, `items` `[{texto, respuesta}]` | `answer`: one of `categories` |
 
 Rules:
 
@@ -497,7 +497,7 @@ codebase — zero API keys, zero network calls to AI services, anywhere
 in the project.
 
 The **content ingestion point** is still a Markdown file with
-frontmatter (`topic`, `level`, `amount`, `salida`, optional `idioma`)
+frontmatter (`topic`, `level`, `amount`, `salida`, optional `locale`)
 plus the document body — the same format as before, just read by the
 agent directly instead of by a script:
 
@@ -550,7 +550,7 @@ structural checks meant to run before every change.
   disability or clinical language, that `_headers`' CSP is well-formed,
   that every `data-i18n*`/`App.i18n.t()` resolves to a registered key,
   and that `decks/manifest.json` points to real `.json` files with a
-  non-empty `tarjetas` array.
+  non-empty `cards` array.
 - **`node scripts/checks/check-version-bump.js`**: fails if a file listed in
   `sw.js` changed in the diff without `VERSION` being bumped
   (`CLAUDE.md` rule). Skips the check if there's no git repository or

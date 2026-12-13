@@ -77,7 +77,7 @@ script.
 | `nivel` | No | `principiante`, `intermedio`, or `avanzado`. | `intermedio` |
 | `cantidad` | No | How many cards to generate. | `10` |
 | `salida` | No | Output `.json` filename. | derived from `tema` |
-| `idioma` | No | The deck content's language (not the UI's). | `es` |
+| `locale` | No | The deck content's language (not the UI's). | `es` |
 | `# Índice` | No | Bullet list of subtopics to cover. | the agent picks them |
 
 ## 3. What the agent does
@@ -86,8 +86,8 @@ When you ask for a deck, the agent:
 
 1. Writes the `cantidad` cards following the rules in `CLAUDE.md` →
    "Generating deck content" — meaningful learning as a clue-first card
-   (`pregunta` carries an analogy, a practical example, or "why it
-   matters" and closes with a short question; `respuesta` is only the
+   (`question` carries an analogy, a practical example, or "why it
+   matters" and closes with a short question; `answer` is only the
    short concept/term being asked for), Easy Read, a warm and fun
    tone, a curious fact where it fits, and full coverage of the
    outline if you gave it one. If the topic has an underlying
@@ -150,7 +150,7 @@ For each card, the agent:
    fraction of the size, plenty for a card illustration. If the
    Openverse thumbnail proxy 400s on that specific source host,
    **generate the thumbnail yourself instead of falling back to the
-   full-res `image` URL** — the candidate's `fuente` field almost
+   full-res `image` URL** — the candidate's `source` field almost
    always points to Wikimedia Commons, and Wikimedia serves an
    official thumbnail of any file via
    `https://commons.wikimedia.org/w/index.php?title=Special:FilePath/<name>&width=800`
@@ -163,12 +163,12 @@ For each card, the agent:
    **Size budget: the saved file must end up under 200 KB on disk**
    (≤1024 px on the long edge — see `technical.md` §3.1). The check
    in `scripts/checks/check.js` fails the build over 200 KB.
-4. Adds the `imagen` field to that card with all its subfields
-   (`archivo`, `alt`, `titulo`, `autor`, `fuente`, `licencia`) — `alt`
+4. Adds the `image` field to that card with all its subfields
+   (`file`, `alt`, `title`, `author`, `source`, `license`) — `alt`
    describes what the image actually shows, in the deck's language.
 
 When asked to add images across a whole deck rather than one card,
-batch the `imagen` edits into as few passes over the deck's JSON as
+batch the `image` edits into as few passes over the deck's JSON as
 practical instead of a full read-edit round trip per card — the search
 + download step still runs per card (each needs its own image), but
 the file itself doesn't need re-reading each time.
@@ -180,8 +180,8 @@ worth a look before considering the deck published — same idea as
 reviewing any content before a test. Check:
 
 - [ ] **Easy read**: short sentences, one idea per sentence.
-- [ ] **Clue-first format**: `pregunta` is the clue (analogy, example,
-      or "why it matters"), never naming the concept; `respuesta` is
+- [ ] **Clue-first format**: `question` is the clue (analogy, example,
+      or "why it matters"), never naming the concept; `answer` is
       only that concept/term, short (1-6 words) — never a sentence,
       never a restated dictionary definition.
 - [ ] **Conceptual density**: at most one new concept per card,
@@ -204,7 +204,7 @@ reviewing any content before a test. Check:
       adjacent topics not actually taught in that course (`SPEC.md`
       §1.3).
 - [ ] If you asked for an outline: **every point is covered**.
-- [ ] If any card has an `imagen`: the license is CC0/Public Domain/CC
+- [ ] If any card has an `image`: the license is CC0/Public Domain/CC
       BY/CC BY-SA (never `-NC`/`-ND` — `scripts/checks/check.js` catches this,
       but worth a human glance too) and `alt` describes the image
       itself. Whether the picture actually matches the card is *not*
@@ -248,7 +248,7 @@ the home grid.
 - `CLAUDE.md` → "Generating deck content" — the full ruleset the agent
   follows when writing cards.
 - [`technical.md`](technical.md) §3 — a deck's JSON format.
-- [`technical.md`](technical.md) §3.1 — the optional per-card `imagen` field.
+- [`technical.md`](technical.md) §3.1 — the optional per-card `image` field.
 - [`technical.md`](technical.md) §8 — how content ingestion works internally.
 - [`chat-ai-creating-decks-guide.md`](chat-ai-creating-decks-guide.md) — the same task, but with a generic AI chat that has no access to the repository.
 - [`SPEC.md`](SPEC.md) §1.3 — why purposeful repetition and syllabus fidelity shore up meaningful learning.

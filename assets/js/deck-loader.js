@@ -16,16 +16,16 @@
        so existing deck files continue to work after the Apr-2025 migration. */
     var cardsArr = deck.cards || deck.cards || [];
     var cards = cardsArr.map(function (c) {
-      var question = c.question || c.question || '';
+      var question = c.question || '';
       var answer   = c.answer   || c.response || '';
-      var img = c.image || c.imagen || null;
+      var img = c.image || null;
       return { question: question, answer: answer, image: img };
     });
     if (!Array.isArray(cards)) throw new Error('deckInvalido');
     return {
       topic:  deck.topic  || deck.topic  || '',
       level:  deck.level  || deck.level || '',
-      locale: deck.locale || deck.idioma || 'es',
+      locale: deck.locale || 'es',
       cards: cards
     };
   }
