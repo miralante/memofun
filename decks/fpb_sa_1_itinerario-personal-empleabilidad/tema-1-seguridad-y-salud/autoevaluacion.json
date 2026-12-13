@@ -1,164 +1,164 @@
 {
-  "tipo": "autoevaluacion",
-  "idioma": "es",
+  "type": "selftest",
+  "locale": "es",
   "topicGroup": "Tema 1 · Seguridad y salud en el trabajo",
   "course": "1º de FP Básica Servicios Administrativos",
   "subject": "Itinerario Personal para la Empleabilidad",
-  "preguntas": [
+  "questions": [
     {
       "id": "p1",
-      "tipo": "seleccion",
-      "enunciado": "¿Qué es la prevención de riesgos laborales?",
-      "opciones": {
+      "type": "choice",
+      "statement": "¿Qué es la prevención de riesgos laborales?",
+      "options": {
         "a": "Trabajar más rápido para terminar antes.",
         "b": "Evitar accidentes y enfermedades causadas por el trabajo.",
         "c": "Cobrar más dinero por hacer trabajos peligrosos."
       },
-      "respuesta": "b"
+      "answer": "b"
     },
     {
       "id": "p2",
-      "tipo": "seleccion",
-      "enunciado": "Según la OMS, la salud es...",
-      "opciones": {
+      "type": "choice",
+      "statement": "Según la OMS, la salud es...",
+      "options": {
         "a": "No estar enfermo.",
         "b": "Tener el cuerpo fuerte.",
         "c": "El bienestar físico, mental y social."
       },
-      "respuesta": "c"
+      "answer": "c"
     },
     {
       "id": "p3",
-      "tipo": "seleccion",
-      "enunciado": "Las condiciones de trabajo se clasifican en 4 grupos. ¿Cuál de estos NO es uno de ellos?",
-      "opciones": {
+      "type": "choice",
+      "statement": "Las condiciones de trabajo se clasifican en 4 grupos. ¿Cuál de estos NO es uno de ellos?",
+      "options": {
         "a": "Condiciones de seguridad.",
         "b": "Condiciones económicas.",
         "c": "Condiciones medioambientales.",
         "d": "Factores psicosociales."
       },
-      "respuesta": "b"
+      "answer": "b"
     },
     {
       "id": "p4",
-      "tipo": "seleccion",
-      "enunciado": "Los agentes físicos son...",
-      "opciones": {
+      "type": "choice",
+      "statement": "Los agentes físicos son...",
+      "options": {
         "a": "Formas de energía, como el ruido o el calor, que pueden dañar la salud.",
         "b": "Virus y bacterias.",
         "c": "Productos de limpieza y pinturas."
       },
-      "respuesta": "a"
+      "answer": "a"
     },
     {
       "id": "p5",
-      "tipo": "vf",
-      "enunciado": "Escribe V si es verdadero o F si es falso.",
-      "afirmaciones": [
-        { "texto": "La salud es solamente no estar enfermo.", "respuesta": "F" },
-        { "texto": "Si me da un calambre al tocar un cable en mal estado, es un riesgo eléctrico.", "respuesta": "V" },
-        { "texto": "La carga de trabajo mental es el esfuerzo que hacemos con los músculos.", "respuesta": "F" }
+      "type": "truefalse",
+      "statement": "Escribe V si es verdadero o F si es falso.",
+      "statements": [
+        { "text": "La salud es solamente no estar enfermo.", "answer": "F" },
+        { "text": "Si me da un calambre al tocar un cable en mal estado, es un riesgo eléctrico.", "answer": "V" },
+        { "text": "La carga de trabajo mental es el esfuerzo que hacemos con los músculos.", "answer": "F" }
       ]
     },
     {
       "id": "p6",
-      "tipo": "completar",
-      "enunciado": "Elige la palabra correcta en cada desplegable.",
-      "banco": ["FÍSICO", "MENTAL", "SOCIAL"],
-      "huecos": [
-        { "texto": "Si no me duele nada y mi cuerpo está sano, tengo bienestar ___.", "respuesta": "FÍSICO" },
-        { "texto": "Si estoy tranquilo y sin nervios, tengo bienestar ___.", "respuesta": "MENTAL" },
-        { "texto": "Si me llevo bien con mis compañeros, tengo bienestar ___.", "respuesta": "SOCIAL" }
+      "type": "fill",
+      "statement": "Elige la palabra correcta en cada desplegable.",
+      "bank": ["FÍSICO", "MENTAL", "SOCIAL"],
+      "gaps": [
+        { "text": "Si no me duele nada y mi cuerpo está sano, tengo bienestar ___.", "answer": "FÍSICO" },
+        { "text": "Si estoy tranquilo y sin nervios, tengo bienestar ___.", "answer": "MENTAL" },
+        { "text": "Si me llevo bien con mis compañeros, tengo bienestar ___.", "answer": "SOCIAL" }
       ]
     },
     {
       "id": "p7",
-      "tipo": "unir",
-      "enunciado": "Une cada causa con su efecto. Escribe el número al lado de la letra.",
-      "izquierda": {
+      "type": "match",
+      "statement": "Une cada causa con su efecto. Escribe el número al lado de la letra.",
+      "left": {
         "A": "Hay mucho ruido en el taller.",
         "B": "Levantamos mal algo pesado.",
         "C": "Trabajamos con productos tóxicos."
       },
-      "derecha": {
+      "right": {
         "1": "Nos duele la espalda.",
         "2": "Podemos perder audición.",
         "3": "Podemos enfermar."
       },
-      "respuesta": { "A": "2", "B": "1", "C": "3" }
+      "answer": { "A": "2", "B": "1", "C": "3" }
     },
     {
       "id": "p8",
-      "tipo": "unir",
-      "enunciado": "Une cada riesgo de seguridad con su explicación.",
-      "izquierda": {
+      "type": "match",
+      "statement": "Une cada riesgo de seguridad con su explicación.",
+      "left": {
         "A": "Lugares de trabajo",
         "B": "Máquinas y herramientas",
         "C": "Riesgo eléctrico",
         "D": "Riesgo de incendio"
       },
-      "derecha": {
+      "right": {
         "1": "Fuegos que no se controlan y pueden hacer daño a las personas.",
         "2": "Tocar un cable en mal estado y que te dé un calambre.",
         "3": "Zonas del centro donde estás para hacer tu trabajo.",
         "4": "Cualquier máquina, aparato o instrumento que usas en el trabajo."
       },
-      "respuesta": { "A": "3", "B": "4", "C": "2", "D": "1" }
+      "answer": { "A": "3", "B": "4", "C": "2", "D": "1" }
     },
     {
       "id": "p9",
-      "tipo": "unir",
-      "enunciado": "Une cada pictograma de peligro químico con su significado. Mira la página 10 del manual.",
-      "izquierda": {
+      "type": "match",
+      "statement": "Une cada pictograma de peligro químico con su significado. Mira la página 10 del manual.",
+      "left": {
         "A": "Una llama",
         "B": "Una calavera",
         "C": "Unas gotas que caen sobre una mano",
         "D": "Una bombona de gas"
       },
-      "derecha": {
+      "right": {
         "1": "Toxicidad (veneno)",
         "2": "Corrosivo (quema la piel y los materiales)",
         "3": "Inflamable (arde con facilidad)",
         "4": "Gas a presión"
       },
-      "respuesta": { "A": "3", "B": "1", "C": "2", "D": "4" }
+      "answer": { "A": "3", "B": "1", "C": "2", "D": "4" }
     },
     {
       "id": "p10",
-      "tipo": "clasificar",
-      "enunciado": "¿Qué tipo de agente es? Marca el tipo: físico, químico o biológico.",
-      "categorias": ["Físico", "Químico", "Biológico"],
-      "elementos": [
-        { "texto": "El ruido fuerte de una máquina.", "respuesta": "Físico" },
-        { "texto": "Un virus que se contagia con un pañuelo.", "respuesta": "Biológico" },
-        { "texto": "Una pintura tóxica.", "respuesta": "Químico" },
-        { "texto": "El calor extremo en verano.", "respuesta": "Físico" },
-        { "texto": "Un producto de limpieza corrosivo.", "respuesta": "Químico" },
-        { "texto": "Las bacterias de la basura.", "respuesta": "Biológico" }
+      "type": "classify",
+      "statement": "¿Qué tipo de agente es? Marca el tipo: físico, químico o biológico.",
+      "categories": ["Físico", "Químico", "Biológico"],
+      "items": [
+        { "text": "El ruido fuerte de una máquina.", "answer": "Físico" },
+        { "text": "Un virus que se contagia con un pañuelo.", "answer": "Biológico" },
+        { "text": "Una pintura tóxica.", "answer": "Químico" },
+        { "text": "El calor extremo en verano.", "answer": "Físico" },
+        { "text": "Un producto de limpieza corrosivo.", "answer": "Químico" },
+        { "text": "Las bacterias de la basura.", "answer": "Biológico" }
       ]
     },
     {
       "id": "p11",
-      "tipo": "clasificar",
-      "enunciado": "¿Es carga física (cuerpo) o carga mental (cabeza)? Marca carga física o carga mental.",
-      "categorias": ["Carga física", "Carga mental"],
-      "elementos": [
-        { "texto": "Levantar y mover cajas pesadas.", "respuesta": "Carga física" },
-        { "texto": "Estar muy concentrado para no equivocarme.", "respuesta": "Carga mental" },
-        { "texto": "Trabajar con la espalda doblada mucho tiempo.", "respuesta": "Carga física" },
-        { "texto": "Hacer el mismo movimiento con la mano todo el día.", "respuesta": "Carga física" },
-        { "texto": "Atender el teléfono, el ordenador y los papeles a la vez.", "respuesta": "Carga mental" }
+      "type": "classify",
+      "statement": "¿Es carga física (cuerpo) o carga mental (cabeza)? Marca carga física o carga mental.",
+      "categories": ["Carga física", "Carga mental"],
+      "items": [
+        { "text": "Levantar y mover cajas pesadas.", "answer": "Carga física" },
+        { "text": "Estar muy concentrado para no equivocarme.", "answer": "Carga mental" },
+        { "text": "Trabajar con la espalda doblada mucho tiempo.", "answer": "Carga física" },
+        { "text": "Hacer el mismo movimiento con la mano todo el día.", "answer": "Carga física" },
+        { "text": "Atender el teléfono, el ordenador y los papeles a la vez.", "answer": "Carga mental" }
       ]
     },
     {
       "id": "p12",
-      "tipo": "clasificar",
-      "enunciado": "Lee el caso y contesta. Marta trabaja en una oficina. Su silla está rota y le duele la espalda. La impresora hace mucho ruido todo el día. Debajo de su mesa hay un cable pelado. ¿Qué tipo de riesgo es cada cosa?",
-      "categorias": ["Carga física", "Agente físico", "Riesgo eléctrico"],
-      "elementos": [
-        { "texto": "La silla rota y el dolor de espalda.", "respuesta": "Carga física" },
-        { "texto": "El ruido de la impresora.", "respuesta": "Agente físico" },
-        { "texto": "El cable pelado.", "respuesta": "Riesgo eléctrico" }
+      "type": "classify",
+      "statement": "Lee el caso y contesta. Marta trabaja en una oficina. Su silla está rota y le duele la espalda. La impresora hace mucho ruido todo el día. Debajo de su mesa hay un cable pelado. ¿Qué tipo de riesgo es cada cosa?",
+      "categories": ["Carga física", "Agente físico", "Riesgo eléctrico"],
+      "items": [
+        { "text": "La silla rota y el dolor de espalda.", "answer": "Carga física" },
+        { "text": "El ruido de la impresora.", "answer": "Agente físico" },
+        { "text": "El cable pelado.", "answer": "Riesgo eléctrico" }
       ]
     }
   ]

@@ -1,181 +1,181 @@
 {
-  "tipo": "autoevaluacion",
-  "idioma": "es",
+  "type": "selftest",
+  "locale": "es",
   "topicGroup": "Tema 2 · Técnicas de prevención y protección",
   "course": "1º de FP Básica Servicios Administrativos",
   "subject": "Itinerario Personal para la Empleabilidad",
-  "preguntas": [
+  "questions": [
     {
       "id": "p1",
-      "tipo": "completar",
-      "enunciado": "Completa la definición con la palabra correcta. Elige la palabra de la lista.",
-      "huecos": [
-        { "texto": "Las técnicas de protección son el conjunto de actividades encaminadas a eliminar o disminuir los daños que causan los ___ que no se han podido eliminar.", "respuesta": "riesgos" },
-        { "texto": "Los EPI deben estar en buen ___ y usarse correctamente.", "respuesta": "estado" },
-        { "texto": "Usar protección no es opcional, es ___.", "respuesta": "obligatorio" }
+      "type": "fill",
+      "statement": "Completa la definición con la palabra correcta. Elige la palabra de la lista.",
+      "gaps": [
+        { "text": "Las técnicas de protección son el conjunto de actividades encaminadas a eliminar o disminuir los daños que causan los ___ que no se han podido eliminar.", "answer": "riesgos" },
+        { "text": "Los EPI deben estar en buen ___ y usarse correctamente.", "answer": "estado" },
+        { "text": "Usar protección no es opcional, es ___.", "answer": "obligatorio" }
       ],
-      "banco": ["riesgos", "estado", "obligatorio"]
+      "bank": ["riesgos", "estado", "obligatorio"]
     },
     {
       "id": "p2",
-      "tipo": "vf",
-      "enunciado": "Escribe V si es verdadero o F si es falso.",
-      "afirmaciones": [
-        { "texto": "La prevención consiste en actuar antes de que ocurra un problema.", "respuesta": "V" },
-        { "texto": "Los EPI protegen a todos los trabajadores a la vez.", "respuesta": "F" },
-        { "texto": "Las señales de seguridad pueden sustituir a la prevención.", "respuesta": "F" },
-        { "texto": "Primero hay que proteger a todos (colectivo) y después a cada persona (individual).", "respuesta": "V" }
+      "type": "truefalse",
+      "statement": "Escribe V si es verdadero o F si es falso.",
+      "statements": [
+        { "text": "La prevención consiste en actuar antes de que ocurra un problema.", "answer": "V" },
+        { "text": "Los EPI protegen a todos los trabajadores a la vez.", "answer": "F" },
+        { "text": "Las señales de seguridad pueden sustituir a la prevención.", "answer": "F" },
+        { "text": "Primero hay que proteger a todos (colectivo) y después a cada persona (individual).", "answer": "V" }
       ]
     },
     {
       "id": "p3",
-      "tipo": "seleccion",
-      "enunciado": "¿Quién debe garantizar la seguridad en la empresa?",
-      "opciones": {
+      "type": "choice",
+      "statement": "¿Quién debe garantizar la seguridad en la empresa?",
+      "options": {
         "a": "El empresario.",
         "b": "El cliente.",
         "c": "El delegado de prevención."
       },
-      "respuesta": "a"
+      "answer": "a"
     },
     {
       "id": "p4",
-      "tipo": "seleccion",
-      "enunciado": "¿Qué NO debe hacer un trabajador?",
-      "opciones": {
+      "type": "choice",
+      "statement": "¿Qué NO debe hacer un trabajador?",
+      "options": {
         "a": "Usar siempre los EPI que le den.",
         "b": "Quitarse el casco porque hace calor.",
         "c": "Participar en cursos de formación sobre seguridad."
       },
-      "respuesta": "b"
+      "answer": "b"
     },
     {
       "id": "p5",
-      "tipo": "seleccion",
-      "enunciado": "¿Cuál NO es una técnica de prevención?",
-      "opciones": {
+      "type": "choice",
+      "statement": "¿Cuál NO es una técnica de prevención?",
+      "options": {
         "a": "Señalización.",
         "b": "Mantenimiento de equipos.",
         "c": "Ponerse botas de seguridad."
       },
-      "respuesta": "c"
+      "answer": "c"
     },
     {
       "id": "p6",
-      "tipo": "unir",
-      "enunciado": "Une cada EPI con la parte del cuerpo que protege. Escribe el número al lado de la letra.",
-      "izquierda": {
+      "type": "match",
+      "statement": "Une cada EPI con la parte del cuerpo que protege. Escribe el número al lado de la letra.",
+      "left": {
         "A": "El casco.",
         "B": "Las gafas de seguridad.",
         "C": "Los guantes.",
         "D": "Las botas de seguridad."
       },
-      "derecha": {
+      "right": {
         "1": "Las manos.",
         "2": "La cabeza.",
         "3": "Los pies.",
         "4": "Los ojos."
       },
-      "respuesta": { "A": "2", "B": "4", "C": "1", "D": "3" }
+      "answer": { "A": "2", "B": "4", "C": "1", "D": "3" }
     },
     {
       "id": "p7",
-      "tipo": "clasificar",
-      "enunciado": "¿Prevención o protección? Marca el tipo.",
-      "categorias": ["Prevención", "Protección"],
-      "elementos": [
-        { "texto": "Tener el lugar de trabajo limpio y ordenado.", "respuesta": "Prevención" },
-        { "texto": "Ponerse unas gafas de seguridad.", "respuesta": "Protección" },
-        { "texto": "Recibir formación para trabajar de forma segura.", "respuesta": "Prevención" },
-        { "texto": "Usar tapones para los oídos en un taller con ruido.", "respuesta": "Protección" }
+      "type": "classify",
+      "statement": "¿Prevención o protección? Marca el tipo.",
+      "categories": ["Prevención", "Protección"],
+      "items": [
+        { "text": "Tener el lugar de trabajo limpio y ordenado.", "answer": "Prevención" },
+        { "text": "Ponerse unas gafas de seguridad.", "answer": "Protección" },
+        { "text": "Recibir formación para trabajar de forma segura.", "answer": "Prevención" },
+        { "text": "Usar tapones para los oídos en un taller con ruido.", "answer": "Protección" }
       ]
     },
     {
       "id": "p8",
-      "tipo": "clasificar",
-      "enunciado": "¿Colectiva o individual? Marca el tipo.",
-      "categorias": ["Colectiva", "Individual"],
-      "elementos": [
-        { "texto": "Las barandillas en una zona alta.", "respuesta": "Colectiva" },
-        { "texto": "La ropa reflectante.", "respuesta": "Individual" },
-        { "texto": "Los extintores y las salidas de emergencia.", "respuesta": "Colectiva" },
-        { "texto": "La mascarilla.", "respuesta": "Individual" }
+      "type": "classify",
+      "statement": "¿Colectiva o individual? Marca el tipo.",
+      "categories": ["Colectiva", "Individual"],
+      "items": [
+        { "text": "Las barandillas en una zona alta.", "answer": "Colectiva" },
+        { "text": "La ropa reflectante.", "answer": "Individual" },
+        { "text": "Los extintores y las salidas de emergencia.", "answer": "Colectiva" },
+        { "text": "La mascarilla.", "answer": "Individual" }
       ]
     },
     {
       "id": "p9",
-      "tipo": "unir",
-      "enunciado": "Une cada frase con el principio básico de la prevención que le toca. Escribe el número al lado de la letra.",
-      "izquierda": {
+      "type": "match",
+      "statement": "Une cada frase con el principio básico de la prevención que le toca. Escribe el número al lado de la letra.",
+      "left": {
         "A": "Si algo es peligroso, se elimina.",
         "B": "Si no se puede eliminar, se estudia cómo reducirlo.",
         "C": "Usar máquinas menos ruidosas.",
         "D": "Evitar posturas incómodas o tareas repetitivas.",
         "E": "Organizar bien el trabajo."
       },
-      "derecha": {
+      "right": {
         "1": "Evitar los riesgos.",
         "2": "Evaluar los riesgos.",
         "3": "Combatir los riesgos desde el origen.",
         "4": "Adaptar el trabajo a la persona.",
         "5": "Planificar la prevención."
       },
-      "respuesta": { "A": "1", "B": "2", "C": "3", "D": "4", "E": "5" }
+      "answer": { "A": "1", "B": "2", "C": "3", "D": "4", "E": "5" }
     },
     {
       "id": "p10",
-      "tipo": "unir",
-      "enunciado": "Relaciona cada tipo de riesgo con su prevención. Escribe el número al lado de la letra.",
-      "izquierda": {
+      "type": "match",
+      "statement": "Relaciona cada tipo de riesgo con su prevención. Escribe el número al lado de la letra.",
+      "left": {
         "A": "Físico (ruido, calor, vibraciones).",
         "B": "Biológico (virus, bacterias).",
         "C": "Ergonómico (posturas malas, peso excesivo).",
         "D": "Psicosocial (estrés, acoso)."
       },
-      "derecha": {
+      "right": {
         "1": "Higiene, guantes y vacunas.",
         "2": "Buen ambiente y apoyo psicológico.",
         "3": "Aislamiento, ventilación y tapones.",
         "4": "Sillas adecuadas, pausas y formación."
       },
-      "respuesta": { "A": "3", "B": "1", "C": "4", "D": "2" }
+      "answer": { "A": "3", "B": "1", "C": "4", "D": "2" }
     },
     {
       "id": "p11",
-      "tipo": "clasificar",
-      "enunciado": "¿Qué tipo de señal es? Marca el tipo: prohibición, advertencia, obligación o salvamento.",
-      "categorias": ["Prohibición", "Advertencia", "Obligación", "Salvamento"],
-      "elementos": [
-        { "texto": "«Peligro eléctrico».", "respuesta": "Advertencia" },
-        { "texto": "«No pasar».", "respuesta": "Prohibición" },
-        { "texto": "«Protección obligatoria del oído».", "respuesta": "Obligación" },
-        { "texto": "«Botiquín».", "respuesta": "Salvamento" }
+      "type": "classify",
+      "statement": "¿Qué tipo de señal es? Marca el tipo: prohibición, advertencia, obligación o salvamento.",
+      "categories": ["Prohibición", "Advertencia", "Obligación", "Salvamento"],
+      "items": [
+        { "text": "«Peligro eléctrico».", "answer": "Advertencia" },
+        { "text": "«No pasar».", "answer": "Prohibición" },
+        { "text": "«Protección obligatoria del oído».", "answer": "Obligación" },
+        { "text": "«Botiquín».", "answer": "Salvamento" }
       ]
     },
     {
       "id": "p12",
-      "tipo": "clasificar",
-      "enunciado": "Lee cada situación y marca el tipo de riesgo.",
-      "categorias": ["Físico", "Químico", "Biológico", "Ergonómico", "Psicosocial"],
-      "elementos": [
-        { "texto": "Una cocinera trabaja muchas horas con mucho calor.", "respuesta": "Físico" },
-        { "texto": "Un limpiador usa líquidos peligrosos en un sitio sin ventilación.", "respuesta": "Químico" },
-        { "texto": "Una auxiliar de enfermería puede contagiarse de un virus.", "respuesta": "Biológico" },
-        { "texto": "Un administrativo pasa todo el día sentado en una silla incómoda.", "respuesta": "Ergonómico" },
-        { "texto": "Una dependiente sufre acoso de un compañero.", "respuesta": "Psicosocial" }
+      "type": "classify",
+      "statement": "Lee cada situación y marca el tipo de riesgo.",
+      "categories": ["Físico", "Químico", "Biológico", "Ergonómico", "Psicosocial"],
+      "items": [
+        { "text": "Una cocinera trabaja muchas horas con mucho calor.", "answer": "Físico" },
+        { "text": "Un limpiador usa líquidos peligrosos en un sitio sin ventilación.", "answer": "Químico" },
+        { "text": "Una auxiliar de enfermería puede contagiarse de un virus.", "answer": "Biológico" },
+        { "text": "Un administrativo pasa todo el día sentado en una silla incómoda.", "answer": "Ergonómico" },
+        { "text": "Una dependiente sufre acoso de un compañero.", "answer": "Psicosocial" }
       ]
     },
     {
       "id": "p13",
-      "tipo": "clasificar",
-      "enunciado": "Elige la medida de prevención para cada situación. El tipo de riesgo ya está escrito.",
-      "categorias": ["Tapones", "Mascarilla y guantes", "Vacunas", "Pausas", "Buen ambiente"],
-      "elementos": [
-        { "texto": "Hay mucho ruido en el taller (riesgo físico).", "respuesta": "Tapones" },
-        { "texto": "Se trabaja con gases peligrosos (riesgo químico).", "respuesta": "Mascarilla y guantes" },
-        { "texto": "Se atiende a personas con virus (riesgo biológico).", "respuesta": "Vacunas" },
-        { "texto": "Se hacen tareas repetitivas todo el día (riesgo ergonómico).", "respuesta": "Pausas" },
-        { "texto": "Hay mucho estrés en el trabajo (riesgo psicosocial).", "respuesta": "Buen ambiente" }
+      "type": "classify",
+      "statement": "Elige la medida de prevención para cada situación. El tipo de riesgo ya está escrito.",
+      "categories": ["Tapones", "Mascarilla y guantes", "Vacunas", "Pausas", "Buen ambiente"],
+      "items": [
+        { "text": "Hay mucho ruido en el taller (riesgo físico).", "answer": "Tapones" },
+        { "text": "Se trabaja con gases peligrosos (riesgo químico).", "answer": "Mascarilla y guantes" },
+        { "text": "Se atiende a personas con virus (riesgo biológico).", "answer": "Vacunas" },
+        { "text": "Se hacen tareas repetitivas todo el día (riesgo ergonómico).", "answer": "Pausas" },
+        { "text": "Hay mucho estrés en el trabajo (riesgo psicosocial).", "answer": "Buen ambiente" }
       ]
     }
   ]
