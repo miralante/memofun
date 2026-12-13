@@ -1069,11 +1069,11 @@ test('30 — a course card shows how many subjects it has, and nothing else', as
   });
   await page.waitForSelector('#deck-grid .deck-card');
 
-  const metas = await page.locator('#deck-grid > .deck-grid > .deck-card .deck-meta').evaluateAll(nodes =>
+  const goals = await page.locator('#deck-grid > .deck-grid > .deck-card .deck-meta').evaluateAll(nodes =>
     nodes.map(n => n.textContent.trim())
   );
-  expect(metas.length).toBeGreaterThan(0);
-  for (const meta of metas) {
+  expect(goals.length).toBeGreaterThan(0);
+  for (const meta of goals) {
     expect(meta).toMatch(/^\d+ asignaturas$/);
     expect(meta).not.toContain('completadas');
   }

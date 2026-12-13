@@ -94,15 +94,15 @@ function findPhrase(q, anchor) {
 }
 
 function aplicar() {
-  var entradas = JSON.parse(fs.readFileSync(map, 'utf8'));
-  if (!Array.isArray(entradas)) {
+  var entries = JSON.parse(fs.readFileSync(map, 'utf8'));
+  if (!Array.isArray(entries)) {
     console.error('El mapa debe ser un array de entradas.');
     process.exit(1);
   }
   var byFile = {};
   var problemas = [];
 
-  entradas.forEach(function (e) {
+  entries.forEach(function (e) {
     var rel = e.file.replace(/\\/g, '/');
     var abs = path.resolve(ROOT, rel);
     if (!fs.existsSync(abs)) {
@@ -149,7 +149,7 @@ function aplicar() {
     byFile[rel].ok++;
   });
 
-  console.log((check ? 'CHEQUEO (no escribe)' : 'APLICADO') + ' — ' + entradas.length + ' entradas');
+  console.log((check ? 'CHEQUEO (no escribe)' : 'APLICADO') + ' — ' + entries.length + ' entradas');
   Object.keys(byFile).sort().forEach(function (k) {
     var v = byFile[k];
     console.log('  ' + k + ' → ' + v.ok + ' subrayadas' +

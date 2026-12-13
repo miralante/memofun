@@ -1372,8 +1372,8 @@ function rangesMark(q) {
   return out;
 }
 
-function insideMark(ranges, ini, fin) {
-  return ranges.some(function (r) { return ini < r[1] && fin > r[0]; });
+function insideMark(ranges, start, end) {
+  return ranges.some(function (r) { return start < r[1] && end > r[0]; });
 }
 
 /* El ancla marcada: lo que va entre <u> en el anverso. */
@@ -1410,12 +1410,12 @@ function auditCard(card, file, idx) {
   var ansNorm = norm(a);
 
   var noMark = q.replace(/<mark>[\s\S]*?<\/mark>/g, '').replace(/<\/?u>/g, '');
-  var frases = noMark.split(/(?<=[.!?])\s+/).filter(function (s) {
+  var sentences = noMark.split(/(?<=[.!?])\s+/).filter(function (s) {
     /* La marca inicial deja un punto suelto («</mark>. Una frase…»): no
      * cuenta como frase de pista. */
     return /\w/.test(s);
   });
-  var hints = frases.slice(0, -1);
+  var hints = sentences.slice(0, -1);
   hints.forEach(function (s) {
     var n = s.trim().split(/\s+/).length;
     if (n > 12) flags.push({ rule: 'R1', msg: 'frase de ' + n + ' palabras: "' + s.trim() + '"' });
@@ -1517,7 +1517,7 @@ function main(baseDir) {
     });
   });
 
-  var conAvisos = results.filter(function (r) { return r.flags.length; });
+  var withWarnings = results.filter(function (r) { return r.flags.length; });
   var noAnchor = results.filter(function (r) {
     return r.flags.some(function (fl) { return fl.rule === 'R4'; });
   });
@@ -1543,9 +1543,9 @@ function main(baseDir) {
       String(v.warnings - v.noAnchor).padStart(14));
   });
 
-  if (conAvisos.length) {
+  if (withWarnings.length) {
     console.log('\nDetalle:');
-    conAvisos.forEach(function (r) {
+    withWarnings.forEach(function (r) {
       console.log('  [' + (r.idx + 1) + '] ' + path.basename(r.file) + ' — ' +
         r.answer + ' → ' + r.flags.map(function (fl) {
           return fl.rule + ': ' + fl.msg;
