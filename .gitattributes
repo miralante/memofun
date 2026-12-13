@@ -36,3 +36,4 @@
 *.tar binary
 *.gz binary
 *.br binary
+.githooks/* text eol=lf
