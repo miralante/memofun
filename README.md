@@ -12,182 +12,104 @@
 [![CI](https://img.shields.io/badge/CI-node%20scripts%2Fcheck.js-blue.svg)](.github/workflows/validate.yml)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
-A flashcard study app built around **meaningful learning**: every card
-explains a concept through an everyday analogy, a concrete example, or
-"why it matters" — never a dictionary definition. Built so our typical
-user profile can review a topic autonomously.
-
-No build, no backend, no accounts, no dependencies, and **no AI API
-integration anywhere in the code**: vanilla HTML, CSS and JavaScript.
-Each deck's content is written directly by the AI coding agent
-working on this project (see `CLAUDE.md`), not called live by the
-app. Decks use our own JSON format, not Anki's `.apkg`.
+Memofun is a flashcard study app built around **meaningful learning**: every card
+explains a concept through an everyday analogy, a concrete example or "why it matters",
+never a dictionary definition. It has no build, no backend, no accounts and **no AI API
+integration anywhere in the code**. Decks are written in advance and shipped as static
+JSON, in Memofun's own format.
 
 - 🌐 **App**: [memofun.apptonomia.uk](https://memofun.apptonomia.uk/)
 - 📦 **Repository**: [github.com/miralante/memofun](https://github.com/miralante/memofun)
-- 💻 **Run locally**: open `index.html` directly in a browser, or serve
-  the folder with any static server (`npx serve .` /
-  `python -m http.server 8080`).
+- 💻 **Run locally**: open `index.html` in a browser, or serve the folder with any
+  static server (`npx serve .` / `python -m http.server 8080`).
 
 ---
 
-## 🚀 Try it live
+## 📖 About
 
-Memofun is deployed at **[memofun.apptonomia.uk](https://memofun.apptonomia.uk/)**
-— open it in a browser, install the PWA to the home screen for offline
-use, and pick a deck to start. No accounts, no AI API calls at
-runtime.
+Memofun is a **flashcard study app for autonomous review**: the learner picks a card,
+flips it, and listens to the answer on demand. Finishing a deck earns one ⭐, saved only
+on the user's device. Decks are prepared by a support person (family or teacher). The
+product definition is in [`doc/en/SPEC.md`](doc/en/SPEC.md) §1.
 
----
-
-## ✨ Features
-
-- **Deck grid** on the home screen — pick and review, nothing else.
-- **Flashcard review**: tap to flip, navigate with arrows, listen to
-  a card on demand (🔊), no timer and no right/wrong grading.
-  Finishing a deck earns one ⭐, saved only on the user's device.
-- **Accessibility**: large buttons, high contrast, Atkinson
-  Hyperlegible typeface, keyboard navigation, `prefers-reduced-motion`.
-- **Spanish and English** throughout the interface.
-- **Works offline** once installed (PWA).
-- **No generative AI in the product**: there's no integration with
-  any AI API in the site's code. Content is written by the AI
-  coding agent directly in the repository — see
-  [`doc/en/spec.md`](doc/en/spec.md) §2.1.
-- 🪶 **Zero runtime dependencies** — pure HTML/CSS/JS.
-- 🔒 **Privacy by default** — no accounts, no cookies, no telemetry:
-  progress is saved only in `localStorage` on the user's device.
-
----
-
-##  About
-
-Memofun is a **flashcard study app built around meaningful
-learning**: every card leads with an everyday analogy, a concrete
-example, or "why it matters" — never a dictionary definition. The
-learner reviews a deck on their own device, picks a card, taps to
-flip, and listens to the answer on demand; finishing a deck earns
-one ⭐, saved only on the user's device.
-
-Memofun ships as a static, dependency-free web app and a
-progressive web app. It is one of the **Miralante** suite of
-seven sibling apps — see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite)
-below for the full list. The real product specification lives in
-[`doc/en/spec.md`](doc/en/spec.md); this README deliberately
-avoids rephrasing product decisions to keep the public
-description and the spec in lock-step.
-
-Memofun ships **zero** AI API integrations: no client-side or
-build-time call to any AI service. Every deck's content is
-written directly by the AI coding agent working in this
-repository (see `CLAUDE.md`), not fetched at runtime — this is
-non-negotiable, see [`doc/en/spec.md`](doc/en/spec.md) §2.1.
+Memofun is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
 ---
 
 ## 🎯 Goals
 
-Memofun is built to:
+- 🃏 **Lead every card with an analogy or a concrete example**, not with the term.
+- 🪶 **Stay dependency-free and zero-build**: plain HTML, CSS and JavaScript.
+- 🌐 **Stay bilingual**: Spanish is the source of truth, English keeps parity in the interface.
+- 🔒 **Keep progress on the device**: stars live in `localStorage`.
+- 📦 **Work offline** as a PWA.
+- 🚫 **Ship no AI API integration**, at build time or at run time: see
+  [`doc/en/SPEC.md`](doc/en/SPEC.md) §2.1.
 
-- 🃏 **Lead every card with an analogy or a concrete example**,
-  not with the term being defined — the learner meets the
-  concept in a familiar image first.
-- 🪶 **Stay dependency-free and zero-build** — plain HTML,
-  CSS and JavaScript, no Anki `.apkg`, no framework, no
-  bundler.
-- 🌐 **Stay bilingual end-to-end** — Spanish is the default
-  and source of truth; English keeps parity in every string
-  and every deck.
-- 🔒 **Keep progress on the user's device only** — every ⭐
-  lives in `localStorage` under the `memofun:` prefix; nothing
-  is ever uploaded.
-- 📦 **Work offline as a PWA** — install to the home screen,
-  review decks on a tablet with no signal.
-- 🚫 **Ship zero AI API integrations** — see
-  [`doc/en/spec.md`](doc/en/spec.md) §2.1 for the full
-  rationale and what was rejected.
-
-Each goal cross-references a spec section in
-[`doc/en/spec.md`](doc/en/spec.md); if a goal is not in the spec,
-either add it to the spec or drop it from this list.
+Each goal is backed by a section of [`doc/en/SPEC.md`](doc/en/SPEC.md).
 
 ---
 
 ## 👥 Audience & roles
 
-Memofun is designed for a **typical user profile** — anyone who
-wants to review a topic in short, self-contained flashcards on
-their own device, with no account and no pressure. The real
-product specification lives in [`doc/en/spec.md`](doc/en/spec.md);
-this README deliberately avoids any clinical label so the public
-description stays generic.
+Memofun is designed for the **typical user profile** (usuario/persona tipo): anyone who
+wants to review a topic in short, self-contained cards, on their own device. The three
+roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
-The project recognises three roles around the app, each with its
-own entry point:
+| Role | What they do here |
+|---|---|
+| 👤 **End user** | Opens the app and reviews the decks that are already prepared. |
+| ❤️ **Support** | Asks the coding agent for a deck, reviews it, and publishes it. See [`CONTRIBUTING.md`](CONTRIBUTING.md). |
+| 💻 **Build** | Maintains the code, reviews pull requests and deploys. Starts with [`doc/en/technical.md`](doc/en/technical.md). |
 
-| Role | Who they are | How they participate | Where they look first |
-|---|---|---|---|
-| 👤 **End user** (typical user profile) | Reviews decks that have already been prepared | Opens `index.html` and uses `tools/study/`; doesn't touch `settings/` or ask the agent for decks | The app (`index.html`) |
-| ❤️ **Support** (family, teacher) | Asks the agent to write a deck, reviews it, publishes it | Opens an issue or asks the agent in-chat; reviews the output against the checklist before publishing | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 💻 **Build** (developer) | Codes the app | Maintains the code, reviews PRs, deploys | [`technical.md`](doc/en/technical.md) |
+---
 
-See [`doc/en/roles.md`](doc/en/roles.md) for the full role description
-and the trio-vs-pair-vs-sole patterns across the apps of the suite.
+## ✨ Features
+
+- 🗂️ **Deck grid** on the home screen; pick a deck and review it.
+- 🔊 **Flashcard review**: tap to flip, arrows to move, audio on demand. No timer and no right/wrong grading.
+- ♿ **Accessibility**: large buttons, high contrast, a legible typeface, keyboard navigation, reduced motion.
+- 🌍 **Spanish and English** throughout the interface, and offline use once installed.
+
+How the app is built: [`doc/en/technical.md`](doc/en/technical.md).
 
 ---
 
 ## 📚 Project documentation (bilingual)
 
-All project documentation lives in the `doc/` folder:
+Start from this index and open the document that answers your question.
 
-| Language | Entry point |
+| I want to… | Read |
 |---|---|
-| 🇬🇧 English (this file) | [`doc/en/index.md`](doc/en/index.md) |
-| 🇪🇸 Español | [`doc/es/indice.md`](doc/es/indice.md) |
+| Understand what Memofun is and why | [`doc/en/SPEC.md`](doc/en/SPEC.md) |
+| Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
+| See how the app is built | [`doc/en/technical.md`](doc/en/technical.md) |
+| Create and publish a deck | [`doc/en/internal-creating-decks-guide.md`](doc/en/internal-creating-decks-guide.md) |
+| Create a deck with a chat AI that has no repo access | [`doc/en/chat-ai-creating-decks-guide.md`](doc/en/chat-ai-creating-decks-guide.md) |
+| Add or change a language | [`doc/en/I18N.md`](doc/en/I18N.md) |
+| Know how it is deployed | [`CI-CD.md`](CI-CD.md) |
+| Browse every document | [`doc/en/index.md`](doc/en/index.md) |
 
-| Topic | Document |
-|---|---|
-| Product, audience, accessibility rules | [`doc/en/spec.md`](doc/en/spec.md) · [`doc/es/spec.md`](doc/es/spec.md) |
-| Roles (trio / pair / sole across the suite) | [`doc/en/roles.md`](doc/en/roles.md) · [`doc/es/roles.md`](doc/es/roles.md) |
-| How to create and publish a deck | [`doc/en/internal-creating-decks-guide.md`](doc/en/internal-creating-decks-guide.md) · [`doc/es/guia-interna-crear-barajas.md`](doc/es/guia-interna-crear-barajas.md) |
-| Architecture and technical reference | [`doc/en/technical.md`](doc/en/technical.md) · [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-| Internationalization (add a language) | [`doc/en/i18n.md`](doc/en/i18n.md) · [`doc/es/i18n.md`](doc/es/i18n.md) |
-| AI agent operational workflow | `CLAUDE.md` |
+The Spanish version of every document is in `doc/es/` (index: [`doc/es/indice.md`](doc/es/indice.md)).
 
 ### 📄 Other repo documents
 
 | Document | Audience |
 |---|---|
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Anyone who wants to contribute (family, therapists, devs) |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor covenant (Contributor Covenant 2.1) |
-| `CLAUDE.md` | AI agents: operational workflow, coordination and approvals |
-| [`CI-CD.md`](CI-CD.md) | Project CI/CD and Cloudflare deployment guide |
-| Project history | Lives in `git log`; no external roadmap is maintained |
-| `config.md` | Maintainer entry point for deck authoring (per the agent contract) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Anyone who wants to contribute |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.1 |
+| [`SECURITY.md`](SECURITY.md) | How to report a security issue privately |
+| [`CLAUDE.md`](CLAUDE.md) | AI agents: operational workflow and approvals |
+| Author a deck (maintainer entry point) | `config.md` |
 
 ---
 
-## 🛠️ Preparing / Expanding content
+## 🛠️ Adding or expanding content
 
-To add a new deck (support role), nothing to install, no API key of
-any kind. Just ask the AI coding agent (Claude Code or similar)
-working on this project:
-
-> "Generate a Memofun deck for 'Docker and Containers', intermediate
-> level, 10 cards."
-
-The agent writes the cards following the rules in "Generating deck
-content" in `CLAUDE.md`, creates the `.json` in `decks/`, and adds
-the entry to `decks/manifest.json`. **Review the content** before
-considering it published (easy read, no clinical language, a fun
-tone and a curious fact — see [`doc/en/spec.md`](doc/en/spec.md) §2.5).
-
-`config.md` (at the repo root) and [`doc/curriculum/`](doc/curriculum/)
-are the project's content ingestion point: a bare `topic` lets the
-agent pick its own subtopics, or `topic` + a `# Index` section with
-your own bullet list of subtopics if you already have a syllabus and
-want the deck to follow it point by point — see the full guide at
-[`doc/en/internal-creating-decks-guide.md`](doc/en/internal-creating-decks-guide.md).
+To add a deck, ask the AI coding agent that works on this repository for it. The agent
+writes the cards under the rules in [`CLAUDE.md`](CLAUDE.md), creates the JSON file and
+adds it to `decks/manifest.json`. Review the content before publishing it. The full
+process is in [`doc/en/internal-creating-decks-guide.md`](doc/en/internal-creating-decks-guide.md).
 
 ---
 
@@ -197,126 +119,74 @@ want the deck to follow it point by point — see the full guide at
 node scripts/checks/check.js
 ```
 
-No 
-pm install` needed — the script only uses Node's standard library.
-It checks JS syntax, ES/EN parity, `sw.js` / `manifest.json` /
-`decks/manifest.json` integrity, and enforces the zero-mentions rule
-in the UI (see `CLAUDE.md`). It is the only "test" step and runs on
-every push and PR via [`.github/workflows/validate.yml`](.github/workflows/validate.yml).
-
-If you touched any file cached by `sw.js`, also bump `VERSION` in
-`sw.js` and run:
-
-```bash
-node scripts/checks/check-version-bump.js
-```
+No `npm install` is needed: the script uses only Node's standard library. If you change
+a file cached by `sw.js`, also bump `VERSION` and run
+`node scripts/checks/check-version-bump.js`. The full list of gates is in
+[`CLAUDE.md`](CLAUDE.md).
 
 ---
 
 ## ☁️ Deploying
 
-Memofun is a fully static site (HTML/CSS/JS, no build step), so it
-ships directly to **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)**
-through its built-in GitHub integration. The HTTP security headers
-live in [`_headers`](_headers), the offline fallback in
-[`sw.js`](sw.js), and the project metadata in
-[`wrangler.toml`](wrangler.toml). See [`CI-CD.md`](CI-CD.md)
-for the full runbook (rebuild, rollback, custom domain, credential
-rotation).
-
-Pull requests automatically get a preview URL on
-`*.<account-subdomain>.workers.dev` — no extra workflow is needed.
+This project is a fully static site (HTML/CSS/JS, no build step needed to run it), so it ships directly to **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)** through its built-in GitHub integration. The HTTP security headers live in [`_headers`](_headers), and the project metadata in [`wrangler.toml`](wrangler.toml). See [`CI-CD.md`](CI-CD.md) for the full runbook (rebuild, rollback, custom domain, credential rotation).
 
 ---
+
 
 ## 🛡️ Security
 
-Memofun is a fully client-side static site: no backend, no database,
-no telemetry, no AI API integration of any kind (deck content is
-written at authoring time, not at runtime). The threat model is
-essentially "what a hostile offline page could do to the same
-origin", which the browser already sandboxes. See
-[`SECURITY.md`](SECURITY.md) (or [`SECURITY.es.md`](SECURITY.es.md))
-for how to report a suspected issue privately (preferred channel:
-[`hello@apptonomia.uk`](mailto:hello@apptonomia.uk)).
+This project is a fully client-side static site: no backend, no database, no telemetry, no third-party runtime. The threat model is essentially "what a hostile offline page could do to the same origin", which the browser already sandboxes. See [`SECURITY.md`](SECURITY.md) (or [`SECURITY.es.md`](SECURITY.es.md)) for how to report a suspected issue privately.
 
 ---
+
 
 ## 📄 License
 
-Memofun ships **two** licences, one per asset kind:
+GNU AGPL v3.0 — see [`LICENSE`](LICENSE).
 
-- The **code** (HTML/CSS/JS) belongs to its contributors, under the
-  **GNU AGPL v3.0** license (see [`LICENSE`](LICENSE)).
-- **Deck content** (questions, answers) is licensed under **Creative
-  Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)**, unless a
-  specific deck states otherwise.
+The **deck content** (questions and answers) has its own licence, **CC BY-SA 4.0**, unless a deck says otherwise.
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
-Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md)
-for the workflow (and [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) for the
-Spanish version). All participants are expected to follow
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow (and [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) for the Spanish version). All participants are expected to follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ---
+
 
 ## 🧹 Housekeeping
 
-There is no 
-ode_modules` and no build artifacts in this repo. The
-`decks/concepts/` directory holds a workshop log (one short file per
-deck topic, e.g. `literatura.md`) that helps the AI agent avoid
-duplicating concepts across deck extensions — see `CLAUDE.md`
-§"Generating deck content" §7 for how it's used. It is never shipped
-to the user-facing app and needs no `VERSION` bump when it changes.
-
-To clear the local PWA cache during development, unregister the
-service worker from DevTools (`Application → Service workers →
-Unregister`) and clear site data.
+`node_modules` and build artifacts are git-ignored and never committed. To clear the local PWA cache during development, unregister the service worker from DevTools (`Application → Service workers → Unregister`) and clear site data.
 
 ---
+
 
 ## 🙏 Credits
 
-Memofun's 
-o AI in the product` rule is inherited from Apptonomia's
-`SPEC.md`. Deck content is written directly by the AI coding agent
-working on this repository (Claude Code or similar) — see
-`CLAUDE.md` §"Generating deck content" for the rules, and
-[`doc/en/spec.md`](doc/en/spec.md) §2.5 for the tone and easy-read
-requirements.
+Third-party material bundled with or loaded by this app is listed here.
 
-The `decks/curriculum/` library is built from the Spanish curricula
-of the Comunidad de Madrid and the English National Curriculum (DfE)
-and the vocational Entry Level / BTEC Level 2 routes.
+Memofun's "no AI in the product" rule is inherited from Apptonomia's
+[`SPEC.md`](../apptonomia/doc/en/SPEC.md). Deck content is written by the AI coding
+agent that works on this repository, under the rules in [`CLAUDE.md`](CLAUDE.md) and the
+tone and easy-read requirements in [`doc/en/SPEC.md`](doc/en/SPEC.md) §2.5. The
+curriculum library in `doc/curriculum/` is built from the Spanish curricula of the
+Comunidad de Madrid and the English National Curriculum (DfE), and the vocational
+Entry Level and BTEC Level 2 routes.
 
 ---
 
----
 ## 🌐 The Miralante suite — projects in the suite
 
-Memofun is one of **seven apps** in the **Miralante** suite, sharing
-the same author, the same accessibility-first / no-backend philosophy
-and the same deploy story. Apptonomia, on top of being an app itself,
-also acts as the **landing portal** that introduces the whole suite.
-None of the seven repos is the "main" one — they are peers; this is
-just the original product this group grew out of.
+This app is one of **seven apps** in the **Miralante** suite. Apptonomia is the portal that introduces the suite; the apps are peers, each with its own repository.
 
 | Project | What it is | Repository |
 |---|---|---|
-| **Apptonomia** *(portal — landing only, no app)* | Landing page that introduces the Miralante suite (not a runtime app) | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
+| **Apptonomia** *(portal — landing only, no app)* | Landing page that introduces the Miralante suite | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
 | [Calculia](https://calculia.apptonomia.uk/) | Math and logical reasoning | [github.com/miralante/calculia](https://github.com/miralante/calculia) |
 | [Ludia](https://ludia.apptonomia.uk/) | Adapted games with rules, exercises and matches | [github.com/miralante/ludia](https://github.com/miralante/ludia) |
-| [Memofun](https://memofun.apptonomia.uk/) | Flashcards built around meaningful learning | [github.com/miralante/memofun](https://github.com/miralante/memofun) |
+| **Memofun** *(this repo)* | Flashcards built around meaningful learning | [github.com/miralante/memofun](https://github.com/miralante/memofun) |
 | [Okeymoney](https://okeymoney.apptonomia.uk/) | Personal finance and everyday autonomy | [github.com/miralante/okeymoney](https://github.com/miralante/okeymoney) |
 | [Routime](https://routime.apptonomia.uk/) | Activities for routines and daily-life skills | [github.com/miralante/routime](https://github.com/miralante/routime) |
 | [Sinonimia](https://sinonimia.apptonomia.uk/) | Easy-read dictionary | [github.com/miralante/sinonimia](https://github.com/miralante/sinonimia) |
 | [Teclatlon](https://teclatlon.apptonomia.uk/) | Touch-typing with a physical keyboard | [github.com/miralante/teclatlon](https://github.com/miralante/teclatlon) |
-
-The suite-wide CI/CD matrix lives in Apptonomia's `CI-CD.md`. This project uses Cloudflare Workers with static assets; see its [`CI-CD.md`](CI-CD.md) for configuration, deployment, and recovery.
-
-
-
