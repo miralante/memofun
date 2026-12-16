@@ -52,9 +52,7 @@ Each goal is backed by a section of [`doc/en/SPEC.md`](doc/en/SPEC.md).
 
 ## 👥 Audience & roles
 
-Memofun is designed for the **typical user profile** (usuario/persona tipo): anyone who
-wants to review a topic in short, self-contained cards, on their own device. The three
-roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
+Memofun is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to review a topic in short, self-contained cards, on their own device. The three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
 | Role | What they do here |
 |---|---|
