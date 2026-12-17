@@ -919,12 +919,6 @@
     }
   }
 
-  function paintLanguageSelector() {
-    var el;
-    el = document.getElementById('lang-es'); if (el) el.setAttribute('aria-pressed', String(App.i18n.locale() === 'es'));
-    el = document.getElementById('lang-en'); if (el) el.setAttribute('aria-pressed', String(App.i18n.locale() === 'en'));
-  }
-  paintLanguageSelector();
 
   var starsTotalEl = document.getElementById('stars-total');
   var starsTotal = App.storage.totalStars();
