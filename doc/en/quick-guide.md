@@ -77,7 +77,7 @@ count. **Stars never decrease** — there is no punishment mechanic.
 ## 7. Changing language
 
 Open the language menu from the header (globe icon 🌐). Available:
-**Spanish (default)** and **English**. See [`I18N.md`](I18N.md) for
+**Spanish (default)** and **English**. See [`i18n.md`](i18n.md) for
 how to add a new locale.
 
 ## 8. Personal settings

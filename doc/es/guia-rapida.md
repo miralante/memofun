@@ -84,7 +84,7 @@ mecánica de castigo.
 
 Abre el ⚙️ de la cabecera: el idioma está en la primera fila del cajón.
 Disponibles: **Español (predeterminado)** e **Inglés**. Consulta
-[`I18N.md`](I18N.md) para ver cómo añadir un nuevo idioma.
+[`i18n.md`](i18n.md) para ver cómo añadir un nuevo idioma.
 
 ## 8. Ajustes personales
 

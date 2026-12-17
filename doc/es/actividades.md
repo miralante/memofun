@@ -78,7 +78,7 @@ paso a paso completa vive en
    [`tecnico.md`](tecnico.md) §6.
 3. **Revisa cada tarjeta** antes de publicar: cada una debe tener
    una pista clara (anverso), una respuesta de una frase (reverso)
-   y cumplir las reglas de lectura fácil de [`I18N.md`](I18N.md)
+   y cumplir las reglas de lectura fácil de [`i18n.md`](i18n.md)
    §3.
 4. **Publica** ejecutando el check estándar del proyecto
    (`node scripts/checks/check.js`) y abriendo un PR.

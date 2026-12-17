@@ -77,7 +77,7 @@ This is the **support role**'s task. The full workflow lives in
    The card should ask "when would you see this?" or "what is this
    an example of?", never "what is the definition of X?".
 3. **Write the back as a single sentence** in everyday vocabulary,
-   following the easy-read rules in [`I18N.md`](I18N.md) §3.
+   following the easy-read rules in [`i18n.md`](i18n.md) §3.
 4. **Review the deck aloud** with the learner (or a colleague who is
    the learner) before publishing. A card that confuses the reviewer
    will confuse the learner.

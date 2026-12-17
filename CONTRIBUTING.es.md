@@ -79,7 +79,7 @@ hermano coherente.
 | Añadir una nueva baraja | Sigue [`doc/es/guia-interna-crear-barajas.md`](doc/es/guia-interna-crear-barajas.md). |
 | Corregir o mejorar una baraja existente | Edita el `.json` directamente, o pide al agente que la regenere. |
 | Tocar código (HTML/CSS/JS) | Sigue el flujo de GitHub de arriba. Lee primero [`doc/es/tecnico.md`](doc/es/tecnico.md). |
-| Traducir la UI a un nuevo idioma | Sigue la guía en [`doc/es/I18N.md`](doc/es/I18N.md). |
+| Traducir la UI a un nuevo idioma | Sigue la guía en [`doc/es/i18n.md`](doc/es/i18n.md). |
 | Reportar una tarjeta cuya `image` no encaja | Abre un issue nombrando la baraja, la tarjeta y el problema. |
 
 ---
@@ -96,7 +96,7 @@ hermano coherente.
 
 ### Nuevo idioma
 
-Consulta el `doc/es/I18N.md` para el paso a paso completo. Añadir un
+Consulta el `doc/es/i18n.md` para el paso a paso completo. Añadir un
 idioma **no requiere cambios** en el bootstrap ni en el código de la
 app.
 

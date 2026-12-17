@@ -297,5 +297,5 @@ These rules apply to **every** deck and are **never** broken
   [`creating-elements-guide.md`](creating-elements-guide.md).
 - AI-assisted deck creation: entry point at
   [`ai-creating-decks-guide.md`](ai-creating-decks-guide.md).
-- Languages: [`I18N.md`](I18N.md).
+- Languages: [`i18n.md`](i18n.md).
 - For families and teachers: [`team.md`](team.md).

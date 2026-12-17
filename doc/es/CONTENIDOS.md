@@ -301,5 +301,5 @@ Estas reglas se aplican a **toda** baraja y **nunca** se rompen
   [`guia-crear-elementos.md`](guia-crear-elementos.md).
 - Creación de barajas con IA: punto de entrada en
   [`guia-ia-crear-barajas.md`](guia-ia-crear-barajas.md).
-- Idiomas: [`I18N.md`](I18N.md).
+- Idiomas: [`i18n.md`](i18n.md).
 - Para familias y docentes: [`equipo.md`](equipo.md).

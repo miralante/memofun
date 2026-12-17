@@ -82,7 +82,7 @@ Esta es la tarea del **rol de apoyo**. El flujo completo vive en
    de X?".
 3. **Escribe el reverso en una sola frase** con vocabulario
    cotidiano, siguiendo las reglas de lectura fácil de
-   [`I18N.md`](I18N.md) §3.
+   [`i18n.md`](i18n.md) §3.
 4. **Revisa la baraja en voz alta** con la persona (o con un
    compañero que haga de persona) antes de publicar. Una tarjeta
    que confunde a quien revisa confundirá a quien estudia.

@@ -446,7 +446,7 @@ Rules:
 
 ## 6. Internationalization
 
-See [`I18N.md`](I18N.md). Summary: `es` is the source of truth, `en`
+See [`i18n.md`](i18n.md). Summary: `es` is the source of truth, `en`
 must keep parity. `App.i18n.register()` from each `strings.<locale>.js`.
 
 ## 7. Deployment
@@ -575,7 +575,7 @@ in this file is project-specific and stays there.
 
 > **Source of truth for product rules** in this repo:
 > [`spec.md`](spec.md).
-> **Source of truth for i18n**: [`I18N.md`](I18N.md).
+> **Source of truth for i18n**: [`i18n.md`](i18n.md).
 > This section does **not** redefine those; it codifies the
 > pattern they all share.
 
@@ -908,7 +908,7 @@ incomplete until **every** file in this list is updated:
    the script still passes after the locale is added.
 
 The full step-by-step recipe (with example code) is in
-[`I18N.md`](I18N.md).
+[`i18n.md`](i18n.md).
 
 ### 10.5 What is **forbidden** (across the suite)
 
@@ -998,7 +998,7 @@ in one repo, mirror it across the others in the same PR.
 
 - §2 above — Teclatlon-specific recipes and contracts that
   build on this pattern.
-- [`I18N.md`](I18N.md) — how to add a new language while keeping
+- [`i18n.md`](i18n.md) — how to add a new language while keeping
   the i18n invariants intact.
 - [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
   contracts at the Cloudflare Workers level.

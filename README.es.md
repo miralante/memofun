@@ -84,7 +84,7 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 | Ver cómo está construida la app | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Crear y publicar una baraja | [`doc/es/guia-interna-crear-barajas.md`](doc/es/guia-interna-crear-barajas.md) |
 | Crear una baraja con una IA de chat sin acceso al repo | [`doc/es/guia-chat-ia-crear-barajas.md`](doc/es/guia-chat-ia-crear-barajas.md) |
-| Añadir o cambiar un idioma | [`doc/es/I18N.md`](doc/es/I18N.md) |
+| Añadir o cambiar un idioma | [`doc/es/i18n.md`](doc/es/i18n.md) |
 | Saber cómo se despliega | [`CI-CD.md`](CI-CD.md) |
 | Ver todos los documentos | [`doc/es/indice.md`](doc/es/indice.md) |
 

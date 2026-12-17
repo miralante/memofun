@@ -84,7 +84,7 @@ Start from this index and open the document that answers your question.
 | See how the app is built | [`doc/en/technical.md`](doc/en/technical.md) |
 | Create and publish a deck | [`doc/en/internal-creating-decks-guide.md`](doc/en/internal-creating-decks-guide.md) |
 | Create a deck with a chat AI that has no repo access | [`doc/en/chat-ai-creating-decks-guide.md`](doc/en/chat-ai-creating-decks-guide.md) |
-| Add or change a language | [`doc/en/I18N.md`](doc/en/I18N.md) |
+| Add or change a language | [`doc/en/i18n.md`](doc/en/i18n.md) |
 | Know how it is deployed | [`CI-CD.md`](CI-CD.md) |
 | Browse every document | [`doc/en/index.md`](doc/en/index.md) |
 

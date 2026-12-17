@@ -74,7 +74,7 @@ guide lives in [`internal-creating-decks-guide.md`](internal-creating-decks-guid
    [`technical.md`](technical.md) §6.
 3. **Review every card** before publishing: each one must have a
    clear clue (front), a one-sentence answer (back), and pass the
-   "easy-read" rules in [`I18N.md`](I18N.md) §3.
+   "easy-read" rules in [`i18n.md`](i18n.md) §3.
 4. **Publish** by running the project's standard check
    (`node scripts/checks/check.js`) and opening a PR.
 

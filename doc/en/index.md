@@ -56,7 +56,7 @@ doc/
 | [`ai-creating-decks-guide.md`](ai-creating-decks-guide.md) | Entry point: which guide to follow depending on whether your AI (Cowork, Cursor, ChatGPT…) has repo access or not. |
 | [`internal-creating-decks-guide.md`](internal-creating-decks-guide.md) | Step-by-step guide to generating and publishing a new deck with an AI that has repo access (support role, no code involved). |
 | [`chat-ai-creating-decks-guide.md`](chat-ai-creating-decks-guide.md) | Same, but with a standalone AI chat (ChatGPT, Claude.ai…) that has no access to the repository. |
-| [`I18N.md`](I18N.md) | How the Spanish/English UI works and how to add strings or languages. |
+| [`i18n.md`](i18n.md) | How the Spanish/English UI works and how to add strings or languages. |
 | [`../../CI-CD.md`](../../CI-CD.md) | Cloudflare Workers deployment. |
 | [`../../CLAUDE.md`](../../CLAUDE.md) | Rules for AI agents working in this repo. |
 | [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md) | How to contribute code or content. |
