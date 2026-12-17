@@ -172,7 +172,7 @@ function buildHeader() {
 <header class="app-header suite-header container container-wide">
   <div class="suite-brand app-hero">
     <div class="hero-mark" aria-hidden="true">
-      <img class="hero-mark-front" src="../assets/img/icono.svg" alt="" width="44" height="44">
+      <img class="hero-mark-front" src="../assets/img/logo.svg" alt="" width="44" height="44">
       <span class="hero-mark-back">⭐</span>
     </div>
     <div class="suite-brand-copy">

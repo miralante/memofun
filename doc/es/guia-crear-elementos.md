@@ -50,7 +50,7 @@ un "por qué importa". La tarjeta pide a quien estudia que
 **recuerde** el concepto, no que lo **recite**.
 
 Esto forma parte de la regla de "aprendizaje significativo" del
-producto (ver [`SPEC.md`](SPEC.md) §1). Una tarjeta que incumple
+producto (ver [`spec.md`](spec.md) §1). Una tarjeta que incumple
 esta regla se rechaza en revisión, por muy correcto que sea su
 reverso.
 
@@ -201,5 +201,5 @@ con un chat de IA suelto, en
 - Creación de barajas con chat de IA:
   [`guia-chat-ia-crear-barajas.md`](guia-chat-ia-crear-barajas.md).
 - Receta técnica: [`tecnico.md`](tecnico.md) §6.
-- Reglas innegociables del producto: [`SPEC.md`](SPEC.md).
+- Reglas innegociables del producto: [`spec.md`](spec.md).
 - Catálogo de barajas: [`actividades.md`](actividades.md).

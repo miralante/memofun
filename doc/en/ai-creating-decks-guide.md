@@ -69,7 +69,7 @@ with access) by hand.
 
 Memofun never calls any AI from `index.html`, `app.js`,
 `tools/study/`, `settings/`, or any script under `scripts/` — see
-[`SPEC.md`](SPEC.md) §2.1. Everything described here happens
+[`spec.md`](spec.md) §2.1. Everything described here happens
 **before** anything gets published: a person, using a tool external
 to the product, prepares content that then gets reviewed and saved as
 plain text in `decks/`. It doesn't matter whether that tool is an
@@ -86,7 +86,7 @@ it ever connect to the app that the person studying actually uses.
   both guides draw from.
 - [`technical.md`](technical.md) §3-4 — deck and `manifest.json`
   format.
-- [`SPEC.md`](SPEC.md) §2.1 — why there's no generative AI in the
+- [`spec.md`](spec.md) §2.1 — why there's no generative AI in the
   product, and why this flow doesn't contradict that.
 
 🌐 Versión en español: [`../es/guia-ia-crear-barajas.md`](../es/guia-ia-crear-barajas.md)

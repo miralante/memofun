@@ -3,7 +3,7 @@
    Exposes window.App.storage.get(key) / .set(key, data) / .remove(key) /
    .clearAll(). Internal prefix: 'memofun:'. No personal data, no accounts.
 
-   Progress contract (SPEC.md §2.2 and §2.6): stars live only in
+   Progress contract (spec.md §2.2 and §2.6): stars live only in
    sessionStorage, for the session in which the person studies. They are
    never written to localStorage, so a returning visit starts at zero and
    the product gives no permanent score as an excuse not to come back.
@@ -109,7 +109,7 @@
   /** Marks a deck as completed at least once (kept on the device) and
       earns one star for this session. A deck gives its star once per
       session, so repeating it in the same visit does not inflate the
-      count (SPEC.md §2.2). Stars are never written to localStorage. */
+      count (spec.md §2.2). Stars are never written to localStorage. */
   function completeDeck(deckId) {
     var session = readSession();
     session.stars = session.stars || 0;

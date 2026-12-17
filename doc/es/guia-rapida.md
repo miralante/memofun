@@ -107,7 +107,7 @@ esos apartados aplican idénticamente a Memofun.
 
 ## 11. Más ayuda
 
-- Producto: [`SPEC.md`](SPEC.md).
+- Producto: [`spec.md`](spec.md).
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de barajas: [`actividades.md`](actividades.md).
 - Para familias y docentes: [`equipo.md`](equipo.md).

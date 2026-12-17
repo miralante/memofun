@@ -1,4 +1,4 @@
-# SPEC.md — Product definition
+# spec.md — Product definition
 
 > **This document defines WHAT Memofun is, WHO it's for, and why.**
 > For the HOW (architecture, files, accessibility rules), see

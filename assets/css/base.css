@@ -49,7 +49,7 @@ a { color: var(--accent); }
 
 img { max-width: 100%; display: block; }
 
-/* ---------- Visible focus, never removed (SPEC.md accessibility rules) ---------- */
+/* ---------- Visible focus, never removed (spec.md accessibility rules) ---------- */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;

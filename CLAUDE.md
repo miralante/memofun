@@ -80,7 +80,7 @@ location.
 
 | Topic | Canonical source |
 |---|---|
-| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/SPEC.md`](doc/en/SPEC.md) ↔ [`doc/es/SPEC.md`](doc/es/SPEC.md) |
+| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
 | Project roles (user, support, build) and who reads what first | *(user, support, build) and who reads what first (Memofun: persona usuaria / apoyo / construcción)* [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
 | Architecture, structure, APIs, tests, deploy | *(structure, activity anatomy, APIs, contracts, tests, deploy (Memofun: file-by-file, accessibility rules))* [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Internationalization | [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) |
@@ -90,7 +90,7 @@ location.
 
 #### What this is
 
-Memofun is a static, dependency-free flashcard study app built around meaningful learning: every card gives a real-life clue and asks the learner to recall the concept itself, never a dictionary definition recited back. See [`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md)) for the full product definition — audience, accessibility rules and the deck content policy. It is the source of truth, not this file.
+Memofun is a static, dependency-free flashcard study app built around meaningful learning: every card gives a real-life clue and asks the learner to recall the concept itself, never a dictionary definition recited back. See [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)) for the full product definition — audience, accessibility rules and the deck content policy. It is the source of truth, not this file.
 
 ## Scripts layout (suite-wide)
 
@@ -145,7 +145,7 @@ belongs to the in-flight work before adding new changes.
 
 1. Classify the task with the canonical-sources table in §A.1.
 2. Read the relevant sections and the affected code files.
-3. For UI, content, or activities, always check `SPEC.md` §3–§4 and
+3. For UI, content, or activities, always check `spec.md` §3–§4 and
    `technical.md` §5.
 4. Closed project plan lives in `git log`. The canonical doc to use
    depends on the topic, not on an external roadmap.
@@ -359,7 +359,6 @@ Every app follows the same general rewards policy; only what is rewarded and the
 | Doc index | [`doc/en/index.md`](doc/en/index.md) ↔ [`doc/es/indice.md`](doc/es/indice.md) |
 | Quick guide | [`doc/en/quick-guide.md`](doc/en/quick-guide.md) ↔ [`doc/es/guia-rapida.md`](doc/es/guia-rapida.md) |
 
-Rules that only this app has. Keep them short: a long procedure or ruleset moves to the technical or internal guide, in both languages (§A.4).
 
 ### Shared components (this app)
 
@@ -397,13 +396,13 @@ The `install` handler re-precaches only when `VERSION` changes, so a cached file
 
 ### Public-facing wording (this app)
 
-The literal phrase **"WCAG AA minimum, AAA whenever possible"** lives in `doc/en/SPEC.md` §3.6 / §5 (mirror in `doc/es/SPEC.md`).
+The literal phrase **"WCAG AA minimum, AAA whenever possible"** lives in `doc/en/spec.md` §3.6 / §5 (mirror in `doc/es/spec.md`).
 
 Where each term is allowed:
 
-- **"Discapacidad intelectual"** / **"intellectual disability"**: internal docs only (`CLAUDE.md`, `doc/<lang>/SPEC.md`, `technical.md` / `tecnico.md`, `roles.md`, `CONTRIBUTING.md`, `CONTRIBUTING.es.md`, `scripts/`). Forbidden in any public-facing surface, README, talk, press note or marketing material.
+- **"Discapacidad intelectual"** / **"intellectual disability"**: internal docs only (`CLAUDE.md`, `doc/<lang>/spec.md`, `technical.md` / `tecnico.md`, `roles.md`, `CONTRIBUTING.md`, `CONTRIBUTING.es.md`, `scripts/`). Forbidden in any public-facing surface, README, talk, press note or marketing material.
 - **"Usuario/persona tipo"**: public surfaces only (`README.md`, `README.es.md`, talks, social copy, press notes, marketing, and contributor-facing docs that double as public description, such as `CONTRIBUTING.md`).
-- The euphemism does **not** apply to the app's own UI: the zero-mention rule (`doc/en/SPEC.md` §3.4 / `doc/es/SPEC.md` §3.4) forbids any mention, including "usuario/persona tipo", in `index.html`, `app.js`, `strings.<locale>.js`, `assets/js/i18n.js`, `legal/*.html`, and so on.
+- The euphemism does **not** apply to the app's own UI: the zero-mention rule (`doc/en/spec.md` §3.4 / `doc/es/spec.md` §3.4) forbids any mention, including "usuario/persona tipo", in `index.html`, `app.js`, `strings.<locale>.js`, `assets/js/i18n.js`, `legal/*.html`, and so on.
 
 Rationale: maintainer docs describe the project's real purpose so contributors can serve it. Public surfaces describe the audience generically without publicly naming a clinical group.
 
@@ -417,7 +416,7 @@ Cloudflare's limit is per published file. Memofun's independently fetched `decks
 
 ### No generative AI in the shipped product
 
-Memofun's public site makes **zero** calls to any AI service, and the codebase contains **zero API integrations of any kind**: no API key, no `fetch` to an external AI endpoint, anywhere in this repo. This is a direct requirement inherited from Apptonomia's `SPEC.md` (determinism, accessibility, predictability for the end user; also "sin coste, sin cuenta"). Deck content is written directly by the AI coding agent working in this repository (see "Generating deck content") and is never fetched at runtime by `index.html`, `app.js` or `tools/study/`, nor by a script that calls an external AI API with a key. Do not add a client-side or build-time call to Gemini or any other AI API, even behind a flag or a "for teachers" label. See `doc/en/SPEC.md` §2.1 for the reasoning and for what was explicitly rejected (an earlier version did call the Gemini REST API from a script; it was removed on purpose). If a task seems to require an API call, stop and raise it with the user.
+Memofun's public site makes **zero** calls to any AI service, and the codebase contains **zero API integrations of any kind**: no API key, no `fetch` to an external AI endpoint, anywhere in this repo. This is a direct requirement inherited from Apptonomia's `spec.md` (determinism, accessibility, predictability for the end user; also "sin coste, sin cuenta"). Deck content is written directly by the AI coding agent working in this repository (see "Generating deck content") and is never fetched at runtime by `index.html`, `app.js` or `tools/study/`, nor by a script that calls an external AI API with a key. Do not add a client-side or build-time call to Gemini or any other AI API, even behind a flag or a "for teachers" label. See `doc/en/spec.md` §2.1 for the reasoning and for what was explicitly rejected (an earlier version did call the Gemini REST API from a script; it was removed on purpose). If a task seems to require an API call, stop and raise it with the user.
 
 This rule is about **AI** services. `scripts/content/buscar-imagen.js` calls the Openverse image-bank API, but only at content-authoring time, from a Node script no end user runs. The image it finds is downloaded once and shipped as a plain static file; nothing in `index.html`, `app.js` or `tools/study/` fetches anything from an external host.
 
@@ -431,7 +430,7 @@ The full ruleset (card format, the numbered steps, images and the FPB-SA1 rule) 
 
 ### Vanilla only: no dependencies, no Anki format
 
-The whole project is plain HTML/CSS/JS, and plain Node.js for the `scripts/` tooling (parsing and structural checks only, no AI calls). No frameworks, no bundler, no npm or pip packages. Decks are Memofun's own JSON format (`doc/en/technical.md` §3), not Anki's `.apkg`: a deliberate simplification (see `doc/en/SPEC.md` §2.9) to drop Python and any ZIP/SQLite-reading library from the stack. Do not reintroduce a build step, a package manager or the Anki format without raising it with the user first.
+The whole project is plain HTML/CSS/JS, and plain Node.js for the `scripts/` tooling (parsing and structural checks only, no AI calls). No frameworks, no bundler, no npm or pip packages. Decks are Memofun's own JSON format (`doc/en/technical.md` §3), not Anki's `.apkg`: a deliberate simplification (see `doc/en/spec.md` §2.9) to drop Python and any ZIP/SQLite-reading library from the stack. Do not reintroduce a build step, a package manager or the Anki format without raising it with the user first.
 
 ### Housekeeping scripts
 

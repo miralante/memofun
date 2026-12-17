@@ -23,7 +23,7 @@ Use this document as the **workbook for Memofun**: when a new
 deck is proposed, when content is reviewed, or when coverage of a
 syllabus needs to be balanced, this is the document to read first.
 
-> **Source of truth for product rules**: [`SPEC.md`](SPEC.md).
+> **Source of truth for product rules**: [`spec.md`](spec.md).
 > **Source of truth for pedagogy**:
 > [`creating-elements-guide.md`](creating-elements-guide.md).
 > This document does **not** redefine rules; it indexes the content
@@ -214,7 +214,7 @@ learner already knows. The card asks the learner to **recall** the
 concept, not to **recite** it. This is the project's most
 distinctive rule (see
 [`creating-elements-guide.md`](creating-elements-guide.md) §2.2
-and [`SPEC.md`](SPEC.md) §1).
+and [`spec.md`](spec.md) §1).
 
 Examples:
 
@@ -231,13 +231,13 @@ card and more than one deck for the same topic/course.
 Sometimes literally (nearly the same question, to consolidate
 memory); sometimes varied (the same idea with a different example
 or angle). Repetition is **reinforcement**, not a flaw
-(see [`SPEC.md`](SPEC.md) §1.3).
+(see [`spec.md`](spec.md) §1.3).
 
 ### 3.3 Easy-read cards
 
 Every card follows UNE 153101 — short sentences, one idea per
 sentence, everyday vocabulary, no clinical jargon in what the
-learner reads (see [`SPEC.md`](SPEC.md) §3 and the suite rule in
+learner reads (see [`spec.md`](spec.md) §3 and the suite rule in
 the root [`CLAUDE.md`](CLAUDE.md) §"UNE 153101 reference").
 
 ### 3.4 The Socratic hint ladder
@@ -272,11 +272,11 @@ A "good" Memofun deck obeys these rules (full rationale in
 ## 5. Restrictions and forbidden content
 
 These rules apply to **every** deck and are **never** broken
-(full rationale in [`SPEC.md`](SPEC.md) §2 and §3):
+(full rationale in [`spec.md`](spec.md) §2 and §3):
 
 - **No generative AI in the product** — decks are reviewed and
   curated by the support role; the runtime never calls an LLM
-  (see [`SPEC.md`](SPEC.md) §2.1).
+  (see [`spec.md`](spec.md) §2.1).
 - **No timers, no score, no punishment** — feedback is
   encouragement, not "wrong".
 - **No clinical labels** about the learner (intellectual
@@ -290,7 +290,7 @@ These rules apply to **every** deck and are **never** broken
 
 ## 6. See also
 
-- Product: [`SPEC.md`](SPEC.md).
+- Product: [`spec.md`](spec.md).
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long):

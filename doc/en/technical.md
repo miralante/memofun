@@ -1,6 +1,6 @@
 # technical.md — Architecture
 
-Product scope, audience and product rules live in [`SPEC.md`](SPEC.md). This
+Product scope, audience and product rules live in [`spec.md`](spec.md). This
 document is the canonical source for technical and implementation decisions.
 
 ## 1. Overview
@@ -48,7 +48,7 @@ Single `window.App` namespace, loaded in this order on every page:
 - **`App.utils`**: `$`, `$$`, `reducedMotion()`, `uid()`, `escapeHtml()`, `downloadBlob()`, `registerServiceWorker(path)` — registers the SW and, only on an actual update (not the first-ever install), reloads the page once the new version takes control, instead of leaving the open tab silently stale until someone thinks to hard-refresh.
 - **`App.i18n`**: `t(key)`, `pick(key)` (random phrase from an array, for feedback), `register(dict, locale)`, `setLocale(locale)`, `apply(root)` (applies `data-i18n`/`data-i18n-aria`/`data-i18n-meta`).
 - **`App.tts`**: `speak(text, [onEnd])` — Web Speech API, on demand only.
-- **`App.storage`**: `get/set/remove/clearAll(key)` over `localStorage`, `memofun:` prefix; `completeDeck(id)` implements the progress contract (SPEC.md §2.6).
+- **`App.storage`**: `get/set/remove/clearAll(key)` over `localStorage`, `memofun:` prefix; `completeDeck(id)` implements the progress contract (spec.md §2.6).
 - **`App.feedback`**: `success(zone)`, `encourage(zone)`, `celebrate(message, after)` — Web Audio, no sound files.
 - **`App.decks`**: `readFile(file)` / `readUrl(url)` → `Promise<{topic, level, idioma, tarjetas}>`. Reads the JSON directly with `fetch`/`File.text()` — no ZIP, no SQLite/WASM, no external library at all.
 
@@ -114,7 +114,7 @@ the explanation:
   hotlink to an external host. Images are downloaded once at
   content-authoring time and shipped like any other static asset, so
   the site keeps making zero runtime calls to any external service
-  (`SPEC.md` §2.1) and the image still works offline once cached (the
+  (`spec.md` §2.1) and the image still works offline once cached (the
   generic `fetch` handler in `sw.js` caches it on first view, same as
   a deck's own JSON — no `FILES` entry needed per image).
 - `alt`: plain description of what the image actually shows, in the
@@ -442,7 +442,7 @@ Rules:
 11. Progress only ever adds up: see `App.storage.completeDeck` contract.
 12. Focus always visible (`:focus-visible` in `base.css`, never removed).
 13. No generative AI, no third-party libraries, and no unsolicited
-    network calls in the public product — see `SPEC.md` §2.1.
+    network calls in the public product — see `spec.md` §2.1.
 
 ## 6. Internationalization
 
@@ -574,7 +574,7 @@ applied to every repo. A change to a project's other sections
 in this file is project-specific and stays there.
 
 > **Source of truth for product rules** in this repo:
-> [`SPEC.md`](SPEC.md).
+> [`spec.md`](spec.md).
 > **Source of truth for i18n**: [`I18N.md`](I18N.md).
 > This section does **not** redefine those; it codifies the
 > pattern they all share.
@@ -682,7 +682,7 @@ the **template**; deviations are called out where they apply.
       <div class="suite-controls">
         <div id="locale-picker"></div>
       </div>
-      <img src="../assets/img/icon.svg" alt="" width="80" height="80"
+      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
       <p class="lema" data-i18n="tagline">…</p>
@@ -857,7 +857,7 @@ var FILES = [
   './assets/js/tts.js',
   './assets/js/storage.js',
   './assets/js/feedback.js',
-  './assets/img/icon.svg'
+  './assets/img/logo.svg'
 ];
 ```
 
@@ -1002,7 +1002,7 @@ in one repo, mirror it across the others in the same PR.
   the i18n invariants intact.
 - [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
   contracts at the Cloudflare Workers level.
-- [`SPEC.md`](SPEC.md) §"Mandatory rule" — the accessibility and
+- [`spec.md`](spec.md) §"Mandatory rule" — the accessibility and
   no-clinical-mention invariants every page must respect.
 
 ---

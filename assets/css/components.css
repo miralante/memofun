@@ -449,7 +449,7 @@
 }
 
 /* ---------- Progress bar — informational only, never a countdown or a
-   pressure device (SPEC.md §2.3: no timers). ---------- */
+   pressure device (spec.md §2.3: no timers). ---------- */
 
 .progress-row {
   display: flex;
@@ -682,7 +682,7 @@
 }
 
 /* ---------- End screen (persistent — no auto-redirect, the person
-   decides when to leave: SPEC.md §2.7 autonomy) ---------- */
+   decides when to leave: spec.md §2.7 autonomy) ---------- */
 
 .end-screen {
   text-align: center;

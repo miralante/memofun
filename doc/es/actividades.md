@@ -10,7 +10,7 @@ baraja que el rol de apoyo haya preparado y publicado previamente.
 
 > La descripción canónica del producto (audiencia, regla de "sin IA
 > generativa en el producto", flujo del rol de apoyo) está en
-> [`SPEC.md`](SPEC.md). El formato del fichero de baraja y la cadena
+> [`spec.md`](spec.md). El formato del fichero de baraja y la cadena
 > de renderizado están en [`tecnico.md`](tecnico.md).
 
 ---

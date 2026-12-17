@@ -5,10 +5,10 @@
    sequence, not from a shuffle — so there is no order picker (the old
    Normal/Aleatorio/Inverso row was removed on purpose, see
    doc/es/spec.md §2.2). No timers, no right/wrong grading — finishing a
-   full pass earns one star (SPEC.md §2.2/§2.6: praise-only, progress
+   full pass earns one star (spec.md §2.2/§2.6: praise-only, progress
    only ever adds up). Ends on a persistent screen (not an
    auto-redirect): the person decides when to leave, matching
-   Apptonomia's activity contract and SPEC.md §2.8. */
+   Apptonomia's activity contract and spec.md §2.8. */
 (function () {
   'use strict';
 

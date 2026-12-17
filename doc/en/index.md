@@ -50,7 +50,7 @@ doc/
 | Document | What it's for |
 |---|---|
 | 👤 [`README.md`](README.md) | **Start here** — easy-read intro for end users and families: what Memofun is, key features, how to start, what ships out of the box. |
-| [`SPEC.md`](SPEC.md) | What Memofun is, who it's for, and the non-negotiable rules (including "no generative AI in the product"). |
+| [`spec.md`](spec.md) | What Memofun is, who it's for, and the non-negotiable rules (including "no generative AI in the product"). |
 | [`roles.md`](roles.md) | The project's three roles and where each one starts. |
 | [`technical.md`](technical.md) | Architecture, shared JS modules, deck file format, accessibility rules. |
 | [`ai-creating-decks-guide.md`](ai-creating-decks-guide.md) | Entry point: which guide to follow depending on whether your AI (Cowork, Cursor, ChatGPT…) has repo access or not. |

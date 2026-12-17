@@ -49,7 +49,7 @@ already knows: an everyday analogy, a concrete example, or a
 concept, not to **recite** it.
 
 This is part of the product's "meaningful learning" rule (see
-[`SPEC.md`](SPEC.md) §1). A card that fails this rule is rejected
+[`spec.md`](spec.md) §1). A card that fails this rule is rejected
 at review time, no matter how accurate the back is.
 
 ### 2.3 The anchor: the word that brings the term back
@@ -190,5 +190,5 @@ with a chat-only AI, in
 - Chat AI-assisted deck creation:
   [`chat-ai-creating-decks-guide.md`](chat-ai-creating-decks-guide.md).
 - Technical recipe: [`technical.md`](technical.md) §6.
-- Product non-negotiables: [`SPEC.md`](SPEC.md).
+- Product non-negotiables: [`spec.md`](spec.md).
 - Deck catalogue: [`activities.md`](activities.md).

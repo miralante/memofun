@@ -9,7 +9,7 @@ deck the support role has already prepared and published.
 
 > Canonical product description (audience, "no generative AI in the
 > product" rule, the support role's workflow) lives in
-> [`SPEC.md`](SPEC.md). The deck file format and the rendering
+> [`spec.md`](spec.md). The deck file format and the rendering
 > pipeline are in [`technical.md`](technical.md).
 
 ---

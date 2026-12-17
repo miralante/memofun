@@ -1,7 +1,7 @@
 # tecnico.md — Arquitectura
 
 El alcance, la audiencia y las reglas de producto están en
-[`SPEC.md`](SPEC.md). Este documento es la fuente canónica de las decisiones
+[`spec.md`](spec.md). Este documento es la fuente canónica de las decisiones
 técnicas y de implementación.
 
 ## 1. Visión general
@@ -51,7 +51,7 @@ página.
 - **`App.utils`**: `$`, `$$`, `reducedMotion()`, `uid()`, `escapeHtml()`, `downloadBlob()`, `registerServiceWorker(path)` — registra el SW y, solo si es una actualización real (no la primera instalación), recarga la página en cuanto la versión nueva toma el control, en vez de dejar la pestaña abierta desactualizada en silencio hasta que alguien piense en forzar una recarga.
 - **`App.i18n`**: `t(key)`, `pick(key)` (frase aleatoria de un array, para feedback), `register(dict, locale)`, `setLocale(locale)`, `apply(root)` (aplica `data-i18n`/`data-i18n-aria`/`data-i18n-meta`).
 - **`App.tts`**: `speak(texto, [onEnd])` — Web Speech API, solo bajo demanda.
-- **`App.storage`**: `get/set/remove/clearAll(key)` sobre `localStorage`, prefijo `memofun:`; `completeDeck(id)` para el contrato de progreso (§2.6 de `SPEC.md`).
+- **`App.storage`**: `get/set/remove/clearAll(key)` sobre `localStorage`, prefijo `memofun:`; `completeDeck(id)` para el contrato de progreso (§2.6 de `spec.md`).
 - **`App.feedback`**: `success(zone)`, `encourage(zone)`, `celebrate(mensaje, after)` — Web Audio, sin archivos de sonido.
 - **`App.decks`**: `readFile(file)` / `readUrl(url)` → `Promise<{tema, nivel, idioma, tarjetas}>`. Lee el JSON directamente con `fetch`/`File.text()` — sin ZIP, sin SQLite/WASM, sin ninguna librería externa.
 
@@ -118,7 +118,7 @@ visual a la explicación:
   — **nunca** un enlace directo a un servicio externo. Las imágenes se
   descargan una vez, en el momento de preparar el contenido, y se
   publican como cualquier otro recurso estático: el sitio sigue sin
-  hacer ninguna llamada externa en tiempo de ejecución (`SPEC.md`
+  hacer ninguna llamada externa en tiempo de ejecución (`spec.md`
   §2.1) y la imagen sigue funcionando sin conexión en cuanto se cachea
   (el manejador `fetch` genérico de `sw.js` la cachea en la primera
   visita, igual que el JSON de la baraja — no hace falta añadirla a
@@ -491,7 +491,7 @@ siempre haya una salida; se oculta al reabrir el test con "Repetir" o
 11. Progreso solo positivo: ver contrato de `App.storage.completeDeck`.
 12. Foco visible siempre (`:focus-visible` en `base.css`, nunca se quita).
 13. Sin IA generativa, sin librerías de terceros ni llamadas de red no
-    solicitadas en el producto público — ver `SPEC.md` §2.1.
+    solicitadas en el producto público — ver `spec.md` §2.1.
 
 ## 6. Internacionalización
 
@@ -625,7 +625,7 @@ otras secciones de este archivo es específico del proyecto y
 se queda ahí.
 
 > **Fuente de verdad de las reglas de producto** en este
-> repo: [`SPEC.md`](SPEC.md).
+> repo: [`spec.md`](spec.md).
 > **Fuente de verdad del i18n**: [`I18N.md`](I18N.md).
 > Esta sección **no** redefine esas; codifica el patrón que
 > todas comparten.
@@ -737,7 +737,7 @@ la **plantilla**; las desviaciones se indican donde apliquen.
       <div class="suite-controls">
         <div id="locale-picker"></div>
       </div>
-      <img src="../assets/img/icono.svg" alt="" width="80" height="80"
+      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
       <p class="lema" data-i18n="tagline">…</p>
@@ -918,7 +918,7 @@ var FILES = [
   './assets/js/tts.js',
   './assets/js/storage.js',
   './assets/js/feedback.js',
-  './assets/img/icono.svg'
+  './assets/img/logo.svg'
 ];
 ```
 
@@ -1075,7 +1075,7 @@ demás en el mismo PR.
   las invariantes de i18n intactas.
 - [`CI-CD.md`](../../CI-CD.md) — Contratos de
   deploy y SW/headers a nivel de Cloudflare Workers.
-- [`SPEC.md`](SPEC.md) §"Mandatory rule" — Las invariantes
+- [`spec.md`](spec.md) §"Mandatory rule" — Las invariantes
   de accesibilidad y "ninguna mención clínica" que cada
   página debe respetar.
 

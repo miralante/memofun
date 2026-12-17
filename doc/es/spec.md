@@ -1,4 +1,4 @@
-# SPEC.md — Definición del producto
+# spec.md — Definición del producto
 
 > **Este documento define QUÉ es Memofun, PARA QUIÉN es y por qué.**
 > Para el CÓMO (arquitectura, archivos, reglas de accesibilidad),

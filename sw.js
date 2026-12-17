@@ -10,7 +10,7 @@
    deck a student already opened keeps working offline.
    ============================================================ */
 
-var VERSION = 'memofun-v364';
+var VERSION = 'memofun-v365';
 
 var FILES = [
   './',
@@ -54,7 +54,7 @@ var FILES = [
   './assets/fonts/atkinson-hyperlegible-400.woff2',
   './assets/fonts/atkinson-hyperlegible-700.woff2',
   './assets/fonts/nunito-variable.woff2',
-  './assets/img/icono.svg',
+  './assets/img/logo.svg',
   './assets/js/utils.js',
   './assets/js/recall-card.js',
   './assets/js/i18n.js',

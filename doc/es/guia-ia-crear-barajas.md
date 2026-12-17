@@ -69,7 +69,7 @@ repositorio a mano.
 
 Memofun no llama a ninguna IA desde `index.html`, `app.js`,
 `tools/study/`, `settings/`, ni desde ningún script de `scripts/` —
-ver [`SPEC.md`](SPEC.md) §2.1. Todo lo descrito aquí ocurre **antes**
+ver [`spec.md`](spec.md) §2.1. Todo lo descrito aquí ocurre **antes**
 de publicar nada: es una persona, usando una herramienta externa al
 producto, preparando contenido que luego se revisa y se guarda como
 texto plano en `decks/`. Da igual si esa herramienta es un agente
@@ -86,7 +86,7 @@ caso queda conectada a la aplicación que usa la persona que estudia.
   contenido, la fuente de la que beben ambas guías.
 - [`tecnico.md`](tecnico.md) §3-4 — formato de una baraja y de
   `manifest.json`.
-- [`SPEC.md`](SPEC.md) §2.1 — por qué no hay IA generativa en el
+- [`spec.md`](spec.md) §2.1 — por qué no hay IA generativa en el
   producto, y por qué este flujo no lo contradice.
 
 🌐 English version: [`../en/ai-creating-decks-guide.md`](../en/ai-creating-decks-guide.md)

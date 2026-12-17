@@ -102,7 +102,7 @@ apply identically to Memofun.
 
 ## 11. More help
 
-- Product: [`SPEC.md`](SPEC.md).
+- Product: [`spec.md`](spec.md).
 - Architecture: [`technical.md`](technical.md).
 - Deck catalogue: [`activities.md`](activities.md).
 - For families and teachers: [`team.md`](team.md).

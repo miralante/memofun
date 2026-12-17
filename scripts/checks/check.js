@@ -14,7 +14,7 @@
    4. manifest.json icons exist on disk.
    5. Mandatory rule: zero mentions of disability, intellectual
       disability, occupational therapy, clinical language or minors in
-      user-facing files (see doc/<locale>/SPEC.md §2.4 / CLAUDE.md).
+      user-facing files (see doc/<locale>/spec.md §2.4 / CLAUDE.md).
    6. _headers: every quoted Content-Security-Policy source expression
       (e.g. 'self') has exactly one leading and one trailing quote.
    7. Usage vs. registration: every data-i18n / data-i18n-aria /
@@ -226,8 +226,8 @@ var manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf
 });
 
 /* --- 5. Mandatory rule: zero disability / clinical / minors mentions ---
-   SPEC.md §2.4 and CLAUDE.md: the end user never sees clinical or
-   disability-labeling language. Internal docs (SPEC.md, README.md,
+   spec.md §2.4 and CLAUDE.md: the end user never sees clinical or
+   disability-labeling language. Internal docs (spec.md, README.md,
    CONTRIBUTING.md, CLAUDE.md) are out of scope by design — they explain
    the project's real audience, which is the very reason this rule
    exists for the product surface. */
@@ -455,7 +455,7 @@ checks += 1;
        §10. `amount` is NOT rendered any more: it stays in the manifest
        as the content contract (8–15 cards per session, doc/es/contenidos.md),
        but the deck card invites to practise the deck instead of counting
-       its cards (SPEC.md §2.9, guard in §11). It still has to be a
+       its cards (spec.md §2.9, guard in §11). It still has to be a
        number, because that contract is what it means. */
     if (entry.topic !== undefined && !String(entry.topic).trim()) {
       failures.push(label + ': "topic" is empty — the home screen would show a blank title');
@@ -718,7 +718,7 @@ checks += 1;
 
 /* --- 11. The home screen must not show card counts --- */
 (function checkHomeShowsNoCardCount() {
-  /* SPEC.md §2.9 (es and en): the deck card answers "what can I do
+  /* spec.md §2.9 (es and en): the deck card answers "what can I do
      here?" with an invitation to practise the deck — it never says how
      many cards the deck holds. A count is a measurement, and it turns a
      deck into a figure to judge.
@@ -738,7 +738,7 @@ checks += 1;
   }
   if (/\bdeck\.amount\b/.test(src)) {
     failures.push('app.js reads `deck.amount` — the home screen would show how many cards a deck holds. ' +
-      'The deck card must invite to practise the deck instead (SPEC.md §2.9); the count stays in ' +
+      'The deck card must invite to practise the deck instead (spec.md §2.9); the count stays in ' +
       'decks/manifest.json as the content contract.');
   }
 })();

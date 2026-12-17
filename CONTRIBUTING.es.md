@@ -61,7 +61,7 @@ hermano coherente.
 |---|---|---|
 | 1 | 👤 **Persona usuaria** | La app — nunca este fichero. |
 | 2 | 🤝 **Apoyo** (familia / docente) | El `doc/es/roles.md`. |
-| 3 | 💻 **Persona constructora** (contenido o código) | Este fichero, más el `doc/es/SPEC.md`, el `doc/es/tecnico.md` y el `CLAUDE.md`. |
+| 3 | 💻 **Persona constructora** (contenido o código) | Este fichero, más el `doc/es/spec.md`, el `doc/es/tecnico.md` y el `CLAUDE.md`. |
 
 > Las decisiones puramente técnicas viven en el rol de persona
 > constructora, **no porque se ignore a la persona usuaria, sino
@@ -102,7 +102,7 @@ app.
 
 ### Mejora de accesibilidad
 
-Lee primero el `doc/es/SPEC.md` §3 — las restricciones innegociables
+Lee primero el `doc/es/spec.md` §3 — las restricciones innegociables
 viven ahí (botones ≥ 64×64 px, contraste WCAG AA con AAA como
 objetivo de diseño, copy en lectura fácil, feedback sin presión).
 Cualquier cosa que las rompa será rechazada.
@@ -141,7 +141,7 @@ casi nunca lo es — abre un issue antes.
   `tools/study/`, `settings/` o cualquier script bajo `scripts/`** —
   el contenido de las barajas lo escribe directamente el agente en
   este repo, nunca se recupera en tiempo de ejecución. Ver
-  `doc/es/SPEC.md` §2.1.
+  `doc/es/spec.md` §2.1.
 - **Una SPA, un router o un paso de build.**
 
 ---

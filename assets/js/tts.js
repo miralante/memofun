@@ -3,7 +3,7 @@
    Exposes window.App.tts.speak(text, [onEnd]) and App.tts.stop().
    Voice and language follow App.i18n.lang() at a slower rate (0.9) for
    easier listening comprehension. Only called on demand from a 🔊 button
-   next to the specific block being read — never automatic (SPEC.md rule:
+   next to the specific block being read — never automatic (spec.md rule:
    audio only when it adds something the text on screen doesn't already
    give). Requires i18n.js loaded first.
    ========================================================================== */

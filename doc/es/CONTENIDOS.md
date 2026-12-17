@@ -26,7 +26,7 @@ haya que reequilibrar la cobertura de un currículo, este es el
 documento que hay que leer primero.
 
 > **Fuente de verdad para las reglas de producto**:
-> [`SPEC.md`](SPEC.md). **Fuente de verdad para la pedagogía**:
+> [`spec.md`](spec.md). **Fuente de verdad para la pedagogía**:
 > [`guia-crear-elementos.md`](guia-crear-elementos.md). Este
 > documento **no** redefine reglas; indexa el contenido que esas
 > reglas producen.
@@ -218,7 +218,7 @@ ya conoce. La tarjeta pide a quien estudia que **recuerde** el
 concepto, no que lo **recite**. Esta es la regla más distintiva
 del proyecto (ver
 [`guia-crear-elementos.md`](guia-crear-elementos.md) §2.2 y
-[`SPEC.md`](SPEC.md) §1).
+[`spec.md`](spec.md) §1).
 
 Ejemplos:
 
@@ -235,13 +235,13 @@ tarjeta y más de una baraja para el mismo tema/curso. A veces de
 forma literal (casi la misma pregunta, para consolidar memoria);
 a veces variada (la misma idea con un ejemplo o ángulo
 diferente). La repetición es **refuerzo**, no un defecto (ver
-[`SPEC.md`](SPEC.md) §1.3).
+[`spec.md`](spec.md) §1.3).
 
 ### 3.3 Tarjetas en lectura fácil
 
 Cada tarjeta cumple UNE 153101 — frases cortas, una idea por
 frase, vocabulario cotidiano, sin jerga clínica en lo que lee
-quien estudia (ver [`SPEC.md`](SPEC.md) §3 y la regla del suite en
+quien estudia (ver [`spec.md`](spec.md) §3 y la regla del suite en
 [`CLAUDE.md`](CLAUDE.md) §"UNE 153101 reference").
 
 ### 3.4 La escalera socrática de pistas
@@ -276,11 +276,11 @@ completa en
 ## 5. Restricciones y contenido prohibido
 
 Estas reglas se aplican a **toda** baraja y **nunca** se rompen
-(justificación completa en [`SPEC.md`](SPEC.md) §2 y §3):
+(justificación completa en [`spec.md`](spec.md) §2 y §3):
 
 - **Sin IA generativa en el producto** — las barajas las revisa y
   cura el rol de apoyo; el runtime nunca llama a un LLM (ver
-  [`SPEC.md`](SPEC.md) §2.1).
+  [`spec.md`](spec.md) §2.1).
 - **Sin cronómetros, sin puntuación, sin castigo** — el feedback es
   ánimo, no "incorrecto".
 - **Sin etiquetas clínicas** sobre la persona usuaria (discapacidad
@@ -294,7 +294,7 @@ Estas reglas se aplican a **toda** baraja y **nunca** se rompen
 
 ## 6. Ver también
 
-- Producto: [`SPEC.md`](SPEC.md).
+- Producto: [`spec.md`](spec.md).
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de barajas (resumen): [`actividades.md`](actividades.md).
 - Guía pedagógica (larga):
