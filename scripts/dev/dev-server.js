@@ -38,7 +38,7 @@ const server = http.createServer(function (req, res) {
       fs.createReadStream(path.join(ROOT, '404.html')).pipe(res);
       return;
     }
-    // Directory -> its index.html, the way Cloudflare Pages (and every
+    // Directory -> its index.html, the way Cloudflare (and every
     // other static host) serves it. Without this, /dev/ 404s locally
     // while it works in production, so the /dev/ mirror is only reachable
     // at the explicit /dev/index.html.

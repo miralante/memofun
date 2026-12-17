@@ -49,7 +49,7 @@
       indented header lines), so the wildcards of `/assets/*` plus
       its two Cache-Control lines count as one rule each, not three.
       If the file is absent the check is skipped.
-  12. No shipped file exceeds Cloudflare Pages' 25 MB per-file
+  12. No shipped file exceeds Cloudflare's 25 MB per-file
       limit. Recursively walks the repo, excluding `.git/`,
       `node_modules/`, `.claude/` (graphify skill + agent settings +
       git worktrees, all never uploaded), and `graphify-out*` (build
@@ -1023,7 +1023,7 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
   });
 })();
 
-/* --- Cloudflare Pages limits for _redirects and _headers (checks 10 and 11 in the header) --- */
+/* --- Cloudflare limits for _redirects and _headers (checks 10 and 11 in the header) --- */
 var limitsReport = { checks: 0, failures: failures, warnings: warnings };
 common.checkRedirects(limitsReport, ROOT);
 common.checkHeaders(limitsReport, ROOT);
