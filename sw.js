@@ -10,7 +10,7 @@
    deck a student already opened keeps working offline.
    ============================================================ */
 
-var VERSION = 'memofun-v367';
+var VERSION = 'memofun-v368';
 
 var FILES = [
   './',
@@ -49,6 +49,7 @@ var FILES = [
   './assets/css/components.css',
   './assets/css/locale-picker.css',
   './assets/js/locale-picker.js',
+  './assets/js/locale-settings.js',
   './assets/js/locale-picker-config.js',
   './assets/js/sw-register.js',
   './assets/fonts/atkinson-hyperlegible-400.woff2',
