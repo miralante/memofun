@@ -177,6 +177,9 @@ jobs:
         # automatically.
         run: npm run test:ui
 
+      - name: Run locale picker smoke test
+        run: npm run test:picker
+
       - name: Run service-worker smoke
         run: npm run test:sw
 
