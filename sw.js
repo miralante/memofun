@@ -10,7 +10,7 @@
    deck a student already opened keeps working offline.
    ============================================================ */
 
-var VERSION = 'memofun-v371';
+var VERSION = 'memofun-v372';
 
 var FILES = [
   './',
@@ -59,6 +59,7 @@ var FILES = [
   './assets/js/utils.js',
   './assets/js/recall-card.js',
   './assets/js/i18n.js',
+  './assets/js/prepaint.js',
   './assets/js/suite-chrome.js',
   './assets/js/tts.js',
   './assets/js/storage.js',
