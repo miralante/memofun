@@ -926,12 +926,10 @@
 
   /* Language change without a reload: the picker has saved the new language.
      Repaint the static text and rebuild the deck grid for the same URL. */
-  window.LocalePicker = window.LocalePicker || {};
-  window.LocalePicker.onChange = function (locale) {
-    document.documentElement.lang = locale;
-    App.i18n.apply(document);
-    loadDecks();
-  };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function () { loadDecks(); });
+  });
 
   loadDecks();
 

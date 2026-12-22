@@ -49,10 +49,29 @@ function bail(message) {
   process.exit(1);
 }
 
+// A network error or a 5xx answer is retried twice, ten seconds apart, so one
+// transient failure does not fail the run. A 4xx answer fails at once.
+const RETRIES = 2;
+const RETRY_DELAY_MS = 10000;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function fetchText(url) {
-  const res = await fetch(url, { redirect: 'follow' });
-  if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching ' + url);
-  return { status: res.status, body: await res.text(), headers: res.headers };
+  for (let attempt = 0; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { redirect: 'follow' });
+    } catch (error) {
+      if (attempt === RETRIES) throw error;
+      await sleep(RETRY_DELAY_MS);
+      continue;
+    }
+    if (res.status >= 500 && attempt < RETRIES) {
+      await sleep(RETRY_DELAY_MS);
+      continue;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching ' + url);
+    return { status: res.status, body: await res.text(), headers: res.headers };
+  }
 }
 
 function extractScriptSrcs(html) {
