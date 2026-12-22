@@ -12,7 +12,12 @@ async function exerciseMemofunStudy(page) {
   let cards = 0;
   for (let i = 0; i < 200; i += 1) {
     if (await reveal.isVisible().catch(() => false)) {
-      await reveal.click({ timeout: 3000, force: true });
+      // The card flips between the check and the click: wait for the reveal
+      // button to settle, and skip the click if it hid again.
+      await reveal.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
+      if (await reveal.isVisible().catch(() => false)) {
+        await reveal.click({ timeout: 3000, force: true });
+      }
       await page.waitForTimeout(220);
     }
     if (!await next.isVisible().catch(() => false)) break;
