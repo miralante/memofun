@@ -1,7 +1,7 @@
 /* ==========================================================================
    The recall card wiring. ONE definition for every suite app.
    Canonical source: apptonomia/scripts/suite/recall-card.js. Copied byte for byte into
-   js/recall-card.js of the new-app template by apptonomia/scripts/suite/sync-whole-files.js.
+   assets/js/recall-card.js of the new-app template by apptonomia/scripts/suite/sync-whole-files.js.
    Never edit a copy by hand.
 
    Exposes window.App.utils.recallCard(options). It moves through a deck of cards whose

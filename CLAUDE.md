@@ -142,7 +142,7 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 - **Vanilla only.** Do not add a build step, a framework or the Anki format without raising it with the user first.
 - **Public wording.** The app's UI never names the audience (zero mention). The full term "discapacidad intelectual" is for internal documents only. Public surfaces follow B.3.
 - **Service worker.** Bump `VERSION` (`memofun-vN`) when a cached file changes, and add new files to `FILES` (B.1).
-- **Housekeeping scripts (not gates).** `scripts/checks/smoke-prod.js` checks the live site, `scripts/checks/scan-secrets.js` scans for secrets, and `scripts/dev/limpiar-graphify-cache.js` cleans the graphify cache.
+- **Housekeeping scripts (not gates).** `scripts/checks/smoke-prod.js` checks the live site, and `scripts/dev/limpiar-graphify-cache.js` cleans the graphify cache. The secret scan, `scripts/checks/check-secrets.js`, is a gate: `npm run lint` runs it.
 - **Deploy.** A push to `main` only, published by Cloudflare Workers Builds, with approval first (§5.2).
 
 ## 6. Workflows
