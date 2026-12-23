@@ -1,30 +1,58 @@
-# Keep development files and repository metadata out of the public Worker.
-# See wrangler.toml for why this replaced the `rm -rf .git` build hook.
+# Files Cloudflare must NOT publish (wrangler static assets). Without this file
+# wrangler publishes the whole repo root: .git/, CLAUDE.md, doc/, scripts/...
+# Rule of thumb: would a visitor ever need this file to use the app? If not,
+# it goes below. The same file in every app: edit apptonomia/doc/templates/.assetsignore
+# and run scripts/suite/sync-whole-files.js --apply there.
+# Do not list _headers or _redirects: Cloudflare reads them and never serves them.
+
+# Hidden files and folders (.git, .github, .githooks, .claude, .env...)
+.*
+!.well-known/
+.assetsignore
 .git/
-.dev/
-.claude/
 .github/
-.agents/
-.codex/
-.vscode/
+.claude/
 .wrangler/
+.dev/
+.graphifyignore
+**/.env*
+
+# Tooling, tests and documents
 node_modules/
 graphify-out*/
-test-results/
-scripts/
 doc/
-
-# Local audit workspace (gitignored): candidate images, scratch scripts and
-# deck drafts. It holds >100 MB of working files and must never be published
-# to the public Worker.
+scripts/
+tests/
+test-results/
+playwright-report/
 audit-out/
-
-# Screenshots kept at the repo root for the docs. This is deliberately NOT a
-# blanket "*.png": assets/img/decks/**/*.png are the deck illustrations the
-# app loads at runtime, and the global rule left 36 of them answering 404 in
-# production while the .json decks referenced them. The other screenshots live
-# under .dev/ and test-results/, already excluded above.
-shot-*.png
-
+dev/null/
 *.md
+*.log
+*.bak
+*.toml
+package.json
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+playwright.config.js
 app.config.json
+
+# Local servers and one-off scripts at the root
+/serve.js
+/audit_all.js
+/validate_all.js
+/fix-*.js
+/debug*.js
+/shot-*.png
+/_o.txt
+
+# Credentials, in case one is ever left in the folder
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.key
+**/credentials.json
+**/service-account*.json
+**/firebase-adminsdk*.json
+**/gha-creds-*.json
