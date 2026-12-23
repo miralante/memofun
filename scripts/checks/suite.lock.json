@@ -159,7 +159,7 @@
     "assets/js/i18n.js#i18n-core": {
       "type": "copy",
       "from": "scripts/suite/i18n-core.js",
-      "id": "42efd7b90e65b34b7c531847c14ef5978f651b7e"
+      "id": "8be7326f4174965ecaf0a4229f541bcec55d82a7"
     },
     "assets/js/locale-picker.js": {
       "type": "copy",
@@ -197,7 +197,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "84943429ea35f9b92f9bc40738455dc00b480d9e"
+      "id": "0274b34dfafcc7b134557bc6b538a8b9b745c7bc"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -206,7 +206,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "ea9aac495d3c6e4f460b19ea5c9ff0126a0860d2"
+      "id": "8dae51df4fded65bb2c225d30bce92969eafe2d2"
     },
     "doc/es/roles.md": {
       "type": "copy",
@@ -291,7 +291,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "8889c8e2a3938204c5c271511ad9452d4922fe71"
+      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
     },
     "scripts/checks/suite-branding.js": {
       "type": "copy",
