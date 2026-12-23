@@ -310,6 +310,11 @@ function collectCallKeys(text) {
     fail('decks/manifest.json: ' + e.message);
   }
 
+  // ----- 6. An unknown address shows the app's own 404 page -----
+  const missing = await fetch(PROD_URL + '/__smoke-missing__/', { redirect: 'manual' });
+  if (missing.status === 404 && /<html[\s>]/i.test(await missing.text())) ok('an unknown path answers 404 with the page of the app');
+  else fail('an unknown path answered ' + missing.status + ' or an empty page — check not_found_handling in wrangler.toml');
+
   if (process.exitCode) {
     console.error('\nFAILED: production is serving a broken Memofun.');
     process.exit(1);
