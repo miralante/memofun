@@ -71,7 +71,6 @@
 var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
-var execFileSync = require('child_process').execFileSync;
 var common = require('./check-common.js');
 
 /* Page scripts run in a vm sandbox (see extractRegisterCalls below). Their
@@ -118,12 +117,8 @@ var jsFiles = fs.readdirSync(ROOT, { withFileTypes: true })
 
 jsFiles.forEach(function (file) {
   checks += 1;
-  try {
-    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
-  } catch (e) {
-    failures.push(rel(file) + ': does not parse (node --check) — ' +
-      (e.stderr ? e.stderr.toString().trim().split('\n')[0] : e.message));
-  }
+  var problem = common.syntaxError(file);
+  if (problem) failures.push(rel(file) + ': does not parse (node --check) — ' + problem.split('\n')[0]);
 });
 
 /* --- 2. strings.<locale>.js key parity --- */
