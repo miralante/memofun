@@ -97,7 +97,7 @@ async function clickFirstDeck(page) {
   try {
     for (const c of cases) {
       const page = await browser.newPage();
-      await page.goto(c.parentUrl, { waitUntil: 'networkidle' });
+      await page.goto(c.parentUrl);
       await page.waitForSelector('.deck-card');
       const steps = c.flow || ['shortcut'];
       /* Drill into the study tool along the chosen flow. */
@@ -136,7 +136,7 @@ async function clickFirstDeck(page) {
          result isn't the listing we were trying to skip. */
       const full = new URL(back, BASE).href;
       const p2 = await browser.newPage();
-      await p2.goto(full, { waitUntil: 'networkidle' });
+      await p2.goto(full);
       await p2.waitForSelector('.deck-card');
       const cards = await p2.$$eval('.deck-card', els => els.map(e => ({
         title: e.querySelector('h3').textContent,

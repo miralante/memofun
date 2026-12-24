@@ -97,7 +97,7 @@ const cases = [
   try {
     for (const c of cases) {
       const page = await browser.newPage();
-      await page.goto(c.url, { waitUntil: 'networkidle' });
+      await page.goto(c.url);
       await page.waitForSelector('.deck-card');
       const cards = await page.$$eval('.deck-card', els => els.map(e => ({
         title: e.querySelector('h3').textContent,
