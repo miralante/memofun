@@ -178,13 +178,13 @@ No visible timers. The person sets the pace.
   - Concrete metric: **2–4 clue sentences in `question`**, **≤ 12 words
     per sentence**, plus a short closing question. The `<= 12` figure
     comes from the UNE 153101:2018 EX easy-read standard and applies to
-    every card — see `CLAUDE.md` §"Generating deck content" for the
+    every card — see [`internal-creating-decks-guide.md`](internal-creating-decks-guide.md) §8 for the
     per-level (`principiante` / `intermedio` / `avanzado`) detail.
     `answer` is the short concept/term itself (1-6 words), not a
     sentence.
 - No clinical language in the UI or on the cards ("patient",
-  "disability", etc. — see the matching rule in "Generating deck
-  content" in `CLAUDE.md`).
+  "disability", etc. — see the matching rule in
+  [`internal-creating-decks-guide.md`](internal-creating-decks-guide.md) §8).
 - Easy Read isn't only sentence-level: it also means controlling how
   many new ideas arrive at once. At most one new named/abstract
   concept per card, each anchored in a concrete everyday image before

@@ -193,13 +193,13 @@ No hay cronómetros visibles. El ritmo lo marca la persona usuaria.
   - Métrica concreta: **2–4 frases de pista en `question`**, **≤ 12
     palabras por frase**, más una pregunta final corta. La cifra
     `<= 12` viene del estándar UNE 153101:2018 EX para lectura fácil y
-    se aplica a todas las tarjetas — ver `CLAUDE.md` §"Generating deck
-    content" para el detalle de cada nivel (`principiante` /
+    se aplica a todas las tarjetas — ver
+    [`guia-interna-crear-barajas.md`](guia-interna-crear-barajas.md) §8 para el detalle de cada nivel (`principiante` /
     `intermedio` / `avanzado`). `answer` es el propio concepto o
     término, corto (1-6 palabras), no una frase.
 - Sin lenguaje clínico en la interfaz ni en las tarjetas ("paciente",
-  "discapacidad", etc. — ver la regla correspondiente en "Generating
-  deck content" de `CLAUDE.md`).
+  "discapacidad", etc. — ver la regla correspondiente en
+  [`guia-interna-crear-barajas.md`](guia-interna-crear-barajas.md) §8).
 - La Lectura Fácil no es solo a nivel de frase: también significa
   controlar cuántas ideas nuevas llegan a la vez. Como máximo un
   concepto nuevo (nombre propio o idea abstracta) por tarjeta, anclado
