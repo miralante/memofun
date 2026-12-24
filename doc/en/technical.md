@@ -808,7 +808,7 @@ in §2.1 above are the canonical rationale).
 | Module | Surface | Required by |
 |---|---|---|
 | `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | every page |
-| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, t, pick, apply, SUPPORTED, DEFAULT_LOCALE, LABEL, FLAG}` | every page |
+| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, addResolver, t, has, pick, data, apply, applyTo, starsWord, labelOf, SUPPORTED, DEFAULT_LOCALE, STORAGE_KEY}` | every page |
 | `tts.js` | `App.tts.speak` | only pages that read aloud (most do) |
 | `storage.js` | `App.storage.{get, set, remove}` | pages that read or write `localStorage`, including the header settings drawer |
 | `feedback.js` | `App.feedback.{success, encourage, celebrate}` | only the activity's `app.js` |
@@ -886,29 +886,10 @@ primes the SW for the SPA root the same way `index.html` does.
 
 ### 10.4 i18n invariants
 
-These are non-negotiable across the suite. A locale change is
-incomplete until **every** file in this list is updated:
-
-1. `assets/js/i18n.js#SUPPORTED` and `#DEFAULT_LOCALE`.
-2. `assets/js/i18n.js#BCP47` mapping (for `speechSynthesis`
-   voice selection).
-3. The pre-paint detector in `index.html` (the inline
-   `<script>` that picks the locale before first paint — see
-   §2.5 above).
-4. `strings.<locale>.js` and every per-folder
-   `strings.<locale>.js` pair (`legal/`, `about/`).
-5. `data.js`: every locale-split array
-   (`DATA.lessons.<locale>`, `DATA.words.<locale>`,
-   `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
-6. `sw.js`: add the new `strings.<locale>.js` files to
-   `FILES` and bump `VERSION`.
-7. `scripts/checks/check.js`: the parity check works in N locales
-   with no code change (it picks up every
-   `strings.<locale>.js` pair via `fs.readdirSync`); confirm
-   the script still passes after the locale is added.
-
-The full step-by-step recipe (with example code) is in
-[`i18n.md`](i18n.md).
+A locale change is incomplete until every step of the recipe is done: those common to
+the suite and those of this app, both in [`i18n.md`](i18n.md) (§9 and "Project
+specifics"). `npm run test:i18n` checks key parity, placeholders, and that
+`data-locales` matches the engine on every page.
 
 ### 10.5 What is **forbidden** (across the suite)
 
@@ -931,11 +912,10 @@ of these, stop and re-read this section".
 - **No `_redirects` SPA catch-all.** Cloudflare rejects it
   as a loop; documented in `CI-CD.md` and in the deploy
   recipe.
-- **No `data-app-blocked="mobile"` flash.** The pre-paint
-  script is a single inline `<script>` in `<head>`; do not
-  split it into a separate `.js` (CSP `script-src 'self'`
-  would still allow it, but the synchronous timing guarantee
-  only holds for inline scripts in the head).
+- **No flash before the first paint.** `assets/js/prepaint.js` is an external,
+  synchronous file in `<head>`. Do not move it into
+  an inline `<script>`, because the CSP (`script-src 'self'`) blocks it, and do not add
+  `defer` or `async`, because it would run late.
 - **No `package.json`, no `node_modules`.** The repo is the
   build output. A package manifest would force Cloudflare to
   run `npm install` on every build, overshooting the 25 MiB
