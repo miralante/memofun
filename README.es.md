@@ -30,7 +30,7 @@ publican como JSON estático, en formato propio.
 Memofun es una **app de tarjetas de estudio para repasar de forma autónoma**: la persona
 usuaria elige una tarjeta, la gira y escucha la respuesta si quiere. Terminar una baraja
 suma una ⭐, guardada solo en el dispositivo. Las barajas las prepara una persona de apoyo
-(familia o docente). La definición del producto está en [`doc/es/spec.md`](doc/es/spec.md) §1.
+(familia o docente). La definición del producto está en [`doc/es/producto.md`](doc/es/producto.md) §1.
 
 Memofun es una de las siete apps de la suite **Miralante**; ver
 [🌐 La suite Miralante](#-la-suite-miralante--proyectos-del-grupo) más abajo.
@@ -44,7 +44,7 @@ Memofun es una de las siete apps de la suite **Miralante**; ver
 - 🌐 **Mantenerse bilingüe**: el español es la fuente de verdad; el inglés mantiene paridad en la interfaz.
 - 🔒 **Guardar el progreso en el dispositivo**: las estrellas viven en `localStorage`.
 - 📦 **Funcionar sin conexión** como PWA.
-- 🚫 **No incluir ninguna integración con API de IA**, ni en build ni en ejecución: ver [`doc/es/spec.md`](doc/es/spec.md) §2.1.
+- 🚫 **No incluir ninguna integración con API de IA**, ni en build ni en ejecución: ver [`doc/es/producto.md`](doc/es/producto.md) §2.
 
 Cada objetivo está respaldado por una sección de [`doc/es/spec.md`](doc/es/spec.md).
 
@@ -79,7 +79,10 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 
 | Quiero… | Leer |
 |---|---|
-| Entender qué es Memofun y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
+| Conocer los principios generales de la suite | [`doc/es/spec.md`](doc/es/spec.md) |
+| Entender qué es Memofun y para quién es | [`doc/es/producto.md`](doc/es/producto.md) |
+| Ver el diseño y la interfaz | [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
 | Ver cómo está construida la app | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Crear y publicar una baraja | [`doc/es/guia-interna-crear-barajas.md`](doc/es/guia-interna-crear-barajas.md) |
@@ -163,7 +166,7 @@ Las issues y las pull requests son bienvenidas. Consulta [`CONTRIBUTING.es.md`](
 La regla "sin IA en el producto" de Memofun se hereda de [`spec.md`](../apptonomia/doc/es/spec.md)
 de Apptonomia. El contenido de las barajas lo escribe el agente de IA que trabaja en este
 repositorio, según las reglas de [`CLAUDE.md`](CLAUDE.md) y los requisitos de tono y lectura
-fácil de [`doc/es/spec.md`](doc/es/spec.md) §2.5. La biblioteca de currículo de `doc/curriculum/`
+fácil de [`doc/es/producto.md`](doc/es/producto.md) §5. La biblioteca de currículo de `doc/curriculum/`
 se construye a partir del currículo español de la Comunidad de Madrid y del English National
 Curriculum (DfE), y de las rutas vocacionales Entry Level y BTEC Level 2.
 

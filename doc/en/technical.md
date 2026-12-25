@@ -24,7 +24,6 @@ memofun/
 │   ├── fonts/ Atkinson Hyperlegible + Nunito (.woff2)
 │   └── img/decks/<slug>/ optional per-card images (see §3.1), bundled not hotlinked
 ├── tools/study/          review screen (flip-card)
-├── settings/             support area (text size, language, import, clear progress)
 ├── decks/                manifest.json + published, reviewed *.json decks
 │   └── concepts/         per-series "what's already covered" logs (agent-only, see §8)
 ├── legal/                data protection
@@ -48,7 +47,7 @@ Single `window.App` namespace, loaded in this order on every page:
 - **`App.utils`**: `$`, `$$`, `reducedMotion()`, `uid()`, `escapeHtml()`, `downloadBlob()`, `registerServiceWorker(path)` — registers the SW and, only on an actual update (not the first-ever install), reloads the page once the new version takes control, instead of leaving the open tab silently stale until someone thinks to hard-refresh.
 - **`App.i18n`**: `t(key)`, `pick(key)` (random phrase from an array, for feedback), `register(dict, locale)`, `setLocale(locale)`, `apply(root)` (applies `data-i18n`/`data-i18n-aria`/`data-i18n-meta`).
 - **`App.tts`**: `speak(text, [onEnd])` — Web Speech API, on demand only.
-- **`App.storage`**: `get/set/remove/clearAll(key)` over `localStorage`, `memofun:` prefix; `completeDeck(id)` implements the progress contract (spec.md §2.6).
+- **`App.storage`**: `get/set/remove/clearAll(key)` over `localStorage`, `memofun:` prefix; `completeDeck(id)` implements the progress contract (product.md §6).
 - **`App.feedback`**: `success(zone)`, `encourage(zone)`, `celebrate(message, after)` — Web Audio, no sound files.
 - **`App.decks`**: `readFile(file)` / `readUrl(url)` → `Promise<{topic, level, idioma, tarjetas}>`. Reads the JSON directly with `fetch`/`File.text()` — no ZIP, no SQLite/WASM, no external library at all.
 
@@ -114,7 +113,7 @@ the explanation:
   hotlink to an external host. Images are downloaded once at
   content-authoring time and shipped like any other static asset, so
   the site keeps making zero runtime calls to any external service
-  (`spec.md` §2.1) and the image still works offline once cached (the
+  (`product.md` §2) and the image still works offline once cached (the
   generic `fetch` handler in `sw.js` caches it on first view, same as
   a deck's own JSON — no `FILES` entry needed per image).
 - `alt`: plain description of what the image actually shows, in the
@@ -373,7 +372,7 @@ opt to swap the invite card for the real deck link — see
 ### 4.3 Self-assessment for each topic (`autoevaluacion.json`)
 
 Every topic with a `topicGroup` has, in the same folder as its decks, an
-`autoevaluacion.json` file that closes the topic (see `spec.md` §1.4).
+`autoevaluacion.json` file that closes the topic (see `product.md` §1.4).
 It is not listed in `manifest.json`: it is a test, not a deck. The only
 exception is a topic **in draft** (`"draft": true`): a draft is not
 published, so it has no self-assessment either.
@@ -414,7 +413,7 @@ Rules:
   limit matches the card limit per deck (§4.1): a test can cover one
   exercise per section of the topic.
 - Every question has exactly one correct answer; no "it depends".
-- Easy-read text (`spec.md` §2.4); plain text, no `<mark>` or HTML.
+- Easy-read text (`product.md` §4); plain text, no `<mark>` or HTML.
 - The screen that shows it is `tools/autoevaluacion/` (it reads the JSON
   from the topic's folder). It appears as one more card after the topic's
   decks on the topic screen (`app.js`, `selfTestCardHtml`). It stores no
@@ -424,67 +423,27 @@ Rules:
 
 ## 5. Accessibility rules
 
-1. Easy Read: short sentences, one idea per sentence.
-2. Buttons ≥ 64×64 px, gap ≥ 16 px (`--button-min` in `tokens.css`).
-3. High contrast, light theme by default (WCAG AA minimum).
-4. Audio only on demand (`App.tts.speak`), never automatic.
-5. No timers, no negative scoring.
-6. Positive reinforcement on finishing a deck: `App.feedback.celebrate()`.
-7. Respect `prefers-reduced-motion` (global rule in `base.css`).
-8. Full keyboard navigation (arrows to move between cards; the "Show
-   answer" button and other controls activate with Enter/Space, like
-   any button; Enter/Space also activates the import dropzone).
-9. ARIA on icon buttons (`data-i18n-aria`) and feedback zones
-   (`aria-live`/`role="status"`).
-10. At most 3 screens in the main flow (home → deck → card); decks
-    grouped by `course`/`subject` add one optional level (courses →
-    subjects → deck → card) — see §4.1.
-11. Progress only ever adds up: see `App.storage.completeDeck` contract.
-12. Focus always visible (`:focus-visible` in `base.css`, never removed).
-13. No generative AI, no third-party libraries, and no unsolicited
-    network calls in the public product — see `spec.md` §2.1.
+The 13 rules are in [`accessibility.md`](accessibility.md) §4. What belongs to Memofun:
+
+- `App.feedback.celebrate()` closes a deck, and `App.storage.completeDeck` only adds.
+- The arrows move between cards. "See the answer" and the import area work with Enter or Space.
+- Icon buttons take their accessible name from `data-i18n-aria`.
 
 ## 6. Internationalization
 
-See [`i18n.md`](i18n.md). Summary: `es` is the source of truth, `en`
-must keep parity. `App.i18n.register()` from each `strings.<locale>.js`.
+It is in [`i18n.md`](i18n.md): how the language is chosen, which files there are and how to add another one. Decks are outside the parity of the interface (§4.2).
 
 ## 7. Deployment
 
-Cloudflare Workers (static assets). See [`CI-CD.md`](../../CI-CD.md).
+It is in [`CI-CD.md`](../../CI-CD.md): how it is published, the headers and the cache.
 
 ### 7.1 Service worker (`sw.js`)
 
-Memofun ships its own service worker at the project root (`sw.js`). The SW
-follows the **network-first with cache fallback** strategy with a single flat
-`FILES` list (no per-tool `ARCHIVOS` — memofun is deck-driven, not
-multi-activity): the generic `fetch` handler always asks the network first and
-serves from cache only when the network does not answer. Every successful
-response refreshes the cache. Decks (`decks/*.json`) are not listed in `FILES`
-but are cached on every successful fetch, so an opened deck works offline and a
-changed deck arrives as soon as the device is online, without a `VERSION` bump.
+The contract (`FILES`, `VERSION` and the network-first strategy) is in [`CI-CD.md`](../../CI-CD.md).
 
-**`VERSION` bump rule** (`sw.js` declares `var VERSION = "memofun-vN";`):
-bump `VERSION` on every commit that touches any file in `FILES` or adds a
-new file that should be cached. The SW `install` handler compares `VERSION`
-against the active cache name and only re-fetches + activates when they
-differ; a bump that doesn't land is silent and end users keep seeing the old
-files until the SW unregisters.
+**Decks.** `decks/*.json` and `assets/img/decks/*` are not in `FILES`, but every correct response is stored in the cache. A
+deck already opened works offline, and a changed one arrives as soon as there is a connection, without touching `VERSION`.
 
-**Decks are an exception.** Deck content (`decks/*.json` and
-`assets/img/decks/*`) is NOT listed in the SW `FILES` — it is always served
-from the network (standard HTTP cache). This is deliberate: decks can change
-without bumping `VERSION`, and the Cloudflare cache for those paths is already
-configured in `_headers`.
-
-**Local verification before pushing.** Run `node scripts/checks/check-version-bump.js`
-after editing `sw.js` or any file listed in `FILES` — the same check that runs
-as the `cache-bump` job in CI. The rule is the same: bump on every commit that
-touches a file in `FILES` (or adds one).
-
-See [`CI-CD.md`](../../CI-CD.md) §"Cache contract" for the full
-deploy contract. This section of `tecnico.md` is the canonical reference for
-the memofun SW contract.
 ## 8. How a deck's content gets generated
 
 **No script calls any AI API.** Content is written directly by the AI
@@ -556,435 +515,57 @@ structural checks meant to run before every change.
   (`CLAUDE.md` rule). Skips the check if there's no git repository or
   no previous commit to diff against.
 
-## 10. Suite pattern — how every app of Miralante is built
+<!-- suite:technical:begin -->
+## C. Common technique of the suite
 
-> 🌐 **Other language:** [Spanish](../es/tecnico.md#8-patrón-de-la-suite-cómo-se-construye-cada-app-de-miralante)
+This block is the same in every app and is locked: it is changed in
+`apptonomia/doc/templates/doc/en/technical.md` and replicated. What an app does differently is in the rest of
+this document, with the reason.
 
-This section is the **canonical, cross-project guide** for how
-every app of the [Miralante suite](https://apptonomia.uk) is
-built and maintained. It is the source of truth that overrides
-any single repo's `technical.md` / `tecnico.md` when they
-disagree, because the goal is to keep the seven sibling apps
-(Apptonomia, Calculia, Memofun, Okeymoney, Sinonimia, Teclatlon,
-Routime) consistent: same shape, same conventions, same
-deploy, same i18n, same offline behaviour.
+### C.1 The shape
 
-A change to this section is a **suite-wide change** and must be
-applied to every repo. A change to a project's other sections
-in this file is project-specific and stays there.
+- Every app is a **static site**: HTML, CSS and JavaScript with no frameworks and no build step. The root of
+  the repository is what gets published.
+- **Every page is a real address.** Navigation uses `<a>` links. The inner screens of a single-page app follow
+  the contract in `apptonomia/doc/en/single-page-app.md`.
+- `about/`, `legal/`, `celebration/` and `404.html` have the same shape in all of them. There is no settings
+  page: the settings and the data deletion are in the gear drawer.
+- The type of the app is `shape`, in `app.config.json`; `check-shape.js` checks what it requires.
 
-> **Source of truth for product rules** in this repo:
-> [`spec.md`](spec.md).
-> **Source of truth for i18n**: [`i18n.md`](i18n.md).
-> This section does **not** redefine those; it codifies the
-> pattern they all share.
+### C.2 The shared code
 
-### 10.0 The pattern in one paragraph
+- A component that two apps use is defined **once** in `apptonomia/scripts/suite/` and copied. The copy is never
+  edited by hand: `scripts/checks/suite.lock.json` holds its record and the lint fails if it changes.
+- There are two kinds of copy: the whole file, and the block between the `suite:<name>:begin` and
+  `suite:<name>:end` markers. What is outside the markers belongs to the app.
+- Scripts are classic and hang from `window.App`. The load order is part of the contract: first the core, then
+  the texts, then the data and last the logic.
 
-Every app of the Miralante suite is a **static, dependency-free,
-offline-first PWA** built from the same minimal skeleton:
+### C.3 Data on the device
 
-1. A small set of **standalone HTML pages** at the repo root
-   (one activity) or under `tools/<slug>/` (multi-activity hubs).
-2. Every page is a **real, navigable URL** — there is **no SPA
-   routing**, no in-page view switching, no `pushState`. Each
-   page reloads on entry; navigation between pages is a normal
-   `<a>` click.
-3. Informational routes (`about/`, `legal/`) share
-   the same shape: `index.html` + `styles.css` + `strings.<locale>.js`
-   pair, with links between them in the footer. Settings and data reset
-   are available from the header gear drawer; there is no `config/` page.
-4. A **service worker** (`sw.js`, network-first) caches the shell
-   (`FILES` list, bumped `VERSION`) so the app works offline.
-5. **No build step**, no `package.json`, no frameworks, no
-   bundlers, no CDN JS. The repo root is the deploy output.
+- Only `localStorage`, `sessionStorage` or IndexedDB. No server, no accounts and no cookies.
+- Every key carries the app's own prefix. The deletion is limited to that prefix;
+  `localStorage.clear()` is never used, because it would delete data of others.
+- What is saved and what is not is decided in [`spec.md`](spec.md) §2.4.
 
-### 10.1 The standalone-page shape
+### C.4 What is not done
 
-This is the pattern every hidden route and every public route
-follows. The shape is identical across the suite; only the
-contents change.
+| No | Why |
+|---|---|
+| Run-time dependencies. `package.json` only has test tools | The app has to keep working without maintenance |
+| Resources from other domains: CDN, fonts, analytics or APIs | Privacy and offline use |
+| ES modules (`<script type="module">`) | The app can be opened from `file://` |
+| Merging `about/` or `legal/` into `index.html` | It was tried and withdrawn: it broke the navigation |
+| Interface text inside the HTML or the logic | It goes in `strings.<locale>.js` |
+| Repeating `i18n.md` or `CI-CD.md` here | Two copies end up saying different things |
 
-#### 10.1.1 The five-folder skeleton
+### C.5 Browsers
 
-Every app exposes the same five folders:
+The current versions of Chrome, Edge, Firefox and **Safari, on iPhone and iPad too**. A feature Safari does not
+have needs an alternative that does the same.
 
-```
-<app>/
-  index.html              # Public entry point (the activity)
-  app.js                  # Logic
-  data.js                 # Locale-neutral layouts + per-locale content
-  strings.es.js           # Spanish UI text (source of truth)
-  strings.en.js           # English UI text
-  styles.css              # App-specific styles
-  assets/
-    css/{tokens,base,components}.css
-    fonts/                # Self-hosted Atkinson Hyperlegible + Nunito
-    img/                  # App icon + decorative imagery
-    js/{utils,i18n,tts,storage,feedback}.js
-  about/                  # Hidden route: presentation
-    index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-    index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-  legal/                  # Data-protection page (linked from the footer)
-    index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-  manifest.json
-  sw.js
-  _headers
-  404.html
-  robots.txt
-  sitemap.xml
-```
+### C.6 Before calling a change done
 
-Single-activity apps (Teclatlon, Okeymoney) put `index.html` at
-the repo root. Multi-activity apps (Apptonomia, Calculia) put
-`tools/<slug>/index.html` per activity; the four hidden folders live at the repo root.
-
-#### 10.1.2 The HTML shell of a standalone page
-
-Every standalone page opens with the same boilerplate. Below,
-the **template**; deviations are called out where they apply.
-
-```html
-<!DOCTYPE html>
-<html lang="es" data-i18n-title="pageTitle">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Memofun — Sobre este proyecto</title>
-  <!-- Hidden route: not linked from the main menu and should not be
-       indexed. Aimed at anyone who wants to know what Teclatlon is:
-       families, professionals, journalists, funders, contributors. -->
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="…">
-  <meta name="theme-color" content="#FAF7F2">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../assets/css/locale-picker.css">
-</head>
-<body>
-  <div class="container {legal|about}">
-    <header class="cabecera-{legal|about}">
-      <!-- Language is a first-level control in the header, not a
-           sub-item of the settings drawer: the shared component mounts
-           inside .suite-controls and the gear is inserted on its own,
-           right behind it. There is no language button in the HTML. -->
-      <div class="suite-controls">
-        <div id="locale-picker"></div>
-      </div>
-      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
-           class="logo-{legal|about}">
-      <h1>…</h1>
-      <p class="lema" data-i18n="tagline">…</p>
-      <p class="entradilla" data-i18n="lead">…</p>
-      <nav class="indice">…optional, only on long pages…</nav>
-    </header>
-
-    <main class="pila">
-      <section class="card">…</section>
-    </main>
-
-    <footer class="pie-{legal|about}">
-      <a class="btn btn-secundario" href="../"
-         data-i18n="footerActivities">Ir a la aplicación</a>
-      <a class="btn btn-secundario" href="../legal/"
-         data-i18n="footerDataProtection">Protección de datos</a>
-      <a class="btn btn-secundario" href="../about/"
-         data-i18n="footerAbout">Sobre este proyecto</a>
-    </footer>
-  </div>
-
-  <script src="../assets/js/utils.js"></script>
-  <script src="../assets/js/i18n.js"></script>
-  <script src="strings.es.js"></script>
-  <script src="strings.en.js"></script>
-  <!-- The dropdown needs its config BEFORE the component. Both
-       are deferred, and deferred scripts run in document order, so
-       listing them in that order is enough. Assets are served no-cache, so no version token is needed. -->
-  <script src="../assets/js/locale-picker-config.js"></script>
-  <script src="../assets/js/locale-picker.js" defer></script>
-  <script>
-    /* Register the SW from this entry point so it is active for any
-       later navigation, matching what the main index.html and the
-       other standalone pages already do. */
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('../sw.js').catch(function () {});
-    }
-  </script>
-</body>
-</html>
-```
-
-**Notes:**
-
-- `data-i18n-title="pageTitle"` on `<html>` lets `assets/js/i18n.js`
-  fill `document.title` during `init()`. The hardcoded `<title>`
-  is the fallback the browser tab would show before i18n.js
-  executes (and the SW cache fallback).
-- The page's own class on the `<div class="container …">` wrapper
-  is what the page-specific `styles.css` scopes its rules under
-  (`legal-page`, `about-page`, `team-page`). No more `.sp-*`
-  ancestor prefixes (those were a SPA-merge leftover, retired in
-  2026-09; see `git log`).
-- The footer on `about/` and `legal/` links to the informational pages.
-  Settings and data reset live in the header gear drawer. The app root
-  (`index.html`) does **not** render this footer (it has its own
-  footer with the reset button and the data-protection link —
-  see §2 above).
-
-#### 10.1.3 The strings pair
-
-Each standalone folder ships its own `strings.es.js` /
-`strings.en.js`. They follow the **flat-key, IIFE-register**
-pattern; `scripts/checks/check.js` extracts the dictionary via
-`vm.createContext` with a stub `App.i18n.register` and enforces
-key parity between locales.
-
-```javascript
-/* legal/strings.es.js — page text (ES). */
-(function () {
-  'use strict';
-  App.i18n.register({
-    pageTitle: 'Protección de datos',
-    pageDescription: 'Teclatlon: qué datos guarda, dónde y por qué. …',
-    routeNotice: 'Esta página no se enlaza desde la aplicación. …',
-    tagline: 'Sin registro. Sin cookies. Sin analítica.',
-    lead: 'Teclatlon no pide tus datos personales. …',
-    navResponsible: 'Quién trata tus datos',
-    navData: 'Qué guardamos',
-    /* …more keys… */
-    footerActivities: 'Ir a la aplicación',
-    footerAbout: 'Sobre este proyecto',
-    footerSettings: 'Ajustes'
-  }, 'es');
-})();
-```
-
-Keys are flat (no `legal.pageTitle` style namespacing); the page
-**is** the namespace, because the file lives in its own folder.
-Common keys (`core.back`, `core.listen`, `core.dataProtection`)
-already ship in `assets/js/i18n.js` and are not redefined here.
-
-#### 10.1.4 The standalone stylesheet
-
-Each standalone folder ships its own `styles.css`. It is **the
-old `assets/css/subpages.css` split per page**, with the
-`.sp-legal` / `.sp-about` ancestor prefixes dropped (they were
-a SPA-merge leftover). The page wrapper class
-(`<div class="legal-page">`, `<div class="about-page">`, etc.)
-is what the CSS scopes under:
-
-```css
-.legal-page { max-width: 880px; }
-.legal-page .cabecera-legal { … }
-.legal-page .indice a { … }
-.legal-page section { … }
-```
-
-Do **not** introduce per-page classnames that collide with the
-shared components (`base.css` already defines `.cabecera`,
-`.lema`, `.indice`, `.btn`, `.card`, `.pila`, …). When the
-standalone page needs a different look, scope the rule under
-the page class — never under a generic `.cabecera` or `.indice`.
-
-### 10.2 The shared core
-
-Every app of the suite ships the same six files under
-`assets/js/`, in the same load order, with the same exported
-shape. Trimming is allowed; **adding** functionality back is
-forbidden unless it serves a concrete need (the trimming notes
-in §2.1 above are the canonical rationale).
-
-| Module | Surface | Required by |
-|---|---|---|
-| `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | every page |
-| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, addResolver, t, has, pick, data, apply, applyTo, starsWord, labelOf, SUPPORTED, DEFAULT_LOCALE, STORAGE_KEY}` | every page |
-| `tts.js` | `App.tts.speak` | only pages that read aloud (most do) |
-| `storage.js` | `App.storage.{get, set, remove}` | pages that read or write `localStorage`, including the header settings drawer |
-| `feedback.js` | `App.feedback.{success, encourage, celebrate}` | only the activity's `app.js` |
-
-The load order is `utils.js → i18n.js → tts.js → storage.js →
-feedback.js → strings.<locale>.js → data.js → app.js`. `i18n.js`
-must load **before** `tts.js` and `feedback.js`, which read the
-active language.
-
-Both `strings.es.js` and `strings.en.js` always load (they're
-not gated by `locale`); `App.i18n.locale()` decides which one
-is active. The locale picks itself from
-`localStorage['teclatlon:locale']` first, then
-`navigator.language` (`'es'` fallback).
-
-### 10.3 The PWA contract
-
-The service worker is **network-first, cache-fallback**, declared
-in `sw.js` and committed next to `manifest.json`. The contract:
-
-```javascript
-var VERSION = 'teclatlon-vN';
-var FILES = [
-  './index.html',
-  './404.html',
-  './manifest.json',
-  './app.js',
-  './data.js',
-  './strings.es.js',
-  './strings.en.js',
-  './styles.css',
-  /* one entry per file in the app shell, including every
-     standalone page's index.html, styles.css and
-     strings.<locale>.js pair */
-  './legal/index.html',
-  './legal/styles.css',
-  './legal/strings.es.js',
-  './legal/strings.en.js',
-  /* …about/ likewise… */
-  './assets/css/tokens.css',
-  './assets/css/base.css',
-  './assets/css/components.css',
-  './assets/fonts/…woff2',
-  './assets/js/utils.js',
-  './assets/js/i18n.js',
-  './assets/js/tts.js',
-  './assets/js/storage.js',
-  './assets/js/feedback.js',
-  './assets/img/logo.svg'
-];
-```
-
-Two rules govern changes to `FILES`:
-
-1. **New file → add it to `FILES`.** The `install` handler
-   puts each file individually (never `cache.addAll`, which
-   aborts on the first failure and bricks the cache for
-   everyone).
-2. **Any change to a cached file → bump `VERSION`**
-   (`'teclatlon-vN'` → `'teclatlon-vN+1'`). Without the bump,
-   an offline user is stuck on the old version forever,
-   because the `activate` handler only purges caches with a
-   different name.
-
-`scripts/checks/check-version-bump.js` enforces (2): it
-`git show HEAD:sw.js` to see what `VERSION` was at the last
-commit, compares against the current `VERSION`, and checks
-that `FILES` and the diff against HEAD agree. If they don't,
-the script fails and the `cache-bump` CI job fails too.
-
-Every standalone page also runs
-`navigator.serviceWorker.register('../sw.js')` from its inline
-script, so a direct visit to `/legal/` or `/about/`
-primes the SW for the SPA root the same way `index.html` does.
-
-### 10.4 i18n invariants
-
-A locale change is incomplete until every step of the recipe is done: those common to
-the suite and those of this app, both in [`i18n.md`](i18n.md) (§9 and "Project
-specifics"). `npm run test:i18n` checks key parity, placeholders, and that
-`data-locales` matches the engine on every page.
-
-### 10.5 What is **forbidden** (across the suite)
-
-These are anti-patterns observed at some point and explicitly
-retired; the commit history is the source of truth for each
-retirement. The rule is "if you find yourself reaching for one
-of these, stop and re-read this section".
-
-- **No SPA / no `pushState` / no `view-*` sections.** Every
-  page is its own URL. Do not merge `legal/`, `about/` into `index.html` as hidden sections, even with a
-  redirect shim. This was tried in 2026-09 (`spa: merge`) and
-  reverted in the same release; see `git log` for the lessons
-  learned. Navigation between pages must always be a real
-  `<a>` click, and every hidden route must be one click away
-  from any other via the shared footer.
-- **No `App.goLegal` / `App.goAbout` / `view-legal` /
-  `view-about` / `sp-legal` / `sp-about` / `sp-idioma` /
-  `subpages.css`.** These all belong to the retired SPA-merge
-  model.
-- **No `_redirects` SPA catch-all.** Cloudflare rejects it
-  as a loop; documented in `CI-CD.md` and in the deploy
-  recipe.
-- **No flash before the first paint.** `assets/js/prepaint.js` is an external,
-  synchronous file in `<head>`. Do not move it into
-  an inline `<script>`, because the CSP (`script-src 'self'`) blocks it, and do not add
-  `defer` or `async`, because it would run late.
-- **No `package.json`, no `node_modules`.** The repo is the
-  build output. A package manifest would force Cloudflare to
-  run `npm install` on every build, overshooting the 25 MiB
-  asset limit.
-- **No JS CDNs.** All fonts, icons and JS ship in `assets/`.
-- **No ES module imports** (`<script type="module">`). The
-  app must work from `file://` for offline use; ES modules
-  break that.
-- **No real-time database, no login, no cookies, no
-  analytics.** Persistence is `localStorage` only.
-- **No tappable on-screen keyboard** in apps that target the
-  physical computer keyboard (Teclatlon, Okeymoney's typed
-  amounts, Sinonimia's typed words). The on-screen keyboard
-  is decorative only.
-
-### 10.6 Validation checklist
-
-Run this on every PR that touches any of the surface files
-(`*.html`, `*.js`, `*.css`, `sw.js`, `manifest.json`, `data.js`):
-
-```bash
-node scripts/checks/check.js           # must report OK (N checks, no failures)
-node scripts/checks/check-version-bump.js   # must pass
-```
-
-Then open the affected pages in a browser at
-`http://localhost:<port>/<route>` and walk through the manual
-smoke:
-
-- `index.html` boots into the name screen or the menu depending
-  on saved state; `localStorage` roundtrip works; the "🗑️
-  Borrar mi progreso" button resets both the data and the UI.
-- `/legal/` loads with the localized h1, tagline and footer;
-  the language switcher toggles `lang`, `document.title` and
-  every `data-i18n` text without a stale flash.
-- `/about/` likewise; the informational-page footer links navigate
-  between `/about/` and `/legal/` without reloads before the SW primes.
-- The header gear drawer opens and its settings and data-reset controls work.
-- Refresh once after first load and verify
-  `navigator.serviceWorker.controller` is non-null.
-
-If any of the above fails, the change does not match the suite
-pattern and must be revised before landing.
-
-### 10.7 Cross-repo differences (what this section does **not** cover)
-
-Every app is a single-activity variant of the pattern above.
-The per-app differences — what is shared with the suite, what
-is trimmed, and what is intentionally different — are
-documented in each repo's `technical.md` § "Other apps of the
-suite: real differences" (the project-specific delta). Use
-that section to decide whether a deviation in one repo is
-intentional before copying it to another.
-
-This canonical section lives in **every repo's**
-`technical.md` / `tecnico.md`, kept in sync. If you change it
-in one repo, mirror it across the others in the same PR.
-
-### 10.8 See also
-
-- §2 above — Teclatlon-specific recipes and contracts that
-  build on this pattern.
-- [`i18n.md`](i18n.md) — how to add a new language while keeping
-  the i18n invariants intact.
-- [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
-  contracts at the Cloudflare Workers level.
-- [`spec.md`](spec.md) §"Mandatory rule" — the accessibility and
-  no-clinical-mention invariants every page must respect.
-
----
-
-
+`npm run lint` while editing and `npm run validate` before integrating. Then open in the browser what was
+touched.
+<!-- suite:technical:end -->

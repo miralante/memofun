@@ -50,7 +50,7 @@ un "por qué importa". La tarjeta pide a quien estudia que
 **recuerde** el concepto, no que lo **recite**.
 
 Esto forma parte de la regla de "aprendizaje significativo" del
-producto (ver [`spec.md`](spec.md) §1). Una tarjeta que incumple
+producto (ver [`producto.md`](producto.md) §1). Una tarjeta que incumple
 esta regla se rechaza en revisión, por muy correcto que sea su
 reverso.
 
@@ -160,7 +160,7 @@ entero, un cartel, una fachada) y no un plano imposible de leer.
 
 El esquema JSON de la baraja, las reglas de validación y la lista
 de comprobación de publicación se describen en
-[`tecnico.md`](tecnico.md) §6. El flujo del rol de apoyo con un
+[`tecnico.md`](tecnico.md) §3. El flujo del rol de apoyo con un
 asistente de IA que tiene acceso al repositorio está en
 [`guia-interna-crear-barajas.md`](guia-interna-crear-barajas.md);
 con un chat de IA suelto, en
@@ -200,6 +200,6 @@ con un chat de IA suelto, en
   [`guia-interna-crear-barajas.md`](guia-interna-crear-barajas.md).
 - Creación de barajas con chat de IA:
   [`guia-chat-ia-crear-barajas.md`](guia-chat-ia-crear-barajas.md).
-- Receta técnica: [`tecnico.md`](tecnico.md) §6.
+- Receta técnica: [`tecnico.md`](tecnico.md) §3.
 - Reglas innegociables del producto: [`spec.md`](spec.md).
 - Catálogo de barajas: [`actividades.md`](actividades.md).

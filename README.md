@@ -30,7 +30,7 @@ JSON, in Memofun's own format.
 Memofun is a **flashcard study app for autonomous review**: the learner picks a card,
 flips it, and listens to the answer on demand. Finishing a deck earns one ⭐, saved only
 on the user's device. Decks are prepared by a support person (family or teacher). The
-product definition is in [`doc/en/spec.md`](doc/en/spec.md) §1.
+product definition is in [`doc/en/product.md`](doc/en/product.md) §1.
 
 Memofun is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
 
@@ -44,7 +44,7 @@ Memofun is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the
 - 🔒 **Keep progress on the device**: stars live in `localStorage`.
 - 📦 **Work offline** as a PWA.
 - 🚫 **Ship no AI API integration**, at build time or at run time: see
-  [`doc/en/spec.md`](doc/en/spec.md) §2.1.
+  [`doc/en/product.md`](doc/en/product.md) §2.
 
 Each goal is backed by a section of [`doc/en/spec.md`](doc/en/spec.md).
 
@@ -79,7 +79,10 @@ Start from this index and open the document that answers your question.
 
 | I want to… | Read |
 |---|---|
-| Understand what Memofun is and why | [`doc/en/spec.md`](doc/en/spec.md) |
+| Learn the general principles of the suite | [`doc/en/spec.md`](doc/en/spec.md) |
+| Understand what Memofun is and who it is for | [`doc/en/product.md`](doc/en/product.md) |
+| See the design and the interface | [`doc/en/design.md`](doc/en/design.md) |
+| Learn the accessibility rules and who the user is | [`doc/en/accessibility.md`](doc/en/accessibility.md) |
 | Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
 | See how the app is built | [`doc/en/technical.md`](doc/en/technical.md) |
 | Create and publish a deck | [`doc/en/internal-creating-decks-guide.md`](doc/en/internal-creating-decks-guide.md) |
@@ -167,7 +170,7 @@ Third-party material bundled with or loaded by this app is listed here.
 Memofun's "no AI in the product" rule is inherited from Apptonomia's
 [`spec.md`](../apptonomia/doc/en/spec.md). Deck content is written by the AI coding
 agent that works on this repository, under the rules in [`CLAUDE.md`](CLAUDE.md) and the
-tone and easy-read requirements in [`doc/en/spec.md`](doc/en/spec.md) §2.5. The
+tone and easy-read requirements in [`doc/en/product.md`](doc/en/product.md) §5. The
 curriculum library in `doc/curriculum/` is built from the Spanish curricula of the
 Comunidad de Madrid and the English National Curriculum (DfE), and the vocational
 Entry Level and BTEC Level 2 routes.

@@ -214,7 +214,7 @@ learner already knows. The card asks the learner to **recall** the
 concept, not to **recite** it. This is the project's most
 distinctive rule (see
 [`creating-elements-guide.md`](creating-elements-guide.md) §2.2
-and [`spec.md`](spec.md) §1).
+and [`product.md`](product.md) §1).
 
 Examples:
 
@@ -231,13 +231,13 @@ card and more than one deck for the same topic/course.
 Sometimes literally (nearly the same question, to consolidate
 memory); sometimes varied (the same idea with a different example
 or angle). Repetition is **reinforcement**, not a flaw
-(see [`spec.md`](spec.md) §1.3).
+(see [`product.md`](product.md) §1.3).
 
 ### 3.3 Easy-read cards
 
 Every card follows UNE 153101 — short sentences, one idea per
 sentence, everyday vocabulary, no clinical jargon in what the
-learner reads (see [`spec.md`](spec.md) §3 and the suite rule in
+learner reads (see [`accessibility.md`](accessibility.md) §6 and the suite rule in
 the root [`CLAUDE.md`](CLAUDE.md) §"UNE 153101 reference").
 
 ### 3.4 The Socratic hint ladder
@@ -272,11 +272,11 @@ A "good" Memofun deck obeys these rules (full rationale in
 ## 5. Restrictions and forbidden content
 
 These rules apply to **every** deck and are **never** broken
-(full rationale in [`spec.md`](spec.md) §2 and §3):
+(full rationale in [`spec.md`](spec.md) §2 and [`accessibility.md`](accessibility.md) §6):
 
 - **No generative AI in the product** — decks are reviewed and
   curated by the support role; the runtime never calls an LLM
-  (see [`spec.md`](spec.md) §2.1).
+  (see [`product.md`](product.md) §2).
 - **No timers, no score, no punishment** — feedback is
   encouragement, not "wrong".
 - **No clinical labels** about the learner (intellectual

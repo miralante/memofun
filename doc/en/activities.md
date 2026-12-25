@@ -20,7 +20,7 @@ A deck is a JSON file containing an ordered list of **cards**. Each
 card presents a concept's everyday analogy, concrete example or
 "why it matters" as a clue (the **front**), then asks the learner to
 recall the concept itself (the **back**). The card format is defined
-in [`technical.md`](technical.md) §6 and the Socratic hint ladder in
+in [`technical.md`](technical.md) §3 and the Socratic hint ladder in
 [`creating-elements-guide.md`](creating-elements-guide.md) §3.
 
 A deck does not need to ship **with** an activity: Memofun has a
@@ -71,7 +71,7 @@ guide lives in [`internal-creating-decks-guide.md`](internal-creating-decks-guid
 1. **Pick the course and level** where the deck belongs, or create a
    new folder following the existing pattern.
 2. **Write the deck JSON** following the schema in
-   [`technical.md`](technical.md) §6.
+   [`technical.md`](technical.md) §3.
 3. **Review every card** before publishing: each one must have a
    clear clue (front), a one-sentence answer (back), and pass the
    "easy-read" rules in [`i18n.md`](i18n.md) §3.

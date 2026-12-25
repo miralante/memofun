@@ -14,7 +14,7 @@
    4. manifest.json icons exist on disk.
    5. Mandatory rule: zero mentions of disability, intellectual
       disability, occupational therapy, clinical language or minors in
-      user-facing files (see doc/<locale>/spec.md §2.4 / CLAUDE.md).
+      user-facing files (see doc/en/accessibility.md §6 / CLAUDE.md).
    6. _headers: every quoted Content-Security-Policy source expression
       (e.g. 'self') has exactly one leading and one trailing quote.
    7. Usage vs. registration: every data-i18n / data-i18n-aria /
@@ -57,7 +57,7 @@
       fails at 25 MB (Cloudflare will reject the deploy).
   13. Every topic (topicGroup) with decks has an autoevaluacion.json in
       its folder: 8-15 questions, mixed types, valid answers
-      (spec.md §1.4, technical.md §4.3).
+      (product.md §1.4, technical.md §4.3).
   14. Draft topics: every deck of a topic agrees on the optional
       "draft": true flag (a topic is either a draft or it isn't), and a
       draft topic declares no "selfTest" and owns no autoevaluacion.json
@@ -221,7 +221,7 @@ var manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf
 });
 
 /* --- 5. Mandatory rule: zero disability / clinical / minors mentions ---
-   spec.md §2.4 and CLAUDE.md: the end user never sees clinical or
+   accessibility.md §6 and CLAUDE.md: the end user never sees clinical or
    disability-labeling language. Internal docs (spec.md, README.md,
    CONTRIBUTING.md, CLAUDE.md) are out of scope by design — they explain
    the project's real audience, which is the very reason this rule
@@ -278,7 +278,7 @@ USER_FACING_FILES.forEach(function (file) {
       hit = content.indexOf(term.toLowerCase()) !== -1;
     }
     if (hit) {
-      failures.push(rel(file) + ': contains "' + term + '" — no page visible to the user may mention disability or clinical language (see doc/en/spec.md §2.4)');
+      failures.push(rel(file) + ': contains "' + term + '" — no page visible to the user may mention disability or clinical language (see doc/en/accessibility.md §6)');
     }
   });
 });
@@ -450,7 +450,7 @@ checks += 1;
        §10. `amount` is NOT rendered any more: it stays in the manifest
        as the content contract (8–15 cards per session, doc/es/contenidos.md),
        but the deck card invites to practise the deck instead of counting
-       its cards (spec.md §2.9, guard in §11). It still has to be a
+       its cards (product.md §7, guard in §11). It still has to be a
        number, because that contract is what it means. */
     if (entry.topic !== undefined && !String(entry.topic).trim()) {
       failures.push(label + ': "topic" is empty — the home screen would show a blank title');
@@ -713,7 +713,7 @@ checks += 1;
 
 /* --- 11. The home screen must not show card counts --- */
 (function checkHomeShowsNoCardCount() {
-  /* spec.md §2.9 (es and en): the deck card answers "what can I do
+  /* product.md §7 (es and en): the deck card answers "what can I do
      here?" with an invitation to practise the deck — it never says how
      many cards the deck holds. A count is a measurement, and it turns a
      deck into a figure to judge.
@@ -733,7 +733,7 @@ checks += 1;
   }
   if (/\bdeck\.amount\b/.test(src)) {
     failures.push('app.js reads `deck.amount` — the home screen would show how many cards a deck holds. ' +
-      'The deck card must invite to practise the deck instead (spec.md §2.9); the count stays in ' +
+      'The deck card must invite to practise the deck instead (product.md §7); the count stays in ' +
       'decks/manifest.json as the content contract.');
   }
 })();
@@ -788,7 +788,7 @@ var inlineScriptHits = [];
 })(ROOT);
 inlineScriptHits.forEach(function (hit) { failures.push(hit); });
 
-/* --- 13. Self-assessment per topic (spec.md §1.4, technical.md §4.3) ---
+/* --- 13. Self-assessment per topic (product.md §1.4, technical.md §4.3) ---
    The self-test is opt-in: only the topics whose deck entries declare
    "selfTest": true in decks/manifest.json own an autoevaluacion.json, in
    the folder of their decks. A topic without the flag has no test and no
@@ -831,7 +831,7 @@ inlineScriptHits.forEach(function (hit) { failures.push(hit); });
     var file = path.join(ROOT, 'decks', folder, 'autoevaluacion.json');
 
     if (!fs.existsSync(file)) {
-      failures.push(label + ': missing — topic "' + group + '" declares "selfTest": true but has no self-assessment (spec.md §1.4)');
+      failures.push(label + ': missing — topic "' + group + '" declares "selfTest": true but has no self-assessment (product.md §1.4)');
       return;
     }
     checks += 1;

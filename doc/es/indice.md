@@ -16,7 +16,10 @@ doc/
 │   ├── indice.md   ← Este archivo (punto de entrada, ES)
 │   ├── readme.md   ← Introducción en lectura fácil para la audiencia
 │   ├── roles.md    ← Roles del proyecto
-│   ├── spec.md     ← Definición de producto
+│   ├── spec.md                 ← Principios generales y mapa de los cuatro documentos
+│   ├── producto.md             ← Qué es la app: lo propio de este producto
+│   ├── diseno.md               ← Diseño e interfaz
+│   ├── accesibilidad.md        ← Accesibilidad y persona usuaria (común a la suite)
 │   ├── tecnico.md  ← Arquitectura técnica
 │   ├── guia-ia-crear-barajas.md        ← Guía IA (punto de entrada)
 │   ├── guia-interna-crear-barajas.md  ← Guía IA interna
@@ -30,7 +33,10 @@ doc/
 │   ├── index.md   ← Punto de entrada, EN
 │   ├── readme.md  ← Introducción en lectura fácil
 │   ├── roles.md   ← Roles del proyecto
-│   ├── spec.md    ← Product definition
+│   ├── spec.md                 ← General principles and map of the four documents
+│   ├── product.md              ← What the app is: what belongs to this product
+│   ├── design.md               ← Design and interface
+│   ├── accessibility.md        ← Accessibility and the user (shared by the suite)
 │   ├── technical.md ← Technical architecture
 │   ├── ai-creating-decks-guide.md       ← AI guide (entry point)
 │   ├── internal-creating-decks-guide.md ← Internal AI guide
@@ -49,8 +55,11 @@ doc/
 
 | Documento | Para qué sirve |
 |---|---|
-| 👤 [`README.md`](README.md) | **Empieza aquí** — introducción en lectura fácil para personas usuarias y familias: qué es Memofun, características, cómo empezar, qué viene incluido. |
-| [`spec.md`](spec.md) | Qué es Memofun, para quién, y las reglas innegociables (incluida la de "sin IA generativa en el producto"). |
+| 👤 [`readme.md`](readme.md) | **Empieza aquí** — introducción en lectura fácil para personas usuarias y familias: qué es Memofun, características, cómo empezar, qué viene incluido. |
+| [`spec.md`](spec.md) | Principios generales y mapa de los cuatro documentos. |
+| [`producto.md`](producto.md) | Qué es la app: lo propio de este producto (incluida la regla de "sin IA generativa en el producto"). |
+| [`diseno.md`](diseno.md) | Diseño e interfaz. |
+| [`accesibilidad.md`](accesibilidad.md) | Accesibilidad y persona usuaria (común a la suite). |
 | [`roles.md`](roles.md) | Los tres roles del proyecto y por dónde empieza cada uno. |
 | [`tecnico.md`](tecnico.md) | Arquitectura, módulos JS compartidos, formato de baraja, reglas de accesibilidad. |
 | [`guia-ia-crear-barajas.md`](guia-ia-crear-barajas.md) | Punto de entrada: qué guía seguir según si tu IA (Cowork, Cursor, ChatGPT…) tiene o no acceso al repositorio. |

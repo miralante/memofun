@@ -7,8 +7,8 @@
    itself, so both can be compared in place without reading the feedback
    line. "Corregir solo los errores" hides the answer of the questions it
    reopens, so they are done again instead of copied. Nothing is saved and
-   no result blocks anything: there is no grade and no penalty (spec.md §1.4,
-   §2.2). Only the answers the person gives on this screen are read; no
+   no result blocks anything: there is no grade and no penalty (product.md
+   §1.4 and §3). Only the answers the person gives on this screen are read; no
    network call besides the one JSON file. */
 (function () {
   'use strict';

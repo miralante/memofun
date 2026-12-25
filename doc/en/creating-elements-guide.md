@@ -49,7 +49,7 @@ already knows: an everyday analogy, a concrete example, or a
 concept, not to **recite** it.
 
 This is part of the product's "meaningful learning" rule (see
-[`spec.md`](spec.md) §1). A card that fails this rule is rejected
+[`product.md`](product.md) §1). A card that fails this rule is rejected
 at review time, no matter how accurate the back is.
 
 ### 2.3 The anchor: the word that brings the term back
@@ -154,7 +154,7 @@ skyscraper, a sign, a facade), not a scene nobody can read.
 ## 3. The technical recipe
 
 The deck JSON schema, the validation rules and the publishing
-checklist are described in [`technical.md`](technical.md) §6. The
+checklist are described in [`technical.md`](technical.md) §3. The
 support-role workflow with an AI assistant that has repo access is
 in [`internal-creating-decks-guide.md`](internal-creating-decks-guide.md);
 with a chat-only AI, in
@@ -189,6 +189,6 @@ with a chat-only AI, in
   [`internal-creating-decks-guide.md`](internal-creating-decks-guide.md).
 - Chat AI-assisted deck creation:
   [`chat-ai-creating-decks-guide.md`](chat-ai-creating-decks-guide.md).
-- Technical recipe: [`technical.md`](technical.md) §6.
+- Technical recipe: [`technical.md`](technical.md) §3.
 - Product non-negotiables: [`spec.md`](spec.md).
 - Deck catalogue: [`activities.md`](activities.md).

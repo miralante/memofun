@@ -24,7 +24,7 @@ in the chat, then bring it (yourself, or ask someone with access to)
 into the repository.
 
 This does **not** change the "no generative AI in the product" rule
-(`spec.md` §2.1): it's still a content-preparation step done by a
+(`product.md` §2): it's still a content-preparation step done by a
 person, outside the app, before anything gets published — just as
 "offline" as when the coding agent does it.
 
@@ -223,7 +223,7 @@ purposeful repetition, faithfulness to the outline if you gave one.
 - `CLAUDE.md` → "Generating deck content" — the full ruleset this
   document's prompt is drawn from.
 - [`technical.md`](technical.md) §3 — the exact JSON format of a deck.
-- [`spec.md`](spec.md) §2.1 — why this doesn't contradict the "no
+- [`product.md`](product.md) §2 — why this doesn't contradict the "no
   generative AI in the product" rule.
 - [`CONTRIBUTING.md`](../../CONTRIBUTING.md) — how to open a PR or an
   issue with the new deck.

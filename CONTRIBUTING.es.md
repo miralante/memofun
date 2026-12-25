@@ -102,7 +102,7 @@ app.
 
 ### Mejora de accesibilidad
 
-Lee primero el `doc/es/spec.md` §3 — las restricciones innegociables
+Lee primero el `doc/es/spec.md` §2 — las restricciones innegociables
 viven ahí (botones ≥ 64×64 px, contraste WCAG AA con AAA como
 objetivo de diseño, copy en lectura fácil, feedback sin presión).
 Cualquier cosa que las rompa será rechazada.
@@ -138,10 +138,10 @@ casi nunca lo es — abre un issue antes.
 - **Añadir analítica / telemetría / llamadas a terceros.**
 - **Datos personales** de cualquier tipo.
 - **Llamadas a un servicio de IA desde `index.html`, `app.js`,
-  `tools/study/`, `settings/` o cualquier script bajo `scripts/`** —
+  `tools/study/` o cualquier script bajo `scripts/`** —
   el contenido de las barajas lo escribe directamente el agente en
   este repo, nunca se recupera en tiempo de ejecución. Ver
-  `doc/es/spec.md` §2.1.
+  `doc/es/producto.md` §2.
 - **Una SPA, un router o un paso de build.**
 
 ---

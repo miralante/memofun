@@ -97,7 +97,7 @@ requires **no changes** to the bootstrap or app code.
 
 ### Accessibility fix
 
-Read `doc/en/spec.md` §3 first — non-negotiable product constraints
+Read `doc/en/spec.md` §2 first — non-negotiable product constraints
 live there (buttons ≥ 64×64 px, WCAG AA contrast with AAA as the
 design target, easy-read copy, no-pressure feedback). Anything that
 breaks them will be rejected.
@@ -132,9 +132,9 @@ never is — open an issue first.
 - **Analytics / telemetry / third-party calls of any kind.**
 - **Personal data** of any kind.
 - **Calls to an AI service from `index.html`, `app.js`,
-  `tools/study/`, `settings/`, or any script under `scripts/`** —
+  `tools/study/`, or any script under `scripts/`** —
   deck content is written directly by the agent in this repo, never
-  fetched at runtime. See `doc/en/spec.md` §2.1.
+  fetched at runtime. See `doc/en/product.md` §2.
 - **A SPA, a router, or a build step.**
 
 ---

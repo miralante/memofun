@@ -390,7 +390,7 @@
       measurement, and the person who studies doesn't need it to decide
       whether to start — it only turns a deck into a number to judge.
       What the card answers instead is "what can I do here?": the
-      invitation (spec.md §2.9, tecnico.md §4.1). The deck's own length
+      invitation (product.md §7, tecnico.md §4.1). The deck's own length
       is still known to the person who prepares it: `amount` stays in
       decks/manifest.json as the content contract (8–15 cards per
       session, `doc/es/contenidos.md`) — it is simply not put in front
@@ -770,7 +770,7 @@
     grid.innerHTML = html;
   }
 
-  /** The self-assessment that closes a topic (spec.md §1.4): one card after
+  /** The self-assessment that closes a topic (product.md §1.4): one card after
       the topic's decks, pointing at the test screen for the topic's folder
       (decks/<folder>/autoevaluacion.json, technical.md §4.3).
 

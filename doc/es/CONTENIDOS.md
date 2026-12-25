@@ -218,7 +218,7 @@ ya conoce. La tarjeta pide a quien estudia que **recuerde** el
 concepto, no que lo **recite**. Esta es la regla más distintiva
 del proyecto (ver
 [`guia-crear-elementos.md`](guia-crear-elementos.md) §2.2 y
-[`spec.md`](spec.md) §1).
+[`producto.md`](producto.md) §1).
 
 Ejemplos:
 
@@ -235,13 +235,13 @@ tarjeta y más de una baraja para el mismo tema/curso. A veces de
 forma literal (casi la misma pregunta, para consolidar memoria);
 a veces variada (la misma idea con un ejemplo o ángulo
 diferente). La repetición es **refuerzo**, no un defecto (ver
-[`spec.md`](spec.md) §1.3).
+[`producto.md`](producto.md) §1.3).
 
 ### 3.3 Tarjetas en lectura fácil
 
 Cada tarjeta cumple UNE 153101 — frases cortas, una idea por
 frase, vocabulario cotidiano, sin jerga clínica en lo que lee
-quien estudia (ver [`spec.md`](spec.md) §3 y la regla del suite en
+quien estudia (ver [`accesibilidad.md`](accesibilidad.md) §6 y la regla del suite en
 [`CLAUDE.md`](CLAUDE.md) §"UNE 153101 reference").
 
 ### 3.4 La escalera socrática de pistas
@@ -276,11 +276,11 @@ completa en
 ## 5. Restricciones y contenido prohibido
 
 Estas reglas se aplican a **toda** baraja y **nunca** se rompen
-(justificación completa en [`spec.md`](spec.md) §2 y §3):
+(justificación completa en [`spec.md`](spec.md) §2 y [`accesibilidad.md`](accesibilidad.md) §6):
 
 - **Sin IA generativa en el producto** — las barajas las revisa y
   cura el rol de apoyo; el runtime nunca llama a un LLM (ver
-  [`spec.md`](spec.md) §2.1).
+  [`producto.md`](producto.md) §2).
 - **Sin cronómetros, sin puntuación, sin castigo** — el feedback es
   ánimo, no "incorrecto".
 - **Sin etiquetas clínicas** sobre la persona usuaria (discapacidad

@@ -191,17 +191,17 @@ reviewing any content before a test. Check:
 - [ ] **No clinical language**: nothing like "disability", "patient", etc.
 - [ ] **Warm, fun tone**: like someone sharing something interesting
       with a friend — never sarcasm, irony, or double meanings
-      (`spec.md` §2.5).
+      (`product.md` §5).
 - [ ] **A curious fact** where the topic lends itself to one.
 - [ ] **Repetition with purpose**: repeating a key concept (verbatim
       or with variation, even across decks for the same topic/course)
       is fine and shores up learning — what gets discarded is a card
       that repeats without adding any new nuance, example, or context
-      (`spec.md` §1.3).
+      (`product.md` §1.3).
 - [ ] **Faithful to the syllabus**: when a reference syllabus exists
       (`doc/curriculum/`, a `# Índice`, the official curriculum), the
       deck sticks to those exact points instead of drifting into
-      adjacent topics not actually taught in that course (`spec.md`
+      adjacent topics not actually taught in that course (`product.md`
       §1.3).
 - [ ] If you asked for an outline: **every point is covered**.
 - [ ] If any card has an `image`: the license is CC0/Public Domain/CC
@@ -232,7 +232,7 @@ job (or the agent's, applying the checklist in step 4).
 
 If the deck is part of a `topicGroup` that has no self-assessment yet, the
 topic also needs its `autoevaluacion.json` in the same folder (8-15
-questions). Format in `technical.md` §4.3, design in `spec.md` §1.4;
+questions). Format in `technical.md` §4.3, design in `product.md` §1.4;
 `check.js` fails when it is missing.
 
 ## 6. Publishing the deck
@@ -250,9 +250,9 @@ the home grid.
 - [`technical.md`](technical.md) §3.1 — the optional per-card `image` field.
 - [`technical.md`](technical.md) §8 — how content ingestion works internally.
 - [`chat-ai-creating-decks-guide.md`](chat-ai-creating-decks-guide.md) — the same task, but with a generic AI chat that has no access to the repository.
-- [`spec.md`](spec.md) §1.3 — why purposeful repetition and syllabus fidelity shore up meaningful learning.
-- [`spec.md`](spec.md) §2.1 — why there's no generative AI in the product.
-- [`spec.md`](spec.md) §2.5 — why the fun tone and curious facts.
+- [`product.md`](product.md) §1.3 — why purposeful repetition and syllabus fidelity shore up meaningful learning.
+- [`product.md`](product.md) §2 — why there's no generative AI in the product.
+- [`product.md`](product.md) §5 — why the fun tone and curious facts.
 - [`CONTRIBUTING.md`](../../CONTRIBUTING.md) — how to open a PR with the new deck.
 
 ## 8. Ruleset for writing deck content
@@ -353,7 +353,7 @@ not AI-bulk-built.
      R8 (the anchor is in the closing question and the word was
      already in the clue).
    - Control conceptual density, not just sentence length — Easy
-     Read for this audience (`doc/en/spec.md` §1.2: always someone
+     Read for this audience (`doc/en/product.md` §1.2: always someone
      with an intellectual disability) means short sentences AND few
      new ideas at once. At most one new named/abstract concept per
      card (a movement, an author, a technical term) — that concept
@@ -403,7 +403,7 @@ not AI-bulk-built.
      about its members — that was the gap in
      `fpb_sa_1_tecnicas-administrativas-basicas/tema-1-la-empresa/
      tipos-empresa-empresario.json` until October 2026.
-   - Full reasoning: `doc/en/spec.md` §2.5.
+   - Full reasoning: `doc/en/product.md` §5.
 4. Write the deck directly: `decks/<salida>` (or
    `decks/<slug>.json` derived from `topic` if `salida` wasn't
    given — see `scripts/content/config-parser.js`'s `slugify()`), matching
@@ -451,7 +451,7 @@ not AI-bulk-built.
    new example, angle, or context (varied repetition, for multiple
    encoding). Don't chase novelty at the cost of dropping a
    concept the syllabus expects the learner to meet more than
-   once. Full reasoning: `doc/en/spec.md` §1.3.
+   once. Full reasoning: `doc/en/product.md` §1.3.
 
    To know what's already been covered without re-reading every
    sibling deck's full JSON (this gets expensive as a series
@@ -477,13 +477,13 @@ not AI-bulk-built.
    that is both the floor and the ceiling for what a deck (or a
    deck extending it) covers — don't drift into
    adjacent-but-unlisted topics just because they "read well."
-   Full reasoning: `doc/en/spec.md` §1.3.
+   Full reasoning: `doc/en/product.md` §1.3.
 8b. **Autoevaluación al final de un tema — opt-in.** Solo se crea para los
    temas cuyo material está subido y verificado. El tema se marca con
    `"selfTest": true` en sus entradas de `decks/manifest.json` y lleva su
    `autoevaluacion.json` en la misma carpeta, con 8-12 preguntas del temario
    de ese tema. Formato y reglas: `doc/es/tecnico.md` §4.3; diseño:
-   `doc/es/spec.md` §1.4. `scripts/checks/check.js` §13 valida los tests declarados
+   `doc/es/producto.md` §1.4. `scripts/checks/check.js` §13 valida los tests declarados
    y avisa de los ficheros sueltos. No inventes autoevaluaciones de temas
    cuyo material no esté subido. **Un tema en borrador (`"draft": true`) no
    tiene autoevaluación**: ni `"selfTest": true` ni `autoevaluacion.json`

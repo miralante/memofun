@@ -21,7 +21,7 @@ Una baraja es un fichero JSON con una lista ordenada de **tarjetas**.
 Cada tarjeta presenta la analogía cotidiana, el ejemplo concreto o el
 "por qué importa" de un concepto como pista (el **anverso**), y
 pide a quien estudia que recuerde el concepto en sí (el **reverso**).
-El formato de tarjeta se define en [`tecnico.md`](tecnico.md) §6 y
+El formato de tarjeta se define en [`tecnico.md`](tecnico.md) §3 y
 la escalera de pistas del método socrático, en
 [`guia-crear-elementos.md`](guia-crear-elementos.md) §3.
 
@@ -75,7 +75,7 @@ paso a paso completa vive en
 1. **Elige el curso y nivel** donde encaja la baraja, o crea una
    carpeta nueva siguiendo el patrón existente.
 2. **Escribe el JSON de la baraja** siguiendo el esquema de
-   [`tecnico.md`](tecnico.md) §6.
+   [`tecnico.md`](tecnico.md) §3.
 3. **Revisa cada tarjeta** antes de publicar: cada una debe tener
    una pista clara (anverso), una respuesta de una frase (reverso)
    y cumplir las reglas de lectura fácil de [`i18n.md`](i18n.md)

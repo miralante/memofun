@@ -16,7 +16,10 @@ doc/
 │   ├── indice.md   ← Entry point, ES
 │   ├── readme.md  ← Easy-read intro for end users
 │   ├── roles.md   ← Project roles
-│   ├── spec.md    ← Product definition
+│   ├── spec.md                 ← Principios generales y mapa de los cuatro documentos
+│   ├── producto.md             ← Qué es la app: lo propio de este producto
+│   ├── diseno.md               ← Diseño e interfaz
+│   ├── accesibilidad.md        ← Accesibilidad y persona usuaria (común a la suite)
 │   ├── tecnico.md ← Technical architecture
 │   ├── guia-ia-crear-barajas.md        ← AI guide (entry point)
 │   ├── guia-interna-crear-barajas.md   ← Internal AI guide
@@ -30,7 +33,10 @@ doc/
 │   ├── index.md   ← This file (entry point, EN)
 │   ├── readme.md  ← Easy-read intro for end users
 │   ├── roles.md   ← Project roles
-│   ├── spec.md    ← Product definition
+│   ├── spec.md                 ← General principles and map of the four documents
+│   ├── product.md              ← What the app is: what belongs to this product
+│   ├── design.md               ← Design and interface
+│   ├── accessibility.md        ← Accessibility and the user (shared by the suite)
 │   ├── technical.md ← Technical architecture
 │   ├── ai-creating-decks-guide.md        ← AI guide (entry point)
 │   ├── internal-creating-decks-guide.md  ← Internal AI guide
@@ -49,8 +55,11 @@ doc/
 
 | Document | What it's for |
 |---|---|
-| 👤 [`README.md`](README.md) | **Start here** — easy-read intro for end users and families: what Memofun is, key features, how to start, what ships out of the box. |
-| [`spec.md`](spec.md) | What Memofun is, who it's for, and the non-negotiable rules (including "no generative AI in the product"). |
+| 👤 [`readme.md`](readme.md) | **Start here** — easy-read intro for end users and families: what Memofun is, key features, how to start, what ships out of the box. |
+| [`spec.md`](spec.md) | General principles and map of the four documents. |
+| [`product.md`](product.md) | What the app is: what belongs to this product (including "no generative AI in the product"). |
+| [`design.md`](design.md) | Design and interface. |
+| [`accessibility.md`](accessibility.md) | Accessibility and the user (shared by the suite). |
 | [`roles.md`](roles.md) | The project's three roles and where each one starts. |
 | [`technical.md`](technical.md) | Architecture, shared JS modules, deck file format, accessibility rules. |
 | [`ai-creating-decks-guide.md`](ai-creating-decks-guide.md) | Entry point: which guide to follow depending on whether your AI (Cowork, Cursor, ChatGPT…) has repo access or not. |

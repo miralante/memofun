@@ -24,7 +24,7 @@ contenido en el chat y luego llevarlo tú (o pedírselo a alguien con
 acceso) al repositorio.
 
 Esto **no** cambia la regla de "sin IA generativa en el producto"
-(`spec.md` §2.1): sigue siendo un paso de preparación de contenido que
+(`producto.md` §2): sigue siendo un paso de preparación de contenido que
 hace una persona, fuera de la aplicación, antes de publicar nada —
 igual de "offline" que cuando lo hace el agente de código.
 
@@ -222,7 +222,7 @@ repetición con propósito, fidelidad al índice si diste uno.
   que sale el prompt de este documento.
 - [`tecnico.md`](tecnico.md) §3 — el formato JSON exacto de una
   baraja.
-- [`spec.md`](spec.md) §2.1 — por qué esto no contradice la regla de
+- [`producto.md`](producto.md) §2 — por qué esto no contradice la regla de
   "sin IA generativa en el producto".
 - [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) — cómo abrir un PR
   o un issue con la baraja nueva.
