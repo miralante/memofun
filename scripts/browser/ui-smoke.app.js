@@ -9,21 +9,18 @@ async function exerciseMemofunStudy(page) {
   const next = page.locator('#btn-next').first();
   if (!await reveal.count() || !await next.count() ||
       !await reveal.isVisible().catch(() => false)) return 0;
+  // The card flips on every press, and a press during a flip is queued. So wait for what each press
+  // changes on the page, never for a fixed time: a queued press would hide the button later on.
+  const ended = page.locator('#end-screen:not(.hidden)');
   let cards = 0;
-  for (let i = 0; i < 200; i += 1) {
-    if (await reveal.isVisible().catch(() => false)) {
-      // The card flips between the check and the click: wait for the reveal
-      // button to settle, and skip the click if it hid again.
-      await reveal.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
-      if (await reveal.isVisible().catch(() => false)) {
-        await reveal.click({ timeout: 3000, force: true });
-      }
-      await page.waitForTimeout(220);
-    }
-    if (!await next.isVisible().catch(() => false)) break;
-    await next.click({ timeout: 3000, force: true });
+  while (cards < 200 && !await ended.count()) {
+    await reveal.click({ timeout: NAV_TIMEOUT, force: true });
+    await page.waitForFunction(() => document.getElementById('btn-reveal').hidden, null, { timeout: NAV_TIMEOUT });
+    await next.click({ timeout: NAV_TIMEOUT, force: true });
+    // The next card brings the reveal button back; after the last card the end screen comes out.
+    await page.waitForFunction(() => !document.getElementById('btn-reveal').hidden ||
+      !document.getElementById('end-screen').classList.contains('hidden'), null, { timeout: NAV_TIMEOUT });
     cards += 1;
-    await page.waitForTimeout(220);
   }
   assert.ok(await page.locator('#end-screen:not(.hidden)').count(),
     'Memofun does not show the end-of-deck screen');
