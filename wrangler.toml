@@ -13,6 +13,11 @@
 name = "memofun"
 compatibility_date = "2026-08-11"
 
+# Only the custom domain serves the app. Without these lines each deploy turns
+# the public workers.dev copy and the preview addresses on again.
+workers_dev = false
+preview_urls = false
+
 # Asset upload scope is defined in .assetsignore (repository metadata,
 # development files). That file replaced a `[build] command = "rm -rf .git"`
 # hook: `rm` only exists on POSIX shells, so the deploy failed outright on

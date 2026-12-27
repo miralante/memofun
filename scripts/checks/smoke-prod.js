@@ -39,7 +39,7 @@
  * Against another deploy: PROD_URL=https://... node scripts/checks/smoke-prod.js
  */
 
-const PROD_URL = (process.env.PROD_URL || 'https://memofun.miralante.workers.dev').replace(/\/$/, '');
+const PROD_URL = (process.env.PROD_URL || 'https://memofun.apptonomia.uk').replace(/\/$/, '');
 
 function ok(message) { console.log('✓ ' + message); }
 function fail(message) { console.error('✗ ' + message); process.exitCode = 1; }
