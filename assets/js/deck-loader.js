@@ -16,8 +16,9 @@
        so existing deck files continue to work after the Apr-2025 migration. */
     var cardsArr = deck.cards || deck.cards || [];
     var cards = cardsArr.map(function (c) {
-      var question = c.question || '';
-      var answer   = c.answer   || c.response || '';
+      /* Both end up in innerHTML (study screen and importar/). */
+      var question = App.utils.cardHtml(c.question || '');
+      var answer   = App.utils.cardHtml(c.answer || c.response || '');
       var img = c.image || null;
       return { question: question, answer: answer, image: img };
     });

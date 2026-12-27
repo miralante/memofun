@@ -84,7 +84,8 @@ is a different signal from the `<mark>` pill: the pill marks the
 ANALOGY (the picture), the underline marks the ANCHOR (the word). The
 anchor belongs to the clue's plain text, not inside the analogy.
 
-Simple HTML only (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`).
+Simple HTML only (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`), without attributes;
+the deck loader shows any other tag as plain text.
 `App.decks` normalizes any file with this shape; a file with no
 `cards` array is rejected.
 

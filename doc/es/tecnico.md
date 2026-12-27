@@ -88,7 +88,8 @@ señal distinta de la píldora de `<mark>`: la píldora marca la
 analogía (la imagen) y el subrayado marca el ancla (la palabra). El
 ancla va en el texto del anverso, no dentro de la analogía.
 
-HTML simple únicamente (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`).
+HTML simple únicamente (`<mark>`, `<b>`, `<i>`, `<u>`, `<br>`), sin atributos;
+el cargador de barajas muestra cualquier otra etiqueta como texto.
 `App.decks` normaliza cualquier archivo con esta forma; un archivo sin
 `cards` (array) se rechaza.
 

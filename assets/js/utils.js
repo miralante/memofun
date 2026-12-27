@@ -36,6 +36,31 @@
     return String(text == null ? '' : text).replace(/[&<>"']/g, function (c) { return ESCAPE_MAP[c]; });
   }
 
+  /** Card text for innerHTML: the bare tags of the deck format (technical.md
+      §3) stay, and any other "<" is shown as text, so a deck file can never
+      add an element or an attribute of its own. */
+  function cardHtml(text) {
+    return String(text == null ? '' : text).replace(/<(?!\/?(?:mark|b|i|u|br)\s*\/?>)/gi, '&lt;');
+  }
+
+  /** An icon that arrives in the URL is an emoji, never markup:
+      App.suiteChrome draws a value that starts with "<" as HTML. */
+  function iconParam(value) {
+    return value && value.indexOf('<') === -1 ? value : '';
+  }
+
+  /** A `back` address that arrives in the URL, or '' when it leaves this
+      site. The protocol is compared too, which rejects "javascript:". */
+  function sameSiteUrl(value) {
+    if (!value) return '';
+    try {
+      var url = new URL(value, window.location.href);
+      return url.protocol === window.location.protocol && url.host === window.location.host ? value : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   function downloadBlob(blob, filename) {
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -77,6 +102,9 @@
     reducedMotion: reducedMotion,
     uid: uid,
     escapeHtml: escapeHtml,
+    cardHtml: cardHtml,
+    iconParam: iconParam,
+    sameSiteUrl: sameSiteUrl,
     downloadBlob: downloadBlob,
     registerServiceWorker: registerServiceWorker
   };

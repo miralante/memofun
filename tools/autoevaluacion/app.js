@@ -16,7 +16,7 @@
   var params = new URLSearchParams(location.search);
   var folder = params.get('deck') || '';
   var topicGroup = params.get('topicGroup') || '';
-  var back = params.get('back') || '../../';
+  var back = App.utils.sameSiteUrl(params.get('back')) || '../../';
 
   var titleEl = document.getElementById('test-title');
   var statusEl = document.getElementById('test-status');

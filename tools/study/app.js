@@ -17,8 +17,8 @@
   var deckId = params.get('id') || deckFile || 'deck';
   /* `title` is what the home and every link send; `titulo` is still read for links made before the rename. */
   var deckTitle = params.get('title') || params.get('titulo') || App.i18n.t('study.title');
-  var deckIcon = params.get('icono') || '';
-  var topicIcon = params.get('iconoTema') || '';
+  var deckIcon = App.utils.iconParam(params.get('icono'));
+  var topicIcon = App.utils.iconParam(params.get('iconoTema'));
   var deckCourse = params.get('course');
   var deckSubject = params.get('subject');
   var deckTopicGroup = params.get('topicGroup');
@@ -27,8 +27,8 @@
      single-topic subject / single-deck flat subject) where the user
      skipped an intermediate listing page that we never visited, and
      the inferred back would land on. Already a study-tool-relative
-     URL like "../../index.html?…". */
-  var explicitBack = params.get('back');
+     URL like "../../index.html?…". An address outside this site is ignored. */
+  var explicitBack = App.utils.sameSiteUrl(params.get('back'));
 
   var cards = [];
 
@@ -131,7 +131,7 @@
     var src = img.file || '';
     var alt = img.alt || '';
     return '<figure class="card-image">' +
-      '<img src="../../' + src + '" alt="' + App.utils.escapeHtml(alt) + '" loading="lazy">' +
+      '<img src="../../' + App.utils.escapeHtml(src) + '" alt="' + App.utils.escapeHtml(alt) + '" loading="lazy">' +
       '</figure>';
   }
 
