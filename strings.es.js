@@ -44,18 +44,6 @@ if (window.App.i18n) {
     dev: {
       title: 'Copia de desarrollo'
     },
-    core: {
-      chrome: { appName: 'Memofun' },
-      back: 'Volver',
-      next: 'Siguiente',
-      understood: 'Entendido',
-      previous: 'Anterior',
-      skipToContent: 'Ir al contenido',
-      settings: 'Ajustes',
-      aboutApp: 'Sobre la app',
-      config: 'Configuración',
-      dataProtection: 'Protección de datos'
-    },
     study: {
       loading: 'Cargando la baraja…',
       showAnswer: '👀 Respuesta',
@@ -66,7 +54,7 @@ if (window.App.i18n) {
       milestoneHalf: '¡Ya llevas la mitad!',
       milestoneThreeQuarters: '¡Casi lo tienes!',
       finish: 'Finalizar',
-      transferPhrase: 'Has practicado con {tema}',
+      transferPhrase: 'Has practicado con {theme}',
       finishPhrases: [
         '¡Lo has repasado todo!',
         '¡Gran trabajo!',

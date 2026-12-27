@@ -3,6 +3,7 @@ window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
     study: {
+      progressAria: 'Study progress',
       instruction: 'Think of the answer, then tap 👀 to see it.',
       showAnswer: '👀 Answer',
       progress: 'Card {n} of {total}',
@@ -11,7 +12,7 @@ if (window.App.i18n) {
       loading: 'Loading the deck…',
       error: 'This deck could not be opened.',
       doneTitle: "You've reached the end of the deck!",
-      transferPhrase: 'You now know a little more about {tema}.',
+      transferPhrase: 'You now know a little more about {theme}.',
       studyAgain: '🔁 Study again',
       finishDeck: '🏁 Finish',
       backToHome: '🏠 Back to home',

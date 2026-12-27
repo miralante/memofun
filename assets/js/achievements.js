@@ -79,7 +79,7 @@
   var board = window.ApptonomiaAchievements.create({
     storageKey: 'memofun:achievements',
     catalog: CATALOG,
-    t: function (key) { return App.i18n.t(key); }
+    t: App.i18n.t
   });
 
   /** Snapshot of the saved progress plus the optional deck list and the

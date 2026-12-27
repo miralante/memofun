@@ -93,9 +93,7 @@
 
 
   function progressText(i) {
-    var base = App.i18n.t('study.progress')
-      .replace('{n}', i + 1)
-      .replace('{total}', cards.length);
+    var base = App.i18n.t('study.progress', { n: i + 1, total: cards.length });
     /* Gentle milestone nudge (halfway / three-quarters), read by the
        screen reader via the existing aria-live="polite". Not gamified:
        no points, no streak, just a warm text cue that the person is
@@ -214,8 +212,8 @@
     var stars = window.ApptonomiaStars;
     if (!stars) return '';
     stars.mark(total);
-    return App.i18n.t('study.starsReached').replace('{n}', total) + ' · ' +
-      App.i18n.t('study.starsGoal').replace('{n}', stars.goalFor(total));
+    return App.i18n.t('study.starsReached', { n: total }) + ' · ' +
+      App.i18n.t('study.starsGoal', { n: stars.goalFor(total) });
   }
 
   function showEndScreen() {
@@ -233,7 +231,7 @@
     areaEl.classList.add('hidden');
     /* The closing reward is the shared one: the stars and the transfer sentence. */
     App.feedback.paintReward(document.getElementById('end-reward'), App.storage.totalStars(),
-      App.i18n.t('study.transferPhrase').replace('{theme}', deckTitle));
+      App.i18n.t('study.transferPhrase', { theme: deckTitle }));
     endScreenEl.classList.remove('hidden');
     /* The achievement screen is the shared one (feedback.js, suite:celebrate): its
        congratulation is the generic finish message, which the new star replaces

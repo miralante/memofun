@@ -44,18 +44,6 @@ if (window.App.i18n) {
     dev: {
       title: 'Development copy'
     },
-    core: {
-      chrome: { appName: 'Memofun' },
-      back: 'Back',
-      next: 'Next',
-      understood: 'Got it',
-      previous: 'Previous',
-      skipToContent: 'Skip to content',
-      settings: 'Settings',
-      aboutApp: 'About the app',
-      config: 'Settings',
-      dataProtection: 'Data protection'
-    },
     study: {
       loading: 'Loading deck…',
       showAnswer: '👀 Answer',
@@ -66,7 +54,7 @@ if (window.App.i18n) {
       milestoneHalf: 'You\'re halfway!',
       milestoneThreeQuarters: 'Almost there!',
       finish: 'Finish',
-      transferPhrase: 'You practised {tema}',
+      transferPhrase: 'You practised {theme}',
       finishPhrases: [
         'You reviewed everything!',
         'Great job!',

@@ -316,13 +316,22 @@ headersContent.split('\n').filter(function (line) {
     }
   }
 
+  /* Joins two dictionaries as the engine does: inside each group, not group by group. */
+  function mergeDict(into, from) {
+    Object.keys(from).forEach(function (k) {
+      var both = into[k] && from[k] && typeof into[k] === 'object' && typeof from[k] === 'object';
+      into[k] = both ? mergeDict(Object.assign({}, into[k]), from[k]) : from[k];
+    });
+    return into;
+  }
+
   function extractRegisterCalls(file) {
     var result = { es: {}, en: {} };
     var sandbox = {
       App: { i18n: { register: function (dict, loc) {
         if (!dict || typeof dict !== 'object') return;
         if (loc !== 'es' && loc !== 'en') return;
-        Object.keys(dict).forEach(function (k) { result[loc][k] = dict[k]; });
+        mergeDict(result[loc], dict);
       } } },
       document: common.STUB, fetch: common.STUB, localStorage: common.STUB,
       navigator: common.STUB, location: common.STUB,
@@ -379,7 +388,7 @@ headersContent.split('\n').filter(function (line) {
     scripts.forEach(function (f) {
       var reg = extractRegisterCalls(f);
       ['es', 'en'].forEach(function (loc) {
-        Object.keys(reg[loc]).forEach(function (k) { registered[loc][k] = reg[loc][k]; });
+        mergeDict(registered[loc], reg[loc]);
       });
     });
     var htmlSrc = fs.readFileSync(htmlFile, 'utf8');

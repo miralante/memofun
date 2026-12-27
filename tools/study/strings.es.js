@@ -3,6 +3,7 @@ window.App = window.App || {};
 if (window.App.i18n) {
   App.i18n.register({
     study: {
+      progressAria: 'Progreso del repaso',
       instruction: 'Piensa la respuesta y toca 👀 para verla.',
       showAnswer: '👀 Respuesta',
       progress: 'Tarjeta {n} de {total}',
@@ -12,7 +13,7 @@ if (window.App.i18n) {
       error: 'No se pudo abrir esta baraja.',
       doneTitle: '¡Has llegado al final de la baraja!',
       finishDeck: '🏁 Terminar',
-      transferPhrase: 'Ya sabes un poco más sobre {tema}.',
+      transferPhrase: 'Ya sabes un poco más sobre {theme}.',
       studyAgain: '🔁 Repasar otra vez',
       backToHome: '🏠 Volver al inicio',
       backToTopic: '📚 Volver al tema',

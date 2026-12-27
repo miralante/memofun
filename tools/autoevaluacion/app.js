@@ -216,7 +216,7 @@
   function showAnswer(el, answer) {
     var span = document.createElement('span');
     span.className = 'test-answer';
-    span.textContent = App.i18n.t('test.answerIs').replace('{answer}', answer);
+    span.textContent = App.i18n.t('test.answerIs', { answer: answer });
     el.insertAdjacentElement('afterend', span);
   }
 
@@ -292,12 +292,12 @@
       fb.className = 'test-feedback ' + (r.ok ? 'is-correct' : 'is-wrong');
       fb.textContent = r.ok
         ? App.i18n.t('test.correct')
-        : App.i18n.t('test.wrong') + ' — ' + App.i18n.t('test.answerIs').replace('{answer}', r.expected);
+        : App.i18n.t('test.wrong') + ' — ' + App.i18n.t('test.answerIs', { answer: r.expected });
       if (!r.ok) markInPlace(q, qi);
     });
     var total = test.questions.length;
     var message = App.i18n.t(right === total ? 'test.summaryAll' : 'test.summaryMore');
-    resultEl.textContent = App.i18n.t('test.summary').replace('{n}', right).replace('{total}', total) +
+    resultEl.textContent = App.i18n.t('test.summary', { n: right, total: total }) +
       ' ' + message;
     setLocked(true);
     btnCheck.classList.add('hidden');
