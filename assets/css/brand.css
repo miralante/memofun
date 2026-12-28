@@ -41,5 +41,4 @@
   --suite-header-space: var(--space-2);   /* room under the header of a subpage */
   --suite-main-max: var(--container-max-wide);
   --suite-main-gutter: clamp(12px, 3vw, var(--space-2));
-  --suite-instruction-gap: var(--space-2);
 }
