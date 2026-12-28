@@ -6,44 +6,9 @@
    The home and dev headers are the shared suite header (suite-chrome.js and its
    CSS block in this file). Nothing here styles the header itself. */
 
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-2);
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-/* Study screen's deck title: its own full-width line right below the
-   arrow/stars row (context without the old 3-line heading that pushed
-   the flashcard below the fold on mobile). Squeezing it between the
-   back arrow and the stars chip left too little room and truncated
-   most real deck names with "…" — a full container width fits nearly
-   all of them on one line; the ellipsis stays only as a safety net
-   for the rare pathologically long title. */
-.deck-title-compact {
-  margin: 0 0 var(--space-2);
-  padding-top: 0;
-  font-size: var(--text-small);
-  font-weight: 600;
-  color: var(--color-text-soft);
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-
 /* ---------- Language selector (present in the header, like Apptonomia's
    idioma-selector — a language switch is a day-one decision the end
-   user may need, not a "support" setting tucked away) ---------- */
-
-.language-selector {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-2);
-}bold weight and non-pill radius{
+   user may need, not a "support" setting tucked away) ---------- */bold weight and non-pill radius{
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -58,8 +23,6 @@
   font-weight: 700;
   cursor: pointer;
 }
-
-
 
 /* The counter itself (pill, number, star) is the shared header component in
    assets/css/suite-base.css's suite-chrome block. Memofun adds no symbol to it. */
@@ -461,11 +424,6 @@
   min-width: 0;
 }
 
-
-.progress-bar .progress-text {
-  display: none;
-}
-
 .flashcard {
   background: var(--color-surface);
   border: 2px solid var(--color-border);
@@ -661,9 +619,6 @@
 .feedback-zone.success { background: var(--color-success-soft); color: var(--color-success); }
 .feedback-zone.encourage { background: var(--color-encourage-soft); color: var(--color-encourage); }
 
-
-
-
 @keyframes celebrate {
   0% { transform: scale(0.4); opacity: 0; }
   60% { transform: scale(1.15); }
@@ -678,75 +633,11 @@
   padding: var(--space-3) 0;
 }
 
-.end-screen .emoji-large {
-  font-size: 72px;
-  animation: celebrate 0.6s ease;
-}
-
-.end-screen .transfer-phrase {
-  color: var(--color-text-soft);
-  font-style: italic;
-  max-width: 480px;
-  margin: 0 auto var(--space-2);
-}
-
 /* ---------- Preference button group (Apptonomia's selector-pref /
    btn-pref: a role="group" of large toggle buttons instead of a native
    <select>, easier to operate for the target audience). ---------- */
 
-.pref-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.btn-pref {
-  min-height: var(--button-min);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  color: var(--color-text);
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-}
-
-.btn-pref[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-/* Text-size options demonstrate the size they set directly in their own
-   label, instead of relying on an icon — a stronger affordance than an
-   arbitrary glyph for a "how big is this text" choice. */
-#text-size-group .btn-pref[data-value="large"] { font-size: calc(var(--text-base) * 1.1); }
-#text-size-group .btn-pref[data-value="extraLarge"] { font-size: calc(var(--text-base) * 1.25); font-weight: var(--weight-strong); }
-
 /* ---------- Forms (settings) ---------- */
-
-.field { margin-bottom: var(--space-2); text-align: left; }
-
-.field label {
-  display: block;
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  margin-bottom: var(--space-1);
-}
-
-.field select,
-.field input[type="file"] {
-  width: 100%;
-  min-height: var(--button-min);
-  font-size: var(--text-base);
-  font-family: inherit;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: var(--space-1) var(--space-2);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
 
 .dropzone {
   border: 3px dashed var(--color-border);
@@ -769,7 +660,6 @@
 }
 
 /* ---------- Footer ---------- */
-
 
 @media (max-width: 560px) {
   .flashcard { min-height: 220px; padding-bottom: calc(var(--space-4) + var(--button-min)); }
@@ -820,20 +710,11 @@
 
 header + main #deck-grid > .section-heading:first-child { margin-top: 8px; }
 
-
 /* ---- Achievements (about-app/) ----
    Badge grid drawn by assets/js/achievements.js. Same structure as the
    sibling Teclatlon, sized with this project's tokens. Locked badges keep
    full-contrast text (no opacity) and only grey out the icon, so the
    description stays readable; state is also given in words. */
-.achievements-grid {
-  list-style: none;
-  padding: 0;
-  margin: var(--space-2) 0 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: var(--space-2);
-}
 /* Neutral notice for a new achievement, shown once at the end of a deck. */
 .achievement-notice {
   margin: var(--space-1) 0 0;
@@ -841,27 +722,6 @@ header + main #deck-grid > .section-heading:first-child { margin-top: 8px; }
   text-align: center;
 }
 .achievement-notice:empty { display: none; }
-
-.achievement-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  padding: var(--space-2);
-  border-radius: var(--radius);
-  border: 2px solid var(--color-border);
-  background: var(--color-surface);
-}
-.achievement-badge.locked { border-style: dashed; background: var(--color-surface-2); }
-.achievement-badge.locked .achievement-badge-icon { filter: grayscale(1); opacity: 0.6; }
-.achievement-badge.unlocked { border-color: var(--color-star); background: var(--accent-2-soft); }
-.achievement-badge-icon { font-size: 40px; line-height: 1.1; }
-.achievement-badge-name { font-size: var(--text-base); font-weight: var(--weight-strong); color: var(--color-text); line-height: 1.25; }
-.achievement-badge-desc { font-size: var(--text-small); color: var(--color-text-soft); line-height: 1.35; }
-.achievement-badge-status { font-size: var(--text-small); font-weight: var(--weight-strong); color: var(--color-success); margin-top: 4px; }
-.achievement-badge.locked .achievement-badge-status { color: var(--color-text-soft); }
-.achievements-count { font-size: var(--text-base); font-weight: var(--weight-strong); margin: var(--space-1) 0 0; }
 
 /* suite:reward-screen:begin
    Apptonomia closing screen of an activity, styles. ONE definition for every suite app.
