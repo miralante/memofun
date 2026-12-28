@@ -1,22 +1,16 @@
 /* ==========================================================================
-   Suite about/ stylesheet — plantilla canónica (Apptonomia)
+   The information pages of the suite: about/ and legal/. ONE stylesheet.
+   Original: apptonomia/doc/templates/about/styles.css. sync-whole-files.js copies it to
+   <app>/about/styles.css. Never edit a copy by hand.
 
-   Esta hoja es IDÉNTICA en todas las apps de la suite: se copia tal cual a
-   <app>/about/styles.css. No la edites dentro de una app: cambia la plantilla
-   y cópiala a todas (scripts/check-about-css.js avisa si hay desvío).
+   Both pages load it (legal/ links ../about/styles.css) and carry the class "about" on their
+   wrapper. It reads only the --about-* variables below, which take the app's own tokens.
 
-   Vocabulario: solo variables --about-* (abajo). Cada app define sus tokens
-   en assets/css/tokens.css con nombres EN (--color-text, --space…) o ES
-   (--color-text, --espacio…); la cadena de fallback toma el primero que
-   exista y, si ninguno, un valor de respaldo. Nada de hex fijos fuera de
-   esos respaldos.
-
-   Clases estándar del About (todas las apps): container.about, la cabecera
-   compartida (data-suite-header + .suite-chrome-activity, con el título),
-   .about-intro (.tagline, .lead, .route-notice, .eyebrow opcional), nav.index,
-   main.stack > section.card, .principles-grid > .principle[style="--accent…"],
-   .areas-grid > .area (.area-figure), .figures-note, .steps, .list,
-   div.page-footer.
+   The class names are the same in every app (scripts/checks/check-about-css.js):
+   .about-intro (.tagline, .lead, .route-notice, .eyebrow), nav.index, main.stack > section.card,
+   .principles-grid > .principle[style="--accent…"], .areas-grid > .area (.area-figure),
+   .figures-note, .steps, .list, .siblings-grid > a.sibling (.pictogram,
+   .sibling-text > .name + .detail, .external-arrow), .footer-about, .back-to-cover.
    ========================================================================== */
 
 .about {
@@ -132,19 +126,48 @@
   font-size: var(--about-small);
 }
 
+/* Grid de proyectos hermanos ----------------------------------------------- */
+.about .siblings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--about-space);
+  margin-top: var(--about-space);
+}
+.about .sibling {
+  display: flex;
+  align-items: center;
+  gap: var(--about-space);
+  padding: var(--about-space);
+  background: var(--about-surface);
+  border: 3px solid var(--about-border);
+  border-radius: var(--about-radius);
+  text-decoration: none;
+  color: var(--about-text);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.about .sibling:hover, .about .sibling:focus-visible {
+  border-color: var(--about-focus);
+  transform: scale(1.02);
+}
+.about .sibling .pictogram { font-size: 36px; flex-shrink: 0; }
+.about .sibling-text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.about .sibling .name { font-weight: 800; color: var(--about-focus); }
+.about .sibling .detail { font-size: var(--about-small); color: var(--about-text-soft); }
+.about .sibling .external-arrow { font-size: 1.2em; color: var(--about-text-soft); flex-shrink: 0; }
+
 /* Enlace a la portada de la app (arriba y abajo de la página) ------------- */
-.about .back-home { margin: 0; text-align: center; }
-.about .back-home a {
+.about .back-to-cover { margin: 0; text-align: center; }
+.about .back-to-cover a {
   display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box;
   min-height: 44px; padding: 6px 16px;
   border-radius: var(--about-radius); background: var(--about-surface);
   border: 2px solid var(--about-border); color: var(--about-text);
   font-size: var(--about-small); font-weight: 700; text-decoration: none;
 }
-.about .back-home a:hover, .about .back-home a:focus-visible { border-color: var(--about-focus); }
+.about .back-to-cover a:hover, .about .back-to-cover a:focus-visible { border-color: var(--about-focus); }
 
 /* Footer -------------------------------------------------------------------- */
-.about .page-footer {
+.about .footer-about {
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--about-space);
   padding: var(--about-space) 0 40px;
 }
@@ -153,5 +176,5 @@
 @media (max-width: 640px) {
   .about .about-intro .tagline { font-size: 1.2em; }
   .about section { padding: var(--about-space); }
-  .about .principles-grid, .about .areas-grid { grid-template-columns: 1fr; }
+  .about .principles-grid, .about .areas-grid, .about .siblings-grid { grid-template-columns: 1fr; }
 }
