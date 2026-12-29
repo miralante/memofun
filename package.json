@@ -2,7 +2,7 @@
   "name": "memofun-ui-tests",
   "private": true,
   "scripts": {
-    "lint": "node scripts/checks/run-checks.js \"i18n --html\" check check-config suite-markup suite-branding check-suite-css suite-lock check-suite-docs check-suite-i18n-doc check-study-params check-shape check-achievement check-secrets",
+    "lint": "node scripts/checks/run-checks.js \"i18n --html\" check check-config suite-markup suite-branding check-suite-css check-emojis suite-lock check-suite-docs check-suite-i18n-doc check-study-params check-shape check-achievement check-secrets",
     "validate": "node scripts/checks/validate.js",
     "test:i18n": "node scripts/checks/i18n.js --html",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
