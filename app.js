@@ -428,7 +428,7 @@
   /* The screen's instruction line: always the first thing in the body, above
      the level's "back" button and name. */
   function instructionHtml(key) {
-    return '<p class="instruction">' + App.i18n.t('home.' + key) + '</p>';
+    return '<p class="suite-chrome-instruction">' + App.i18n.t('home.' + key) + '</p>';
   }
 
   function emptyStateHtml() {

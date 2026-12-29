@@ -609,7 +609,7 @@ test('16b — footer links "Sobre la app", "Protección de datos" and the contac
   await expect(page).toHaveURL(/about\/$/);
   // The about page's own title is its heading; the app's name sits in the brand.
   await expect(page.locator('h1')).toHaveText('Sobre la app');
-  await expect(page.locator('.suite-chrome-name')).toHaveText('Memofun');
+  await expect(page.locator('.suite-chrome-appname')).toHaveText('Memofun');
   await expect(page.locator('#achievementsGrid')).toHaveCount(0);
 });
 
@@ -675,8 +675,8 @@ test('19 — switching locale to English changes the UI text', async ({ browser 
   });
   await page.reload();
   // The instruction line should be in English
-  await expect(page.locator('#deck-grid .instruction')).toBeVisible();
-  const instructionText = await page.locator('#deck-grid .instruction').textContent();
+  await expect(page.locator('#deck-grid .suite-chrome-instruction')).toBeVisible();
+  const instructionText = await page.locator('#deck-grid .suite-chrome-instruction').textContent();
   // The English instruction invites to choose a course
   expect(instructionText.trim().length).toBeGreaterThan(0);
   // The page title should be in English (Memofun or similar)
@@ -691,7 +691,7 @@ test('19a — the header language dropdown switches to English and persists', as
   try {
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    const spanishInstruction = (await page.locator('#deck-grid .instruction').textContent()).trim();
+    const spanishInstruction = (await page.locator('#deck-grid .suite-chrome-instruction').textContent()).trim();
 
     // The language lives in the ⚙️ drawer as its first row, so the gear
     // has to open it: it is not a first-level control in the header.
@@ -703,7 +703,7 @@ test('19a — the header language dropdown switches to English and persists', as
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(drawer.locator('.locale-picker-current')).toHaveText('EN');
     expect(await page.evaluate(() => localStorage.getItem('memofun:locale'))).toBe('en');
-    expect((await page.locator('#deck-grid .instruction').textContent()).trim()).not.toBe(spanishInstruction);
+    expect((await page.locator('#deck-grid .suite-chrome-instruction').textContent()).trim()).not.toBe(spanishInstruction);
   } finally {
     await context.close();
   }
