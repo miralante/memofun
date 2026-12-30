@@ -5,7 +5,7 @@
    the only one there is (CLAUDE.md, "Shared Playwright installation"). */
 const { defineConfig } = require('./tests/playwright.js');
 
-const PORT = Number(process.env.PORT || 4173);
+const PORT = Number(process.env.PORT || 4179);
 const BASE_URL = `http://127.0.0.1:${PORT}/`;
 
 module.exports = defineConfig({

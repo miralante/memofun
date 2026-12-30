@@ -10,7 +10,7 @@ const { test, expect } = require('./playwright.js');
 const BIOLOGY_DECK_FILE = 'eso_1_biologia-geologia.json';
 const BIOLOGY_DECK_ID = 'eso-1-biologia-geologia'; // id in manifest.json
 
-const BASE = `http://127.0.0.1:${process.env.PORT || 4173}/`;
+const BASE = `http://127.0.0.1:${process.env.PORT || 4179}/`;
 
 /* The /dev/ mirror: same app.js, but data-access="full" opens every
    course, including the ones the public home shows locked. The navigation
